@@ -1,0 +1,50 @@
+{
+  "batch": "V",
+  "status": "no_compatible_registered_circuit",
+  "compiled_catalog_entries": 27,
+  "required": {
+    "Q": 4,
+    "N_fit": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "existing_circuits_only": true
+  },
+  "Q4_compiled_circuits": [
+    {
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "N": 16,
+      "Q": 4
+    },
+    {
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "N": 16,
+      "Q": 4
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "N": 16,
+      "Q": 4
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b1_K4",
+      "N": 16,
+      "Q": 4
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "N": 16,
+      "Q": 4
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N16_Q4_b1_K4",
+      "N": 16,
+      "Q": 4
+    }
+  ],
+  "fitting": [],
+  "stageB_executed": false,
+  "reason": "The registered TCP/3389 policy requires four boxes. All existing Q=4 circuits have N=16, below the E1 inclusion threshold."
+}

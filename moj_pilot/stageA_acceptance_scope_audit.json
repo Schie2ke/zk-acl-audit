@@ -1,0 +1,200 @@
+{
+  "complete": true,
+  "audit_kind": "acceptance_scope_audit_not_full_scan",
+  "generated_utc": "2026-11-22T10:01:22.038341+00:00",
+  "source": {
+    "repository_path": "<ARTIFACT_ROOT>\\moj_pilot\\repo",
+    "origin": "https://github.com/ministryofjustice/modernisation-platform.git",
+    "head_commit_sha": "59ef9fccefa072c5d6eb0fef3f1ea56188e600af",
+    "shallow": false,
+    "reachable_commits": 23284
+  },
+  "existing_scan_claims_complete": true,
+  "full_stageA_acceptance_passed": false,
+  "stageB_full_requested_policy_accepted": false,
+  "dependency_candidate_scope": [
+    "terraform/modules/vpc-nacls/",
+    "environments-networks/",
+    "terraform/environments/core-vpc/"
+  ],
+  "network_input_commit_count": 1533,
+  "network_input_omission_examples": [
+    {
+      "commit": "27762545db8f2545e0891398dec31045b27fbb99",
+      "commit_date": "2026-11-16T13:47:32Z",
+      "changed_network_input_files": [
+        "environments-networks/hmpps-development.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "5d2642163bdcb96fb14b552c5856f1608e2d0041",
+      "commit_date": "2026-11-16T13:08:58Z",
+      "changed_network_input_files": [
+        "environments-networks/hmpps-development.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "a2f2237182d7cdebad82258f4eb86236e5fcf0e1",
+      "commit_date": "2026-11-12T13:56:49Z",
+      "changed_network_input_files": [
+        "environments-networks/laa-development.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "df0c0c330fac4974ad743d22fd3cf298dc4f23b9",
+      "commit_date": "2026-11-05T11:16:43Z",
+      "changed_network_input_files": [
+        "environments-networks/laa-preproduction.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "fd25e35c13a9f39fa276e100751cc2faadd9e62e",
+      "commit_date": "2026-11-02T13:24:12Z",
+      "changed_network_input_files": [
+        "environments-networks/hq-development.json",
+        "environments-networks/hq-preproduction.json",
+        "environments-networks/hq-production.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "81466ca0080322f7d218b128c4e56c791da5d087",
+      "commit_date": "2026-11-02T13:18:42Z",
+      "changed_network_input_files": [
+        "environments-networks/hq-development.json",
+        "environments-networks/hq-preproduction.json",
+        "environments-networks/hq-production.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "7e310c3ea3588547a971b1a8643cb691a0f02893",
+      "commit_date": "2026-10-29T14:28:18Z",
+      "changed_network_input_files": [
+        "environments-networks/platforms-development.json",
+        "environments-networks/platforms-preproduction.json",
+        "environments-networks/platforms-production.json",
+        "environments-networks/platforms-test.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "54dc98d0cdb82a80b00bc856ecefe2fe0311c2a8",
+      "commit_date": "2026-10-28T23:08:05Z",
+      "changed_network_input_files": [
+        "environments-networks/platforms-development.json",
+        "environments-networks/platforms-preproduction.json",
+        "environments-networks/platforms-production.json",
+        "environments-networks/platforms-test.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "96f755ece875f23c8802bfdd9c4469183fb1c2c1",
+      "commit_date": "2026-10-20T15:48:46+01:00",
+      "changed_network_input_files": [
+        "environments-networks/hmpps-development.json",
+        "environments-networks/hmpps-preproduction.json",
+        "environments-networks/hmpps-production.json",
+        "environments-networks/hmpps-test.json"
+      ],
+      "present_in_module_only_scan": false
+    },
+    {
+      "commit": "ce9ca0c770f41dd75c971a9a500d23679bf39af5",
+      "commit_date": "2026-10-20T15:07:36+01:00",
+      "changed_network_input_files": [
+        "environments-networks/hmpps-development.json",
+        "environments-networks/hmpps-preproduction.json",
+        "environments-networks/hmpps-production.json",
+        "environments-networks/hmpps-test.json"
+      ],
+      "present_in_module_only_scan": false
+    }
+  ],
+  "example_limit": 10,
+  "findings": [
+    {
+      "id": "POLICY_SIDECAR_MISMATCH",
+      "severity": "blocking_for_preregistration_acceptance",
+      "actual_policy_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+      "sidecar_policy_sha256": "8e05a36006f6581af3b9b1baf0a1595884db7424960c0c2de0394800f9799819",
+      "matches": false,
+      "note": "Do not rewrite the policy or sidecar to conceal this mismatch; preserve both and establish registration chronology."
+    },
+    {
+      "id": "MODULE_ONLY_HISTORY_SCOPE",
+      "severity": "blocking_for_full_history_claim",
+      "source_file": "run_stageA_moj_audit.py",
+      "source_line": 792,
+      "module_commits": 76,
+      "candidate_dependency_commits": 2406,
+      "candidate_commits_absent_from_module_only_history": 2330,
+      "note": "The candidate set is a dependency-path superset and includes irrelevant/format commits. It must be filtered with a retained ledger, not treated as all semantic changes."
+    },
+    {
+      "id": "HEAD_INPUTS_USED_FOR_HISTORICAL_REPLAY",
+      "severity": "blocking_for_historical_input_fidelity",
+      "source_file": "run_stageA_moj_audit.py",
+      "source_line": 941,
+      "additional_source_line": 964,
+      "note": "Existing selected-scope replay feeds HEAD CIDRs and empty additional_vpcs/additional_cidrs into historical commits. Historical callers and JSON inputs must be read at each commit."
+    },
+    {
+      "id": "SELECTED_SCOPES_NOT_ALL_ENVIRONMENT_HISTORY",
+      "severity": "blocking_for_all_environment_distribution_claim",
+      "source_file": "run_stageA_moj_audit.py",
+      "source_line": 913,
+      "existing_selected_scopes": [
+        "laa-development/general-private/ingress",
+        "laa-development/general-public/ingress",
+        "cica-development/general-private/ingress",
+        "cica-production/general-private/ingress",
+        "cica-production/general-data/ingress",
+        "laa-development/general-private/egress",
+        "hmpps-production/general-private/egress"
+      ],
+      "note": "A representative list cannot establish which fully resolved environment has the richest semantic history across all environments."
+    },
+    {
+      "id": "PER_RULE_HISTORY_LEDGER_NOT_EXPORTED",
+      "severity": "blocking_for_zero_silent_drop_acceptance",
+      "existing_output_top_level_keys": [
+        "complete",
+        "repository",
+        "head_commit_sha",
+        "head_commit_date",
+        "preregistered_policy_sha256",
+        "operational_scope_caveat",
+        "total_commits_touching_vpc_nacls",
+        "commit_era_counts",
+        "modern_commit_status_counts",
+        "head_environment_count",
+        "head_total_nacl_direction_tables",
+        "head_zero_silent_drop_ledger",
+        "head_capacity_histogram",
+        "head_max_active_rules_per_direction",
+        "head_preregistered_policy_summary_ingress",
+        "commit_ledger",
+        "replay_summaries"
+      ],
+      "note": "Existing output exposes HEAD category counts and selected replay summaries, rather than one source/line/expression/commit/environment record for each raw rule and dynamic expansion across history."
+    },
+    {
+      "id": "STAGE_B_POLICY_SUBSET",
+      "severity": "scope_limitation",
+      "note": "Existing Stage B proves P_admin_rdp with Q=4. The user requested the combined SSH/RDP ingress policy. Q=4 RDP proofs alone do not certify the full Q=8 combined statement."
+    }
+  ],
+  "preserved_artifacts": {
+    "scanner_sha256": "8936419f8bca5ee73e191396325505ba2cad6b5b2354056fc5075e063ed9b487",
+    "existing_inventory_sha256": "ce4ebf7f9abd3434e7ee0a2f4195de3120f7800aa89c00df6ac673e4e5f8ea58",
+    "policy_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+    "policy_sidecar_sha256": "2ae43fdc0e3300843084e1184b0c36dec6e4011a070518fbe7538503883468bd"
+  },
+  "required_next_step": "Preserve the current artifacts as a limited pilot. Reconstruct all relevant historical module/caller/JSON input snapshots, export per-rule provenance and unsupported/unresolved records, rank all fully resolved ingress histories, and prove the requested combined policy at genuine N_fit."
+}

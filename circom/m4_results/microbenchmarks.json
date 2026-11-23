@@ -1,0 +1,1845 @@
+{
+  "records": [
+    {
+      "id": "N64_weak_harmless",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "mode": "light",
+      "domain": 32768,
+      "zkey_bytes": 19649444,
+      "vk_bytes": 4020,
+      "asset_load_ms": 19.52080000000001,
+      "rows": [
+        {
+          "witness_ms": 92.34270000000015,
+          "prove_ms": 1658.6045,
+          "verify_ms": 16.547700000000077,
+          "witness_density": {
+            "wires": 28523,
+            "nonzero": 24861,
+            "fraction": 0.8716123829891667
+          },
+          "envelope_ms": 0.13229999999975917,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00002.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 92.99039999999968,
+          "prove_ms": 1662.3953000000001,
+          "verify_ms": 19.52520000000004,
+          "envelope_ms": 0.1228000000000975,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00003.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 97.09490000000005,
+          "prove_ms": 1687.7156999999997,
+          "verify_ms": 17.021200000001045,
+          "envelope_ms": 0.12249999999949068,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00004.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 108.36080000000038,
+          "prove_ms": 1653.9904999999999,
+          "verify_ms": 15.989400000000387,
+          "envelope_ms": 0.1301000000003114,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00005.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 93.64010000000053,
+          "prove_ms": 1647.0143000000007,
+          "verify_ms": 14.499699999998484,
+          "envelope_ms": 0.12319999999999709,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00006.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 92.41039999999998,
+        "prove_ms": 1815.2205,
+        "verify_ms": 11.354100000000017,
+        "envelope_ms": 0.28320000000007894,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00001.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 96.88578000000015,
+          "p50": 93.64010000000053,
+          "p95": 108.36080000000038,
+          "max": 108.36080000000038
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 1661.9440600000003,
+          "p50": 1658.6045,
+          "p95": 1687.7156999999997,
+          "max": 1687.7156999999997
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 16.716640000000005,
+          "p50": 16.547700000000077,
+          "p95": 19.52520000000004,
+          "max": 19.52520000000004
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12617999999993118,
+          "p50": 0.12319999999999709,
+          "p95": 0.13229999999975917,
+          "max": 0.13229999999975917
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 1775.6726600000002,
+          "p50": 1775.0337,
+          "p95": 1801.9543000000003,
+          "max": 1801.9543000000003
+        }
+      }
+    },
+    {
+      "id": "N64_strong_harmless",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "domain": 32768,
+      "zkey_bytes": 20653084,
+      "vk_bytes": 4022,
+      "asset_load_ms": 16.114700000000084,
+      "rows": [
+        {
+          "witness_ms": 96.16579999999885,
+          "prove_ms": 1660.2618000000002,
+          "verify_ms": 14.3708000000006,
+          "witness_density": {
+            "wires": 30327,
+            "nonzero": 26313,
+            "fraction": 0.8676426946285488
+          },
+          "envelope_ms": 0.12629999999990105,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00008.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 94.76189999999951,
+          "prove_ms": 1683.2669000000005,
+          "verify_ms": 15.65729999999894,
+          "envelope_ms": 0.15999999999985448,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00009.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 90.68220000000292,
+          "prove_ms": 1664.308399999998,
+          "verify_ms": 16.999800000001414,
+          "envelope_ms": 0.1389999999992142,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00010.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 93.46580000000176,
+          "prove_ms": 1662.3246,
+          "verify_ms": 14.738399999998364,
+          "envelope_ms": 0.12449999999807915,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00011.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 94.13630000000194,
+          "prove_ms": 1645.0487999999968,
+          "verify_ms": 8.705300000001444,
+          "envelope_ms": 0.13929999999891152,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00012.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 92.92139999999927,
+        "prove_ms": 1687.124600000001,
+        "verify_ms": 16.30370000000039,
+        "envelope_ms": 0.1202000000012049,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00007.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 93.84240000000099,
+          "p50": 94.13630000000194,
+          "p95": 96.16579999999885,
+          "max": 96.16579999999885
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 1663.0420999999992,
+          "p50": 1662.3246,
+          "p95": 1683.2669000000005,
+          "max": 1683.2669000000005
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 14.094320000000153,
+          "p50": 14.738399999998364,
+          "p95": 16.999800000001414,
+          "max": 16.999800000001414
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.1378199999991921,
+          "p50": 0.1389999999992142,
+          "p95": 0.15999999999985448,
+          "max": 0.15999999999985448
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 1771.1166399999995,
+          "p50": 1770.9246999999996,
+          "p95": 1793.8460999999988,
+          "max": 1793.8460999999988
+        }
+      }
+    },
+    {
+      "id": "N64_strong_inherited",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "domain": 32768,
+      "zkey_bytes": 20653084,
+      "vk_bytes": 4022,
+      "asset_load_ms": 16.114700000000084,
+      "rows": [
+        {
+          "witness_ms": 90.82129999999961,
+          "prove_ms": 1650.9756000000016,
+          "verify_ms": 9.080500000000029,
+          "witness_density": {
+            "wires": 30327,
+            "nonzero": 26470,
+            "fraction": 0.8728195996966399
+          },
+          "envelope_ms": 0.11200000000098953,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00014.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 95.6785000000018,
+          "prove_ms": 1671.7222000000002,
+          "verify_ms": 13.891499999997905,
+          "envelope_ms": 0.11370000000169966,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00015.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 88.98579999999856,
+          "prove_ms": 1658.7344000000012,
+          "verify_ms": 10.946100000001024,
+          "envelope_ms": 0.11239999999816064,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00016.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 104.97539999999935,
+          "prove_ms": 1686.6789000000026,
+          "verify_ms": 9.795299999997951,
+          "envelope_ms": 0.11590000000069267,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00017.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 93.66389999999956,
+          "prove_ms": 1652.3192000000017,
+          "verify_ms": 8.374799999997776,
+          "envelope_ms": 0.10969999999724678,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00018.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 99.15940000000046,
+        "prove_ms": 1662.0275999999976,
+        "verify_ms": 15.74500000000262,
+        "envelope_ms": 0.11279999999896972,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00013.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 94.82497999999978,
+          "p50": 93.66389999999956,
+          "p95": 104.97539999999935,
+          "max": 104.97539999999935
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 1664.0860600000015,
+          "p50": 1658.7344000000012,
+          "p95": 1686.6789000000026,
+          "max": 1686.6789000000026
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 10.417639999998936,
+          "p50": 9.795299999997951,
+          "p95": 13.891499999997905,
+          "max": 13.891499999997905
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11273999999975785,
+          "p50": 0.11239999999816064,
+          "p95": 0.11590000000069267,
+          "max": 0.11590000000069267
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 1769.4414199999999,
+          "p50": 1758.778699999999,
+          "p95": 1801.5655000000006,
+          "max": 1801.5655000000006
+        }
+      }
+    },
+    {
+      "id": "N64_cert2_risky",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "domain": 131072,
+      "zkey_bytes": 86403416,
+      "vk_bytes": 4202,
+      "asset_load_ms": 69.12449999999808,
+      "rows": [
+        {
+          "witness_ms": 228.44430000000284,
+          "prove_ms": 5990.916799999999,
+          "verify_ms": 8.606199999994715,
+          "witness_density": {
+            "wires": 127384,
+            "nonzero": 110318,
+            "fraction": 0.8660271305658481
+          },
+          "envelope_ms": 0.11929999999847496,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00020.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 235.08399999999529,
+          "prove_ms": 5959.845300000001,
+          "verify_ms": 8.750700000004144,
+          "envelope_ms": 0.11709999999584397,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00021.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 223.50589999999647,
+          "prove_ms": 5950.355800000005,
+          "verify_ms": 15.049299999998766,
+          "envelope_ms": 0.12979999999515712,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00022.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 227.17149999999674,
+          "prove_ms": 5952.284800000001,
+          "verify_ms": 9.551399999996647,
+          "envelope_ms": 0.11820000000443542,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00023.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 235.08340000000317,
+          "prove_ms": 5945.360799999995,
+          "verify_ms": 15.491500000003725,
+          "envelope_ms": 0.11789999999746215,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00024.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 230.2563999999984,
+        "prove_ms": 5942.623800000001,
+        "verify_ms": 10.079100000002654,
+        "envelope_ms": 0.1205000000045402,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00019.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 229.8578199999989,
+          "p50": 228.44430000000284,
+          "p95": 235.08399999999529,
+          "max": 235.08399999999529
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 5959.7527,
+          "p50": 5952.284800000001,
+          "p95": 5990.916799999999,
+          "max": 5990.916799999999
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 11.4898199999996,
+          "p50": 9.551399999996647,
+          "p95": 15.491500000003725,
+          "max": 15.491500000003725
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12045999999827472,
+          "p50": 0.11820000000443542,
+          "p95": 0.12979999999515712,
+          "max": 0.12979999999515712
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 6201.220799999997,
+          "p50": 6196.053599999999,
+          "p95": 6228.086599999995,
+          "max": 6228.086599999995
+        }
+      }
+    },
+    {
+      "id": "N64_cert4_risky",
+      "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+      "mode": "cert",
+      "domain": 262144,
+      "zkey_bytes": 163254872,
+      "vk_bytes": 4204,
+      "asset_load_ms": 118.62120000000868,
+      "rows": [
+        {
+          "witness_ms": 387.1457000000082,
+          "prove_ms": 11002.888399999996,
+          "verify_ms": 8.895099999994272,
+          "witness_density": {
+            "wires": 239587,
+            "nonzero": 205373,
+            "fraction": 0.8571959246536749
+          },
+          "envelope_ms": 0.1162999999942258,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00026.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 385.5543000000034,
+          "prove_ms": 11082.276700000002,
+          "verify_ms": 8.986099999994622,
+          "envelope_ms": 0.12279999999736901,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00027.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 388.32820000000356,
+          "prove_ms": 11006.413199999995,
+          "verify_ms": 9.091500000009546,
+          "envelope_ms": 0.12230000000272412,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00028.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 376.355899999995,
+          "prove_ms": 11068.880900000004,
+          "verify_ms": 8.013800000000629,
+          "envelope_ms": 0.11870000000635628,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00029.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 380.2823999999964,
+          "prove_ms": 10996.193999999989,
+          "verify_ms": 9.068200000008801,
+          "envelope_ms": 0.11660000000847504,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00030.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 363.7410999999993,
+        "prove_ms": 11021.554499999998,
+        "verify_ms": 9.021900000007008,
+        "envelope_ms": 0.11840000000665896,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00025.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 383.5333000000013,
+          "p50": 385.5543000000034,
+          "p95": 388.32820000000356,
+          "max": 388.32820000000356
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 11031.330639999996,
+          "p50": 11006.413199999995,
+          "p95": 11082.276700000002,
+          "max": 11082.276700000002
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.810940000001574,
+          "p50": 8.986099999994622,
+          "p95": 9.091500000009546,
+          "max": 9.091500000009546
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11934000000183005,
+          "p50": 0.11870000000635628,
+          "p95": 0.12279999999736901,
+          "max": 0.12279999999736901
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 11423.794220000002,
+          "p50": 11403.955200000011,
+          "p95": 11476.939899999998,
+          "max": 11476.939899999998
+        }
+      }
+    },
+    {
+      "id": "N64_pure_lookup_K8",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "mode": "pure_lookup",
+      "domain": 262144,
+      "zkey_bytes": 131005580,
+      "vk_bytes": 3475,
+      "asset_load_ms": 100.34440000000177,
+      "rows": [
+        {
+          "witness_ms": 270.132099999988,
+          "prove_ms": 7141.094800000021,
+          "verify_ms": 8.84529999998631,
+          "witness_density": {
+            "wires": 170014,
+            "nonzero": 99496,
+            "fraction": 0.5852223934499512
+          },
+          "envelope_ms": 0.11609999998472631,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00032.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 276.3949000000139,
+          "prove_ms": 7126.271799999988,
+          "verify_ms": 10.860200000024633,
+          "envelope_ms": 0.11209999999846332,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00033.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 276.8943999999901,
+          "prove_ms": 7082.870200000005,
+          "verify_ms": 9.843900000007125,
+          "envelope_ms": 0.1160000000090804,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00034.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 270.7562999999791,
+          "prove_ms": 7125.4497000000265,
+          "verify_ms": 10.32029999999213,
+          "envelope_ms": 0.11420000001089647,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00035.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 281.9990000000107,
+          "prove_ms": 7169.802999999985,
+          "verify_ms": 9.486700000008568,
+          "envelope_ms": 0.12020000000484288,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00036.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 266.4952999999805,
+        "prove_ms": 7173.789400000009,
+        "verify_ms": 8.314799999992829,
+        "envelope_ms": 0.13410000002477318,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00031.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 275.23533999999637,
+          "p50": 276.3949000000139,
+          "p95": 281.9990000000107,
+          "max": 281.9990000000107
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 7129.097900000005,
+          "p50": 7126.271799999988,
+          "p95": 7169.802999999985,
+          "max": 7169.802999999985
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 9.871280000003754,
+          "p50": 9.843900000007125,
+          "p95": 10.860200000024633,
+          "max": 10.860200000024633
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11572000000160187,
+          "p50": 0.1160000000090804,
+          "p95": 0.12020000000484288,
+          "max": 0.12020000000484288
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 7414.320240000006,
+          "p50": 7413.639000000025,
+          "p95": 7461.408900000009,
+          "max": 7461.408900000009
+        }
+      }
+    },
+    {
+      "id": "N64_ckpt_lookup_K8",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "mode": "ckpt_lookup",
+      "domain": 262144,
+      "zkey_bytes": 164531264,
+      "vk_bytes": 3653,
+      "asset_load_ms": 79.76019999998971,
+      "rows": [
+        {
+          "witness_ms": 334.9347999999882,
+          "prove_ms": 8826.075600000011,
+          "verify_ms": 8.928599999984726,
+          "witness_density": {
+            "wires": 205934,
+            "nonzero": 135337,
+            "fraction": 0.6571862829838686
+          },
+          "envelope_ms": 0.15220000001136214,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00038.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 352.5083999999915,
+          "prove_ms": 8965.037299999996,
+          "verify_ms": 8.80559999999241,
+          "envelope_ms": 0.11210000002756715,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00039.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 340.2215000000142,
+          "prove_ms": 8842.320000000007,
+          "verify_ms": 8.68169999998645,
+          "envelope_ms": 0.1357000000134576,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00040.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 340.0298999999941,
+          "prove_ms": 8735.89929999999,
+          "verify_ms": 9.587400000018533,
+          "envelope_ms": 0.11449999999604188,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00041.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 334.0454000000027,
+          "prove_ms": 8689.87969999999,
+          "verify_ms": 9.628900000010617,
+          "envelope_ms": 0.11609999998472631,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00042.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 330.67680000001565,
+        "prove_ms": 8821.402299999987,
+        "verify_ms": 9.62410000001546,
+        "envelope_ms": 0.13059999997494742,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00037.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 340.34799999999814,
+          "p50": 340.0298999999941,
+          "p95": 352.5083999999915,
+          "max": 352.5083999999915
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 8811.842379999998,
+          "p50": 8826.075600000011,
+          "p95": 8965.037299999996,
+          "max": 8965.037299999996
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 9.126439999998547,
+          "p50": 8.928599999984726,
+          "p95": 9.628900000010617,
+          "max": 9.628900000010617
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.126120000006631,
+          "p50": 0.11609999998472631,
+          "p95": 0.15220000001136214,
+          "max": 0.15220000001136214
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 9161.442940000003,
+          "p50": 9170.091199999995,
+          "p95": 9326.463400000008,
+          "max": 9326.463400000008
+        }
+      }
+    },
+    {
+      "id": "N64_merkle_K8",
+      "circuit": "fw_full_N64_Q2_b2_K8",
+      "mode": "merkle",
+      "domain": 524288,
+      "zkey_bytes": 236483904,
+      "vk_bytes": 2597,
+      "asset_load_ms": 139.92780000000494,
+      "rows": [
+        {
+          "witness_ms": 460.7073000000091,
+          "prove_ms": 10228.777799999982,
+          "verify_ms": 9.334900000016205,
+          "witness_density": {
+            "wires": 300398,
+            "nonzero": 231268,
+            "fraction": 0.769871969853328
+          },
+          "envelope_ms": 0.11689999999362044,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00044.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 477.99499999999534,
+          "prove_ms": 10200.239100000006,
+          "verify_ms": 8.329700000002049,
+          "envelope_ms": 0.11349999997764826,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00045.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 475.7885000000242,
+          "prove_ms": 10312.179599999974,
+          "verify_ms": 8.97019999998156,
+          "envelope_ms": 0.1339000000152737,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00046.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 474.39529999997467,
+          "prove_ms": 10214.157499999972,
+          "verify_ms": 8.845900000014808,
+          "envelope_ms": 0.11329999996814877,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00047.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 498.75170000002254,
+          "prove_ms": 10248.904500000004,
+          "verify_ms": 8.363399999972899,
+          "envelope_ms": 0.11509999999543652,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00048.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 463.93189999999595,
+        "prove_ms": 10209.56210000001,
+        "verify_ms": 10.026799999992363,
+        "envelope_ms": 0.13809999998193234,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00043.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 477.52756000000517,
+          "p50": 475.7885000000242,
+          "p95": 498.75170000002254,
+          "max": 498.75170000002254
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 10240.851699999988,
+          "p50": 10228.777799999982,
+          "p95": 10312.179599999974,
+          "max": 10312.179599999974
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.768819999997504,
+          "p50": 8.845900000014808,
+          "p95": 9.334900000016205,
+          "max": 9.334900000016205
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11853999999002554,
+          "p50": 0.11509999999543652,
+          "p95": 0.1339000000152737,
+          "max": 0.1339000000152737
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 10727.26661999998,
+          "p50": 10698.9369,
+          "p95": 10797.072199999995,
+          "max": 10797.072199999995
+        }
+      }
+    },
+    {
+      "id": "N64_pure_lookup_K12",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "domain": 262144,
+      "zkey_bytes": 155914796,
+      "vk_bytes": 3473,
+      "asset_load_ms": 61.256900000036694,
+      "rows": [
+        {
+          "witness_ms": 322.4161000000313,
+          "prove_ms": 7802.407199999958,
+          "verify_ms": 8.62290000001667,
+          "witness_density": {
+            "wires": 209814,
+            "nonzero": 121518,
+            "fraction": 0.5791701221081529
+          },
+          "envelope_ms": 0.11499999999068677,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00050.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 316.5189000000246,
+          "prove_ms": 7804.499699999986,
+          "verify_ms": 9.429300000017975,
+          "envelope_ms": 0.11189999995986,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00051.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 308.74199999996927,
+          "prove_ms": 7796.400400000042,
+          "verify_ms": 18.15799999999581,
+          "envelope_ms": 0.1155000000144355,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00052.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 310.9150999999838,
+          "prove_ms": 7806.818900000013,
+          "verify_ms": 8.68959999998333,
+          "envelope_ms": 0.11650000000372529,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00053.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 323.39040000003297,
+          "prove_ms": 7782.084299999988,
+          "verify_ms": 9.947800000023562,
+          "envelope_ms": 0.123299999977462,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00054.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 311.7411999999895,
+        "prove_ms": 7822.271999999997,
+        "verify_ms": 8.482699999993201,
+        "envelope_ms": 0.1294000000343658,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00049.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 316.39650000000836,
+          "p50": 316.5189000000246,
+          "p95": 323.39040000003297,
+          "max": 323.39040000003297
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 7798.4420999999975,
+          "p50": 7802.407199999958,
+          "p95": 7806.818900000013,
+          "max": 7806.818900000013
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 10.969520000007469,
+          "p50": 9.429300000017975,
+          "p95": 18.15799999999581,
+          "max": 18.15799999999581
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.1164399999892339,
+          "p50": 0.1155000000144355,
+          "p95": 0.123299999977462,
+          "max": 0.123299999977462
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 8125.924560000002,
+          "p50": 8126.540099999984,
+          "p95": 8133.5611999999965,
+          "max": 8133.5611999999965
+        }
+      }
+    },
+    {
+      "id": "N64_ckpt_lookup_K12",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "domain": 262144,
+      "zkey_bytes": 189860384,
+      "vk_bytes": 3656,
+      "asset_load_ms": 68.12940000003437,
+      "rows": [
+        {
+          "witness_ms": 375.55259999999544,
+          "prove_ms": 9336.195199999958,
+          "verify_ms": 8.43480000004638,
+          "witness_density": {
+            "wires": 246758,
+            "nonzero": 158383,
+            "fraction": 0.6418555832029762
+          },
+          "envelope_ms": 0.2225000000325963,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00056.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 370.67209999996703,
+          "prove_ms": 9083.211300000024,
+          "verify_ms": 8.59450000000652,
+          "envelope_ms": 0.15950000000884756,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00057.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 381.85209999996005,
+          "prove_ms": 9045.667700000049,
+          "verify_ms": 8.129099999961909,
+          "envelope_ms": 0.11050000000977889,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00058.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 378.01009999995586,
+          "prove_ms": 9042.420100000047,
+          "verify_ms": 8.210899999947287,
+          "envelope_ms": 0.28700000001117587,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00059.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 366.87450000003446,
+          "prove_ms": 9052.932700000005,
+          "verify_ms": 7.409500000008848,
+          "envelope_ms": 0.11810000002151355,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00060.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 390.87880000000587,
+        "prove_ms": 9383.535899999959,
+        "verify_ms": 9.45170000003418,
+        "envelope_ms": 0.12529999995604157,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00055.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 374.59227999998257,
+          "p50": 375.55259999999544,
+          "p95": 381.85209999996005,
+          "max": 381.85209999996005
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 9112.085400000016,
+          "p50": 9052.932700000005,
+          "p95": 9336.195199999958,
+          "max": 9336.195199999958
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.155759999994189,
+          "p50": 8.210899999947287,
+          "p95": 8.59450000000652,
+          "max": 8.59450000000652
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.17952000001678242,
+          "p50": 0.15950000000884756,
+          "p95": 0.28700000001117587,
+          "max": 0.28700000001117587
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 9495.012960000011,
+          "p50": 9435.75939999998,
+          "p95": 9720.405100000033,
+          "max": 9720.405100000033
+        }
+      }
+    },
+    {
+      "id": "N64_merkle_K12",
+      "circuit": "fw_full_N64_Q2_b2_K12",
+      "mode": "merkle",
+      "domain": 524288,
+      "zkey_bytes": 289400736,
+      "vk_bytes": 2597,
+      "asset_load_ms": 173.34090000001015,
+      "rows": [
+        {
+          "witness_ms": 575.9988000000012,
+          "prove_ms": 10728.749099999957,
+          "verify_ms": 8.948600000003353,
+          "witness_density": {
+            "wires": 388454,
+            "nonzero": 302170,
+            "fraction": 0.7778784617998528
+          },
+          "envelope_ms": 0.11579999997047707,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00062.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 568.8906000000425,
+          "prove_ms": 10756.751199999999,
+          "verify_ms": 8.561999999976251,
+          "envelope_ms": 0.13730000000214204,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00063.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 566.5119999999879,
+          "prove_ms": 10670.412100000016,
+          "verify_ms": 8.82630000001518,
+          "envelope_ms": 0.15450000000419095,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00064.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 553.9728000000468,
+          "prove_ms": 10777.892599999963,
+          "verify_ms": 11.945600000035483,
+          "envelope_ms": 0.1068000000086613,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00065.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 560.140000000014,
+          "prove_ms": 10868.372600000002,
+          "verify_ms": 10.059299999964423,
+          "envelope_ms": 0.12969999999040738,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00066.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 558.6502999999793,
+        "prove_ms": 10662.132500000007,
+        "verify_ms": 10.552599999995437,
+        "envelope_ms": 0.125,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00061.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 565.1028400000184,
+          "p50": 566.5119999999879,
+          "p95": 575.9988000000012,
+          "max": 575.9988000000012
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 10760.435519999988,
+          "p50": 10756.751199999999,
+          "p95": 10868.372600000002,
+          "max": 10868.372600000002
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 9.668359999998938,
+          "p50": 8.948600000003353,
+          "p95": 11.945600000035483,
+          "max": 11.945600000035483
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12881999999517574,
+          "p50": 0.12969999999040738,
+          "p95": 0.15450000000419095,
+          "max": 0.15450000000419095
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 11335.33554,
+          "p50": 11334.34110000002,
+          "p95": 11438.701599999971,
+          "max": 11438.701599999971
+        }
+      }
+    },
+    {
+      "id": "N256_weak_harmless",
+      "circuit": "fw_delta_light_N256_Q2_k4",
+      "mode": "light",
+      "domain": 65536,
+      "zkey_bytes": 24630468,
+      "vk_bytes": 4021,
+      "asset_load_ms": 19.216299999970943,
+      "rows": [
+        {
+          "witness_ms": 97.17209999996703,
+          "prove_ms": 2426.402000000002,
+          "verify_ms": 8.753200000035577,
+          "witness_density": {
+            "wires": 34355,
+            "nonzero": 30675,
+            "fraction": 0.8928831320040751
+          },
+          "envelope_ms": 0.11809999996330589,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00068.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 96.98279999999795,
+          "prove_ms": 2364.895600000047,
+          "verify_ms": 16.732199999969453,
+          "envelope_ms": 0.12480000004870817,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00069.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 100.4887999999919,
+          "prove_ms": 2426.7489999999525,
+          "verify_ms": 9.635700000042561,
+          "envelope_ms": 0.12089999997988343,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00070.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 101.31729999999516,
+          "prove_ms": 2456.6547000000137,
+          "verify_ms": 8.615400000009686,
+          "envelope_ms": 0.11229999997885898,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00071.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 99.60509999998612,
+          "prove_ms": 2370.6334999999963,
+          "verify_ms": 8.243100000021514,
+          "envelope_ms": 0.11920000001555309,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00072.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 94.22869999997783,
+        "prove_ms": 2393.877600000007,
+        "verify_ms": 8.644700000004377,
+        "envelope_ms": 0.11209999996935949,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00067.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 99.11321999998763,
+          "p50": 99.60509999998612,
+          "p95": 101.31729999999516,
+          "max": 101.31729999999516
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 2409.0669600000024,
+          "p50": 2426.402000000002,
+          "p95": 2456.6547000000137,
+          "max": 2456.6547000000137
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 10.395920000015758,
+          "p50": 8.753200000035577,
+          "p95": 16.732199999969453,
+          "max": 16.732199999969453
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11905999999726191,
+          "p50": 0.11920000001555309,
+          "p95": 0.12480000004870817,
+          "max": 0.12480000004870817
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 2518.695160000003,
+          "p50": 2532.445399999968,
+          "p95": 2566.6996999999974,
+          "max": 2566.6996999999974
+        }
+      }
+    },
+    {
+      "id": "N256_strong_harmless",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "domain": 65536,
+      "zkey_bytes": 25634108,
+      "vk_bytes": 4019,
+      "asset_load_ms": 19.144700000004377,
+      "rows": [
+        {
+          "witness_ms": 100.96570000000065,
+          "prove_ms": 2423.255200000014,
+          "verify_ms": 15.314899999997579,
+          "witness_density": {
+            "wires": 36159,
+            "nonzero": 32127,
+            "fraction": 0.8884924914958932
+          },
+          "envelope_ms": 0.12080000003334135,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00074.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 99.47030000004452,
+          "prove_ms": 2391.703899999964,
+          "verify_ms": 8.18640000000596,
+          "envelope_ms": 0.13010000000940636,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00075.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 100.51149999996414,
+          "prove_ms": 2408.796100000036,
+          "verify_ms": 11.996399999945424,
+          "envelope_ms": 0.1103000000002794,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00076.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 111.07469999999739,
+          "prove_ms": 2406.2116999999853,
+          "verify_ms": 10.003000000026077,
+          "envelope_ms": 0.12330000003566965,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00077.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 99.50900000002002,
+          "prove_ms": 2377.5522000000346,
+          "verify_ms": 7.7594999999855645,
+          "envelope_ms": 0.11719999997876585,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00078.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 96.17939999996452,
+        "prove_ms": 2451.6720000000205,
+        "verify_ms": 10.130100000009406,
+        "envelope_ms": 0.1116999999503605,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00073.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 102.30624000000535,
+          "p50": 100.51149999996414,
+          "p95": 111.07469999999739,
+          "max": 111.07469999999739
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 2401.5038200000067,
+          "p50": 2406.2116999999853,
+          "p95": 2423.255200000014,
+          "max": 2423.255200000014
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 10.652039999992121,
+          "p50": 10.003000000026077,
+          "p95": 15.314899999997579,
+          "max": 15.314899999997579
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12034000001149252,
+          "p50": 0.12080000003334135,
+          "p95": 0.13010000000940636,
+          "max": 0.13010000000940636
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 2514.5824400000156,
+          "p50": 2521.414299999946,
+          "p95": 2539.6566000000457,
+          "max": 2539.6566000000457
+        }
+      }
+    },
+    {
+      "id": "N256_strong_inherited",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "domain": 65536,
+      "zkey_bytes": 25634108,
+      "vk_bytes": 4019,
+      "asset_load_ms": 19.144700000004377,
+      "rows": [
+        {
+          "witness_ms": 97.93840000004275,
+          "prove_ms": 2408.504499999981,
+          "verify_ms": 7.630899999989197,
+          "witness_density": {
+            "wires": 36159,
+            "nonzero": 32284,
+            "fraction": 0.8928344257308001
+          },
+          "envelope_ms": 0.12060000002384186,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00080.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 99.78289999999106,
+          "prove_ms": 2415.7081999999937,
+          "verify_ms": 7.808799999998882,
+          "envelope_ms": 0.12020000000484288,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00081.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 94.97509999998147,
+          "prove_ms": 2414.7670999999973,
+          "verify_ms": 12.589199999987613,
+          "envelope_ms": 0.11910000001080334,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00082.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 103.74719999998342,
+          "prove_ms": 2420.430800000031,
+          "verify_ms": 7.813699999998789,
+          "envelope_ms": 0.13109999999869615,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00083.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 99.89060000004247,
+          "prove_ms": 2440.105500000005,
+          "verify_ms": 9.87699999997858,
+          "envelope_ms": 0.11929999996209517,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00084.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 101.93640000000596,
+        "prove_ms": 2377.2024999999558,
+        "verify_ms": 7.582700000028126,
+        "envelope_ms": 0.12479999999050051,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00079.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 99.26684000000823,
+          "p50": 99.78289999999106,
+          "p95": 103.74719999998342,
+          "max": 103.74719999998342
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 2419.9032200000015,
+          "p50": 2415.7081999999937,
+          "p95": 2440.105500000005,
+          "max": 2440.105500000005
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 9.143919999990612,
+          "p50": 7.813699999998789,
+          "p95": 12.589199999987613,
+          "max": 12.589199999987613
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12206000000005587,
+          "p50": 0.12020000000484288,
+          "p95": 0.13109999999869615,
+          "max": 0.13109999999869615
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 2528.4360400000005,
+          "p50": 2523.4200999999885,
+          "p95": 2549.9923999999883,
+          "max": 2549.9923999999883
+        }
+      }
+    },
+    {
+      "id": "N256_cert2_risky",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "domain": 262144,
+      "zkey_bytes": 107800488,
+      "vk_bytes": 4209,
+      "asset_load_ms": 71.3984000000055,
+      "rows": [
+        {
+          "witness_ms": 259.94250000000466,
+          "prove_ms": 8635.999899999937,
+          "verify_ms": 8.470300000044517,
+          "witness_density": {
+            "wires": 153692,
+            "nonzero": 136384,
+            "fraction": 0.8873851599302501
+          },
+          "envelope_ms": 0.12089999997988343,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00086.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 265.63360000005923,
+          "prove_ms": 8558.226199999917,
+          "verify_ms": 9.601499999989755,
+          "envelope_ms": 0.11880000005476177,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00087.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 261.60800000000745,
+          "prove_ms": 8526.014199999976,
+          "verify_ms": 9.185999999986961,
+          "envelope_ms": 0.12769999995362014,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00088.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 255.01679999998305,
+          "prove_ms": 8356.613000000012,
+          "verify_ms": 8.574300000094809,
+          "envelope_ms": 0.11499999999068677,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00089.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 262.9806000000099,
+          "prove_ms": 8426.203699999955,
+          "verify_ms": 8.44850000005681,
+          "envelope_ms": 0.1180000000167638,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00090.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 255.89549999998417,
+        "prove_ms": 8508.921399999992,
+        "verify_ms": 9.654399999999441,
+        "envelope_ms": 0.12200000003213063,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00085.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 261.03630000001283,
+          "p50": 261.60800000000745,
+          "p95": 265.63360000005923,
+          "max": 265.63360000005923
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 8500.61139999996,
+          "p50": 8526.014199999976,
+          "p95": 8635.999899999937,
+          "max": 8635.999899999937
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.85612000003457,
+          "p50": 8.574300000094809,
+          "p95": 9.601499999989755,
+          "max": 9.601499999989755
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12007999999914318,
+          "p50": 0.11880000005476177,
+          "p95": 0.12769999995362014,
+          "max": 0.12769999995362014
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 8770.623900000006,
+          "p50": 8796.935899999924,
+          "p95": 8904.533599999966,
+          "max": 8904.533599999966
+        }
+      }
+    },
+    {
+      "id": "N256_pure_lookup_K28",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "domain": 1048576,
+      "zkey_bytes": 553658828,
+      "vk_bytes": 2565,
+      "asset_load_ms": 218.37129999999888,
+      "rows": [
+        {
+          "witness_ms": 965.2789999999804,
+          "prove_ms": 20432.16499999992,
+          "verify_ms": 7.992200000095181,
+          "witness_density": {
+            "wires": 756206,
+            "nonzero": 444556,
+            "fraction": 0.5878768483720045
+          },
+          "envelope_ms": 0.10959999996703118,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00092.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 986.5487999999896,
+          "prove_ms": 20455.431899999967,
+          "verify_ms": 8.320200000074692,
+          "envelope_ms": 0.1476000000257045,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00093.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 950.7614000000758,
+          "prove_ms": 20140.451299999957,
+          "verify_ms": 8.214500000001863,
+          "envelope_ms": 0.11349999997764826,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00094.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 972.2541999999667,
+          "prove_ms": 20179.634100000025,
+          "verify_ms": 9.568899999954738,
+          "envelope_ms": 0.10789999994449317,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00095.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 957.4507999999914,
+          "prove_ms": 20256.004000000074,
+          "verify_ms": 8.92429999995511,
+          "envelope_ms": 0.121199999935925,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00096.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 927.748099999968,
+        "prove_ms": 20757.2071,
+        "verify_ms": 7.922600000048988,
+        "envelope_ms": 0.12620000005699694,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00091.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 966.4588400000008,
+          "p50": 965.2789999999804,
+          "p95": 986.5487999999896,
+          "max": 986.5487999999896
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 20292.737259999987,
+          "p50": 20256.004000000074,
+          "p95": 20455.431899999967,
+          "max": 20455.431899999967
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.604020000016316,
+          "p50": 8.320200000074692,
+          "p95": 9.568899999954738,
+          "max": 9.568899999954738
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.11995999997016042,
+          "p50": 0.11349999997764826,
+          "p95": 0.1476000000257045,
+          "max": 0.1476000000257045
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 21267.920079999974,
+          "p50": 21222.500299999956,
+          "p95": 21450.448500000057,
+          "max": 21450.448500000057
+        }
+      }
+    },
+    {
+      "id": "N256_ckpt_lookup_K28",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "domain": 1048576,
+      "zkey_bytes": 696471488,
+      "vk_bytes": 2597,
+      "asset_load_ms": 282.80870000005234,
+      "rows": [
+        {
+          "witness_ms": 1179.1452999999747,
+          "prove_ms": 22736.069699999993,
+          "verify_ms": 9.925200000056066,
+          "witness_density": {
+            "wires": 921086,
+            "nonzero": 608793,
+            "fraction": 0.660951311821046
+          },
+          "envelope_ms": 0.1131000000750646,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00098.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 1194.1334999999963,
+          "prove_ms": 22469.760699999984,
+          "verify_ms": 9.015300000086427,
+          "envelope_ms": 0.12430000002495944,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00099.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 1184.9738999999827,
+          "prove_ms": 22534.670500000007,
+          "verify_ms": 8.645799999940209,
+          "envelope_ms": 0.13069999997969717,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00100.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 1157.4662000000244,
+          "prove_ms": 22569.544399999897,
+          "verify_ms": 7.756300000008196,
+          "envelope_ms": 0.11479999998118728,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00101.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 1194.3212000000058,
+          "prove_ms": 22652.690300000017,
+          "verify_ms": 7.860600000014529,
+          "envelope_ms": 0.11999999999534339,
+          "verified": true,
+          "proof_evidence_file": "proofs/37048_00102.json",
+          "actual_workers": 4
+        }
+      ],
+      "warmup": {
+        "witness_ms": 1182.6060999999754,
+        "prove_ms": 23428.656399999978,
+        "verify_ms": 7.611600000062026,
+        "envelope_ms": 0.1389000000199303,
+        "verified": true,
+        "proof_evidence_file": "proofs/37048_00097.json",
+        "actual_workers": 4
+      },
+      "asset_load_measurement": "first load of this shared cached circuit, outside proof timing",
+      "summary": {
+        "witness_ms": {
+          "n": 5,
+          "mean": 1182.0080199999968,
+          "p50": 1184.9738999999827,
+          "p95": 1194.3212000000058,
+          "max": 1194.3212000000058
+        },
+        "prove_ms": {
+          "n": 5,
+          "mean": 22592.54711999998,
+          "p50": 22569.544399999897,
+          "p95": 22736.069699999993,
+          "max": 22736.069699999993
+        },
+        "verify_ms": {
+          "n": 5,
+          "mean": 8.640640000021085,
+          "p50": 8.645799999940209,
+          "p95": 9.925200000056066,
+          "max": 9.925200000056066
+        },
+        "envelope_ms": {
+          "n": 5,
+          "mean": 0.12058000001125038,
+          "p50": 0.11999999999534339,
+          "p95": 0.13069999997969717,
+          "max": 0.13069999997969717
+        },
+        "total_ms": {
+          "n": 5,
+          "mean": 23783.316360000008,
+          "p50": 23734.88169999991,
+          "p95": 23925.2533000001,
+          "max": 23925.2533000001
+        }
+      }
+    }
+  ],
+  "missing": [],
+  "complete": true,
+  "repetitions": 5,
+  "excluded_warmups": 1,
+  "execution_order": "fixed fixture order; sequential repetitions"
+}

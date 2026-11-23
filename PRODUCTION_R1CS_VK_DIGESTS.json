@@ -1,0 +1,334 @@
+{
+  "package_id": "zk-acl-audit-artifact",
+  "version": "v1.0-anon",
+  "compiler": "circom2 2.2.3 (--O2)",
+  "backend": "Groth16 (BN254), snarkjs 0.7.5, circomlibjs 0.1.7, ffjavascript 0.2.63",
+  "circuit_count": 27,
+  "note": "All 27 verification_key.json files are bundled directly for cryptographic re-verification of all 1,521 proofs. Production .r1cs/.zkey/.ptau binaries (9+ GiB) are omitted from the lightweight review zip and anchored here via exact SHA-256 digests; they can be rebuilt from circom/circuits/ via circom/build_circuits.cjs.",
+  "circuits": [
+    {
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "verification_key_relpath": "circom/build/fw_delta_cert_freeze_N256_Q2_k2_b2/verification_key.json",
+      "verification_key_sha256": "0d5e7598a90bedd907378633081b77a4897bb6a13d3632297c3de665bcd475c9",
+      "verification_key_bytes": 3835,
+      "production_r1cs_sha256": "c30b2d9cf35daa5aea52f6c5afbcc76e181e8c248584fdc63ab153b9c0f54142",
+      "production_r1cs_bytes": 31279400,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "verification_key_relpath": "circom/build/fw_delta_cert_freeze_N64_Q2_k2_b2/verification_key.json",
+      "verification_key_sha256": "ea216a730549b4660b9034a16678f7e5f112222df77758eb2318c34cb5245edc",
+      "verification_key_bytes": 3839,
+      "production_r1cs_sha256": "0f850e7504710dadb2512b538dfd2f0a5db5cb5f7ae78cca3f695f7887b45495",
+      "production_r1cs_bytes": 26677032,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "verification_key_relpath": "circom/build/fw_delta_cert_N256_Q2_k2_b2/verification_key.json",
+      "verification_key_sha256": "8403477dc6269cf0f8bba50bbde8391063fd44220a8d420f9e027dc0ae0ea3d8",
+      "verification_key_bytes": 4209,
+      "production_r1cs_sha256": "cdb11c904c48d79e6abbfc98512008e41028535479f6a4e17d2f2a33809fd9bd",
+      "production_r1cs_bytes": 71647304,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "verification_key_relpath": "circom/build/fw_delta_cert_N64_Q2_k2_b2/verification_key.json",
+      "verification_key_sha256": "bfaa66a1d3114f96306e65cbc7f3b302e9fbc79ea826c7ac9fa7d897956758c9",
+      "verification_key_bytes": 4202,
+      "production_r1cs_sha256": "797f2db772e5fe761ac86dd4ef0eb600d55cda1fdeab665e3ba83b1f8ffd51c9",
+      "production_r1cs_bytes": 59240904,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+      "verification_key_relpath": "circom/build/fw_delta_cert_N64_Q2_k4_b2/verification_key.json",
+      "verification_key_sha256": "6e15e9f18c2af87e4966578605a4a8cb34b7f0cde125501ba0927cee8798135c",
+      "verification_key_bytes": 4204,
+      "production_r1cs_sha256": "0991f213d8835c78380afaded4b276d2e8fe158774531fa6eaa0ef9e16590e24",
+      "production_r1cs_bytes": 110299404,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_freeze_N16_Q4_k4/verification_key.json",
+      "verification_key_sha256": "a1586bf0870c0bec298ff103470d7ed23cbada550f0538e4bf6e69add11fa873",
+      "verification_key_bytes": 3841,
+      "production_r1cs_sha256": "172fe8d787dc3cf9f9c18984fb7723ab648d89e99ba10827af1a590c213cc356",
+      "production_r1cs_bytes": 10187156,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_freeze_N256_Q2_k4/verification_key.json",
+      "verification_key_sha256": "c4bdf0e71a133f3e110528e8a43645635f2354a5a0d2f7d00a62c5639223e34e",
+      "verification_key_bytes": 3838,
+      "production_r1cs_sha256": "75227b93e33958cbf83396257acd5de4448fcaaf475dec0d3872f091f006785b",
+      "production_r1cs_bytes": 12337316,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_freeze_N64_Q2_k4/verification_key.json",
+      "verification_key_sha256": "54ee3f67b92f5a30be8715f6043acadbc983a78c19136dd96c5406f54c005658",
+      "verification_key_bytes": 3839,
+      "production_r1cs_sha256": "d941ec8709e35b99140723827157019cb430a0b690b3e46b1b4a0327b488e538",
+      "production_r1cs_bytes": 10500260,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_N256_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_N256_Q2_k4/verification_key.json",
+      "verification_key_sha256": "fe3c2743274ac403e64da1e05c9e84ef1427aa3e3c94d463efd79c0c91dc9a24",
+      "verification_key_bytes": 4021,
+      "production_r1cs_sha256": "95a355a8fb288c1fda564fcbb6b8be2dc0eaae4e10f6d25d5cb2d131c702dcb7",
+      "production_r1cs_bytes": 16212596,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_N64_Q2_k4/verification_key.json",
+      "verification_key_sha256": "86144c3dd8055729505f519b07ae6b35e5963e0d3db021d13216ff0403e7995f",
+      "verification_key_bytes": 4020,
+      "production_r1cs_sha256": "362a18cf17c36f616f750a0089c406917660321d4defa615a77eef97d36839af",
+      "production_r1cs_bytes": 13457780,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_strong_N16_Q4_k4/verification_key.json",
+      "verification_key_sha256": "53efa81f08729a84726f8eb94c320d4cd45e310713c78c2e4b89aa20cb9d2d30",
+      "verification_key_bytes": 4022,
+      "production_r1cs_sha256": "f4650a85b0b84c449e06ff7960e63e18e074d57189ea3c570447c21ea9fcce90",
+      "production_r1cs_bytes": 12108684,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_strong_N256_Q2_k4/verification_key.json",
+      "verification_key_sha256": "77c6be1c3e9bf524e5a4f4d9ff48febc1d6e98d2eb4cdd50824da69f7051a8ee",
+      "verification_key_bytes": 4019,
+      "production_r1cs_sha256": "9db3eecec34267a5221fa62a90b2b3faa16e6a3677c461075858fbe422f55f8f",
+      "production_r1cs_bytes": 16606684,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "verification_key_relpath": "circom/build/fw_delta_light_strong_N64_Q2_k4/verification_key.json",
+      "verification_key_sha256": "c92a5ab0bbd310a1d0f1443174652b4c1d1dee4289fb55b523fb74ebe2010e1d",
+      "verification_key_bytes": 4022,
+      "production_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "production_r1cs_bytes": 13851868,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N16_Q4_b0_K4/verification_key.json",
+      "verification_key_sha256": "1a5b63e85beee3fbe9617627a1633b05f5555d9f2f9e97ed2ae970b8d55e30fa",
+      "verification_key_bytes": 3662,
+      "production_r1cs_sha256": "5ffa71518e3635ee3529176ec3088c4eb6d0a91b0b64f633ecb8e544f257dd7a",
+      "production_r1cs_bytes": 21553972,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b1_K4",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N16_Q4_b1_K4/verification_key.json",
+      "verification_key_sha256": "0749110c3c871e0195a23dc3768a1f8c22dbf583d19d3c7891db53ad5efe3657",
+      "verification_key_bytes": 3654,
+      "production_r1cs_sha256": "67bf353ff53c62066966c98a9290233cc7cfee73b6fbc81bd6138b68f8808918",
+      "production_r1cs_bytes": 24387300,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K12",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N256_Q2_b2_K12/verification_key.json",
+      "verification_key_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+      "verification_key_bytes": 2597,
+      "production_r1cs_sha256": "3274feb7bb6ae4ab0310452049744fae8f4a2515452fb156d4b23dd612091388",
+      "production_r1cs_bytes": 297250880,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N256_Q2_b2_K28/verification_key.json",
+      "verification_key_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+      "verification_key_bytes": 2597,
+      "production_r1cs_sha256": "3c1f13ad523904fc94566b1128f0c9893fd138431b453bcf86238f3a0e55dc50",
+      "production_r1cs_bytes": 360035456,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N64_Q2_b2_K12/verification_key.json",
+      "verification_key_sha256": "27703db1c3da9b21610b4bf7d85dcd7936d2b75a338a9a17c21783efa204b9af",
+      "verification_key_bytes": 3656,
+      "production_r1cs_sha256": "aab2b8c0f8cf1bc782b22d70e8206728484ac37c45b3557235d0b264d55c9b9f",
+      "production_r1cs_bytes": 98277248,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "verification_key_relpath": "circom/build/fw_full_ckpt_lookup_N64_Q2_b2_K8/verification_key.json",
+      "verification_key_sha256": "adf771b5df47b2a2e1919039317e85aaecaf3d58974436e1c3cf6e823720b884",
+      "verification_key_bytes": 3653,
+      "production_r1cs_sha256": "26ad737b4424acd5f2889fca93fa335a7adc11fda8e84fcd0956470f16d6f7db",
+      "production_r1cs_bytes": 86423216,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_N64_Q2_b2_K12",
+      "verification_key_relpath": "circom/build/fw_full_N64_Q2_b2_K12/verification_key.json",
+      "verification_key_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+      "verification_key_bytes": 2597,
+      "production_r1cs_sha256": "266165792f430f3e62708f8917a0870de4ffc0699057c152349542d9aef7d463",
+      "production_r1cs_bytes": 175597760,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_N64_Q2_b2_K8",
+      "verification_key_relpath": "circom/build/fw_full_N64_Q2_b2_K8/verification_key.json",
+      "verification_key_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+      "verification_key_bytes": 2597,
+      "production_r1cs_sha256": "a320eaabc83beeddeaea9473e0c6290e4dd642c09978e5540df364e9c822e564",
+      "production_r1cs_bytes": 137970224,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N16_Q4_b0_K4/verification_key.json",
+      "verification_key_sha256": "ab95a2f91a557e969faac96ea4300b1f6fda212e41e145f18dbc215ea94f0ff2",
+      "verification_key_bytes": 3476,
+      "production_r1cs_sha256": "50e7d3b8e58c2ac5be21965b4ffa69f4d5240f40bea41a8b8494489abd84e3e6",
+      "production_r1cs_bytes": 15408484,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N16_Q4_b1_K4",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N16_Q4_b1_K4/verification_key.json",
+      "verification_key_sha256": "6a887daffef5907007058ea98b4e1e739f458039a0b77807cfc1051d3ccebc40",
+      "verification_key_bytes": 3475,
+      "production_r1cs_sha256": "9671cf056f0f29bf1e90ee0e1b25aa1eab7f996d85dba54da57cec9c6d2a923f",
+      "production_r1cs_bytes": 18230980,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K12",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N256_Q2_b2_K12/verification_key.json",
+      "verification_key_sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b",
+      "verification_key_bytes": 2565,
+      "production_r1cs_sha256": "aa9b8e25d6f1111029fd2c992228411e4d13af3340393430adc47e13b420c477",
+      "production_r1cs_bytes": 195363520,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N256_Q2_b2_K28/verification_key.json",
+      "verification_key_sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b",
+      "verification_key_bytes": 2565,
+      "production_r1cs_sha256": "00222b6dddc31a4595262748af79204737599d0a3473d375fc4fe742e4b700ff",
+      "production_r1cs_bytes": 255455744,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N64_Q2_b2_K12/verification_key.json",
+      "verification_key_sha256": "89ad878649c46ba5ac5f8f0698896760545827c5d920cb54726e3c3357aab285",
+      "verification_key_bytes": 3473,
+      "production_r1cs_sha256": "0ea0a678b7ead8edcd50b475138c891c2e18c55658fe27e7dd78d6c2f6a72fc0",
+      "production_r1cs_bytes": 72888064,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "verification_key_relpath": "circom/build/fw_full_pure_lookup_N64_Q2_b2_K8/verification_key.json",
+      "verification_key_sha256": "5b526592ee814c1e6347d8d58f4ca2f2367f606bfbef9821243de620eae6c0ff",
+      "verification_key_bytes": 3475,
+      "production_r1cs_sha256": "378ef4f4a3ece3668c819f8cb2a5c7185bbae1c09f0dd9c58980f76f695292b7",
+      "production_r1cs_bytes": 61203312,
+      "constraints": null,
+      "domain_power": null
+    },
+    {
+      "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+      "constraints": 506688,
+      "domain": 524288,
+      "production_r1cs_sha256": "47d3e6db161e12fea04f8ed5dd5d9a9411152c4424846115143348187a17084c",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_full_pure_lookup_N128_Q2_b2_K28.verification_key.json",
+      "verification_key_sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b",
+      "batch": "VI-N128"
+    },
+    {
+      "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+      "constraints": 588992,
+      "domain": 1048576,
+      "production_r1cs_sha256": "e1bc3aaead960707f1351ebe14e7b0cb78d69df653a82b1934e5b8f339b8ff9b",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_full_ckpt_lookup_N128_Q2_b2_K28.verification_key.json",
+      "verification_key_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+      "batch": "VI-N128"
+    },
+    {
+      "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+      "constraints": 28008,
+      "domain": 32768,
+      "production_r1cs_sha256": "9f9ace5457d56455ab7177418cdab71a9b290c4baedc25c68e9e94d1fa207f3a",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_delta_light_freeze_N128_Q2_k4.verification_key.json",
+      "verification_key_sha256": "caaed0a6ba1a1e6ea87246cd68952ac816193c6389fc744b48b4b53d97ace8dc",
+      "batch": "VI-N128"
+    },
+    {
+      "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+      "constraints": 74626,
+      "domain": 131072,
+      "production_r1cs_sha256": "3393f506371a3e6a0f05d2fbc5d76e9efb2ab462105a210776a4520af404fd14",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_delta_cert_freeze_N128_Q2_k2_b2.verification_key.json",
+      "verification_key_sha256": "1566d5ab87b3d01960162bba1dea1ef61a8ec012f3fa900a2e937f4d4bb858fc",
+      "batch": "VI-N128"
+    },
+    {
+      "circuit": "fw_delta_light_strong_N128_Q2_k4",
+      "constraints": 33444,
+      "domain": 65536,
+      "production_r1cs_sha256": "4e87b37ddea02c2b73f056d662c96043bf51e6769e12d05a894296da95916a7c",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_delta_light_strong_N128_Q2_k4.verification_key.json",
+      "verification_key_sha256": "e55c27a11d76216ce19ba550e0b00f02550f2bfab7b51ee5822fad3bbe9d16ea",
+      "batch": "VI-N128"
+    },
+    {
+      "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+      "constraints": 141000,
+      "domain": 262144,
+      "production_r1cs_sha256": "8c2404f041dd1ea0350d19fdc76adab7932b6eda0de0afaf543b3ca26dd963d4",
+      "verification_key_relpath": "circom/m8_n128_sensitivity/vks/fw_delta_cert_N128_Q2_k2_b2.verification_key.json",
+      "verification_key_sha256": "27146d99389de43a6a81bda984a13d67fda23032b1d65d6aa45308a72d41a3fd",
+      "batch": "VI-N128"
+    }
+  ]
+}

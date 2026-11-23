@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T07:51:52.160Z",
+  "pure_seed_circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+  "pure_seed_proof_file": "proofs_security/pure_anchor_seed_v0.json",
+  "pure_seed_groth16_verified": true,
+  "attack_description": "Valid FULL-Pure proof updates current_safe without certifying aux_root; attacker attaches a fabricated all-zero aux tree and deletes protecting DENY slot 0 (making config unsafe) via R1CS-valid DELTA-Light/Strong/Cert inputs.",
+  "cases": [
+    {
+      "id": "pure_seed_forged_zero_aux_to_light",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "mode": "light",
+      "forged_aux_root": "3658489640083268777522688983027853880411120051325381443966630697277874161445",
+      "attacked_config_exact_safe": false,
+      "standalone_circuit_r1cs_satisfied_with_forged_aux": true,
+      "m4_checkEnvelope_rejected": true,
+      "m4_checkEnvelope_error": "ANCHOR_MISMATCH",
+      "strict_state_machine_rejected": true,
+      "strict_state_machine_error": "PURE_ANCHOR_MISSING_AUX"
+    },
+    {
+      "id": "pure_seed_forged_zero_aux_to_strong",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "forged_aux_root": "3658489640083268777522688983027853880411120051325381443966630697277874161445",
+      "attacked_config_exact_safe": false,
+      "standalone_circuit_r1cs_satisfied_with_forged_aux": true,
+      "m4_checkEnvelope_rejected": true,
+      "m4_checkEnvelope_error": "ANCHOR_MISMATCH",
+      "strict_state_machine_rejected": true,
+      "strict_state_machine_error": "PURE_ANCHOR_MISSING_AUX"
+    },
+    {
+      "id": "pure_seed_forged_zero_aux_to_cert",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "forged_aux_root": "3658489640083268777522688983027853880411120051325381443966630697277874161445",
+      "attacked_config_exact_safe": false,
+      "standalone_circuit_r1cs_satisfied_with_forged_aux": true,
+      "m4_checkEnvelope_rejected": true,
+      "m4_checkEnvelope_error": "ANCHOR_MISMATCH",
+      "strict_state_machine_rejected": true,
+      "strict_state_machine_error": "PURE_ANCHOR_MISSING_AUX"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T08:59:24.683Z",
+  "positive": [
+    {
+      "id": "N16_moj_light_freeze",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_light_freeze_delete_nonrisky_deny",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_light_freeze_inherited_allow",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_cert2_freeze_new_risky_allow",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_light_freeze_harmless",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_cert2_freeze_new_risky_allow",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "r1cs_satisfied": true
+    }
+  ],
+  "negative": [
+    {
+      "id": "freeze_light_delete_risky_deny",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLightFreeze_241 line: 133"
+    },
+    {
+      "id": "freeze_light_narrow_risky_deny",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLightFreeze_241 line: 145"
+    },
+    {
+      "id": "freeze_light_demote_risky_deny",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLightFreeze_241 line: 138"
+    },
+    {
+      "id": "freeze_light_promote_risky_allow",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLightFreeze_241 line: 169"
+    },
+    {
+      "id": "freeze_light_expand_risky_allow",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLightFreeze_241 line: 169"
+    },
+    {
+      "id": "freeze_cert_forged_cite_slot",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template VerifyCoverCertNoAux_248 line: 101\nError in template DeltaCertFreeze_249 line: 209"
+    },
+    {
+      "id": "freeze_cert_demote_risky_deny",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "method": "malicious_input_bypassed_js_router",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaCertFreeze_249 line: 138"
+    },
+    {
+      "id": "freeze_light_wire_forged_new_root",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "direct_wtns_wire_mutation",
+      "signal": "main.new_cfg_root",
+      "rejected": true
+    },
+    {
+      "id": "freeze_light_wire_force_inherited_zero",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "method": "direct_wtns_wire_mutation",
+      "signal": "main.inherited[0]",
+      "rejected": true
+    },
+    {
+      "id": "freeze_cert_wire_forged_new_root",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "method": "direct_wtns_wire_mutation",
+      "signal": "main.new_cfg_root",
+      "rejected": true
+    }
+  ],
+  "pure_anchor_accepted_for_delta_freeze": true
+}

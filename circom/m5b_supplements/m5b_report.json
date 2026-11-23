@@ -1,0 +1,465 @@
+{
+  "complete": true,
+  "sealed": true,
+  "evidence_verification": {
+    "total_proofs_verified": 131,
+    "unreferenced_proof_files": 0,
+    "counts_by_suite": {
+      "M5-3_inheritance_ablation": 60,
+      "M5-5_pure_anchor_seed": 1,
+      "M5-5_n256_k12_bridge": 10,
+      "M5-2_moj_stageB_b1": 30,
+      "M5-2_moj_stageB_b0": 30
+    }
+  },
+  "m5_3_inheritance_ablation": {
+    "trace": "trace_N64_inheritance_ablation.json",
+    "steps": 11,
+    "comparisons": [
+      {
+        "architecture": "pure_full",
+        "counts": {
+          "pure_lookup": 11
+        },
+        "update_total_ms": 120541.41969999994,
+        "bootstrap_ms": 13496.9456,
+        "update_total_with_bootstrap_ms": 134038.36529999995,
+        "p50_ms": 10800.618199999997,
+        "p95_ms": 11778.473000000005,
+        "max_ms": 11778.473000000005,
+        "speedup_vs_pure_upd": 1,
+        "speedup_vs_pure_with_boot": 1,
+        "speedup_vs_weak_light_full_upd": 0.9884488128357434,
+        "speedup_vs_weak_light_full_with_boot": 0.985646205877744,
+        "speedup_vs_strong_light_full_upd": 0.42675041764088334,
+        "speedup_vs_strong_light_full_with_boot": 0.47194465449065
+      },
+      {
+        "architecture": "weak_light_full",
+        "counts": {
+          "ckpt_lookup": 9,
+          "light": 2
+        },
+        "update_total_ms": 119149.02320000003,
+        "bootstrap_ms": 12965.382999999973,
+        "update_total_with_bootstrap_ms": 132114.4062,
+        "p50_ms": 12046.536699999968,
+        "p95_ms": 14759.328599999979,
+        "max_ms": 14759.328599999979,
+        "speedup_vs_pure_upd": 1.0116861763747964,
+        "speedup_vs_pure_with_boot": 1.014562825927457,
+        "speedup_vs_weak_light_full_upd": 1,
+        "speedup_vs_weak_light_full_with_boot": 1,
+        "speedup_vs_strong_light_full_upd": 0.43173749828945274,
+        "speedup_vs_strong_light_full_with_boot": 0.47881750234139114
+      },
+      {
+        "architecture": "strong_light_full",
+        "counts": {
+          "strong": 7,
+          "ckpt_lookup": 4
+        },
+        "update_total_ms": 51441.101199999976,
+        "bootstrap_ms": 11817.588800000027,
+        "update_total_with_bootstrap_ms": 63258.69,
+        "p50_ms": 1764.7692999999272,
+        "p95_ms": 10073.231300000043,
+        "max_ms": 10073.231300000043,
+        "speedup_vs_pure_upd": 2.343290032445884,
+        "speedup_vs_pure_with_boot": 2.1188925236991145,
+        "speedup_vs_weak_light_full_upd": 2.316222250700964,
+        "speedup_vs_weak_light_full_with_boot": 2.08847837664675,
+        "speedup_vs_strong_light_full_upd": 1,
+        "speedup_vs_strong_light_full_with_boot": 1
+      },
+      {
+        "architecture": "weak_light_cert2_full",
+        "counts": {
+          "cert": 8,
+          "light": 2,
+          "ckpt_lookup": 1
+        },
+        "update_total_ms": 63311.11790000007,
+        "bootstrap_ms": 9561.009100000025,
+        "update_total_with_bootstrap_ms": 72872.1270000001,
+        "p50_ms": 6136.156799999997,
+        "p95_ms": 10461.748700000055,
+        "max_ms": 10461.748700000055,
+        "speedup_vs_pure_upd": 1.9039534239530433,
+        "speedup_vs_pure_with_boot": 1.839363976572274,
+        "speedup_vs_weak_light_full_upd": 1.8819605016009344,
+        "speedup_vs_weak_light_full_with_boot": 1.8129621247366614,
+        "speedup_vs_strong_light_full_upd": 0.812512918840751,
+        "speedup_vs_strong_light_full_with_boot": 0.8680779964059498
+      },
+      {
+        "architecture": "strong_light_cert2_full",
+        "counts": {
+          "strong": 7,
+          "cert": 3,
+          "ckpt_lookup": 1
+        },
+        "update_total_ms": 41379.951499999734,
+        "bootstrap_ms": 9890.037899999996,
+        "update_total_with_bootstrap_ms": 51269.98939999973,
+        "p50_ms": 1865.5771999999997,
+        "p95_ms": 9620.19849999994,
+        "max_ms": 9620.19849999994,
+        "speedup_vs_pure_upd": 2.9130391730884635,
+        "speedup_vs_pure_with_boot": 2.6143630390530306,
+        "speedup_vs_weak_light_full_upd": 2.879390112383307,
+        "speedup_vs_weak_light_full_with_boot": 2.5768370102296276,
+        "speedup_vs_strong_light_full_upd": 1.2431406837197552,
+        "speedup_vs_strong_light_full_with_boot": 1.233834661179008
+      }
+    ]
+  },
+  "m5_5_security_boundary": {
+    "pure_anchor_negative_cases": 3,
+    "pure_anchor_all_rejected": true,
+    "positive_mapping_controls": [
+      {
+        "id": "positive_control_N64_ckpt_lookup_K8",
+        "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+        "mapped_wires": 205934,
+        "formal_wires": 205934,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": true
+      },
+      {
+        "id": "positive_control_N64_strong_inherited",
+        "circuit": "fw_delta_light_strong_N64_Q2_k4",
+        "mapped_wires": 30327,
+        "formal_wires": 30327,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": true
+      }
+    ],
+    "malicious_witness_production_r1cs_rejections": [
+      {
+        "id": "unlocked_citation_with_consistent_aux_root",
+        "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+        "omitted_in_diag_only": "circuits/fw_common.circom:810 (geometry.need_leaf[l] * (1 - lockAcc[l][N]) === 0)",
+        "formal_r1cs_sha256": "26ad737b4424acd5f2889fca93fa335a7adc11fda8e84fcd0956470f16d6f7db",
+        "mapped_wires": 205934,
+        "formal_wires": 205934,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": false,
+        "formal_r1cs_rejected": true
+      },
+      {
+        "id": "promote_priority",
+        "circuit": "fw_delta_light_strong_N64_Q2_k4",
+        "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+        "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+        "mapped_wires": 30327,
+        "formal_wires": 30327,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": false,
+        "formal_r1cs_rejected": true
+      },
+      {
+        "id": "expand_allow_box",
+        "circuit": "fw_delta_light_strong_N64_Q2_k4",
+        "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+        "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+        "mapped_wires": 30327,
+        "formal_wires": 30327,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": false,
+        "formal_r1cs_rejected": true
+      },
+      {
+        "id": "insert_new_risky_allow",
+        "circuit": "fw_delta_light_strong_N64_Q2_k4",
+        "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+        "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+        "mapped_wires": 30327,
+        "formal_wires": 30327,
+        "unmapped_wires": 0,
+        "formal_r1cs_satisfied": false,
+        "formal_r1cs_rejected": true
+      }
+    ],
+    "negative_layer_matrix_counts": {
+      "wasm_constraint_assert": 6,
+      "r1cs_wtns_check": 4,
+      "wasm_constraint_assert + formal_r1cs_wtns_check": 4,
+      "protocol_verifier": 9
+    },
+    "total_negative_cases": 23
+  },
+  "m5_5_n256_k12_bridge_scaling": [
+    {
+      "label": "Pure-Lookup (N=64, K=12) [M4 ref]",
+      "constraints": 213732,
+      "domain": 262144,
+      "witness_ms": 316.5189000000246,
+      "prove_ms": 7802.407199999958
+    },
+    {
+      "label": "Pure-Lookup (N=256, K=12) [M5B bridge]",
+      "constraints": 538620,
+      "domain": 1048576,
+      "witness_ms": 755.9961999999941,
+      "prove_ms": 19055.6014
+    },
+    {
+      "label": "Pure-Lookup (N=256, K=28) [M4 ref]",
+      "constraints": 768444,
+      "domain": 1048576,
+      "witness_ms": 965.2789999999804,
+      "prove_ms": 20256.004000000074
+    },
+    {
+      "label": "Ckpt-Lookup (N=64, K=12) [M4 ref]",
+      "constraints": 250660,
+      "domain": 262144,
+      "witness_ms": 375.55259999999544,
+      "prove_ms": 9052.932700000005
+    },
+    {
+      "label": "Ckpt-Lookup (N=256, K=12) [M5B bridge]",
+      "constraints": 686908,
+      "domain": 1048576,
+      "witness_ms": 994.1812999999966,
+      "prove_ms": 22025.221300000005
+    },
+    {
+      "label": "Ckpt-Lookup (N=256, K=28) [M4 ref]",
+      "constraints": 933180,
+      "domain": 1048576,
+      "witness_ms": 1184.9738999999827,
+      "prove_ms": 22569.544399999897
+    }
+  ],
+  "m5_2_moj_stageA": {
+    "head_commit_sha": "59ef9fccefa072c5d6eb0fef3f1ea56188e600af",
+    "head_commit_date": "2026-11-20 17:11:50 +0000",
+    "preregistered_policy_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+    "total_commits_touching_vpc_nacls": 76,
+    "git_ancestry_breakdown": {
+      "main_first_parent": 15,
+      "pr_intermediate_commits": 61
+    },
+    "commit_era_counts": {
+      "pre_refactor_legacy_2021_2022": 16,
+      "modern_declarative_2022_2026": 60
+    },
+    "modern_commit_status_counts": {
+      "invalid_cidr_syntax": 1,
+      "ok": 56,
+      "terraform_invalid_commit": 3
+    },
+    "head_environment_count": 38,
+    "head_total_nacl_direction_tables": 304,
+    "head_zero_silent_drop_ledger": {
+      "resolved_5d": 1104,
+      "resolved_all_proto_projected": 1406,
+      "unsupported_protocol": 0,
+      "unresolved_external_ref": 0,
+      "invalid_cidr_syntax": 0
+    },
+    "head_capacity_histogram": {
+      "16": 300,
+      "32": 4
+    },
+    "head_max_active_rules_per_direction": {
+      "ingress": 11,
+      "egress": 18
+    },
+    "head_preregistered_policy_summary_ingress": {
+      "P_admin_rdp": {
+        "safe_tables": 152,
+        "unsafe_tables": 0,
+        "shadowed_safe_tables": 114,
+        "max_risky": 8,
+        "max_b": 0
+      },
+      "P_admin_ssh": {
+        "safe_tables": 152,
+        "unsafe_tables": 0,
+        "shadowed_safe_tables": 0,
+        "max_risky": 0,
+        "max_b": 0
+      },
+      "P_admin_combined": {
+        "safe_tables": 152,
+        "unsafe_tables": 0,
+        "shadowed_safe_tables": 114,
+        "max_risky": 8,
+        "max_b": 0
+      },
+      "P_db": {
+        "safe_tables": 38,
+        "unsafe_tables": 114,
+        "shadowed_safe_tables": 0,
+        "max_risky": 0,
+        "max_b": 0
+      },
+      "P_smb": {
+        "safe_tables": 152,
+        "unsafe_tables": 0,
+        "shadowed_safe_tables": 0,
+        "max_risky": 0,
+        "max_b": 0
+      }
+    }
+  },
+  "m5_2_moj_stageB_b0_tightened": {
+    "scope_id": "200",
+    "policy_explanation": {
+      "policy_name": "P_admin_rdp",
+      "Q": 4,
+      "F_q_meaning": [
+        "F_0: src 0.0.0.0-9.255.255.255 -> dst any, TCP dp=3389",
+        "F_1: src 11.0.0.0-172.15.255.255 -> dst any, TCP dp=3389",
+        "F_2: src 172.32.0.0-192.167.255.255 -> dst any, TCP dp=3389",
+        "F_3: src 192.169.0.0-255.255.255.255 -> dst any, TCP dp=3389"
+      ],
+      "risky_instance_alignment": "In general-private and general-data ingress tables, one broad ALLOW (rule 5100: 0.0.0.0/0 TCP 1024-65535) intersects all 4 non-RFC1918 intervals -> exact risky_count=4 (matching K_cov=4). In general-public ingress tables (not replayed as dynamic traces because 0 post-#39 ingress edits occurred), two broad ALLOW rules (5100 and 7100) yield fleet-wide max_risky=8."
+    },
+    "circuits": {
+      "fw_full_pure_lookup_N16_Q4_b0_K4": {
+        "constraints": 42868,
+        "wires": 41814,
+        "domain": 65536,
+        "zkey_bytes": 32663340,
+        "vk_bytes": 3476,
+        "asset_load_ms": 14.076099999999997
+      },
+      "fw_full_ckpt_lookup_N16_Q4_b0_K4": {
+        "constraints": 51208,
+        "wires": 50166,
+        "domain": 65536,
+        "zkey_bytes": 40772400,
+        "vk_bytes": 3662,
+        "asset_load_ms": 16.05520000000024
+      },
+      "fw_delta_light_strong_N16_Q4_k4": {
+        "constraints": 28212,
+        "wires": 27883,
+        "domain": 32768,
+        "zkey_bytes": 19866780,
+        "vk_bytes": 4022,
+        "asset_load_ms": 11.192700000000514
+      }
+    },
+    "scopes": {
+      "laa-development/general-private/ingress": {
+        "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+        "steps": 2,
+        "actual_risky_instances": 4,
+        "pure_update_s": 4.3361108999999995,
+        "pure_with_boot_s": 6.520601800000001,
+        "light_update_s": 3.6180885999999957,
+        "light_with_boot_s": 6.416739599999997,
+        "speedup_update_only": 1.1984534872916062,
+        "speedup_with_bootstrap": 1.016186132907747,
+        "first_breakeven_step_with_bootstrap": 2
+      },
+      "cica-development/general-private/ingress": {
+        "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+        "steps": 3,
+        "actual_risky_instances": 4,
+        "pure_update_s": 6.596682800000003,
+        "pure_with_boot_s": 8.842664500000003,
+        "light_update_s": 4.890193899999991,
+        "light_with_boot_s": 7.603467799999991,
+        "speedup_update_only": 1.3489613980337292,
+        "speedup_with_bootstrap": 1.1629778322991007,
+        "first_breakeven_step_with_bootstrap": 1
+      },
+      "cica-production/general-private/ingress": {
+        "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+        "steps": 4,
+        "actual_risky_instances": 4,
+        "pure_update_s": 9.064581100000003,
+        "pure_with_boot_s": 11.284944900000003,
+        "light_update_s": 6.5866878,
+        "light_with_boot_s": 9.181748599999999,
+        "speedup_update_only": 1.3761971684766967,
+        "speedup_with_bootstrap": 1.229062719055497,
+        "first_breakeven_step_with_bootstrap": 1
+      },
+      "cica-production/general-data/ingress": {
+        "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+        "steps": 2,
+        "actual_risky_instances": 4,
+        "pure_update_s": 4.389980100000001,
+        "pure_with_boot_s": 6.493738599999997,
+        "light_update_s": 3.10138930000001,
+        "light_with_boot_s": 5.654804400000009,
+        "speedup_update_only": 1.4154882458645184,
+        "speedup_with_bootstrap": 1.1483577752043885,
+        "first_breakeven_step_with_bootstrap": 1
+      }
+    }
+  },
+  "m5_2_moj_stageB_b1_prototype": {
+    "circuits": {
+      "fw_full_pure_lookup_N16_Q4_b1_K4": {
+        "constraints": 52504,
+        "wires": 51258,
+        "domain": 65536,
+        "zkey_bytes": 38686044,
+        "vk_bytes": 3475,
+        "asset_load_ms": 13.626700000000028
+      },
+      "fw_full_ckpt_lookup_N16_Q4_b1_K4": {
+        "constraints": 60912,
+        "wires": 59674,
+        "domain": 65536,
+        "zkey_bytes": 46821744,
+        "vk_bytes": 3654,
+        "asset_load_ms": 17.930199999999786
+      },
+      "fw_delta_light_strong_N16_Q4_k4": {
+        "constraints": 28212,
+        "wires": 27883,
+        "domain": 32768,
+        "zkey_bytes": 19866780,
+        "vk_bytes": 4022,
+        "asset_load_ms": 11.685999999999694
+      }
+    },
+    "scopes": {
+      "laa-development/general-private/ingress": {
+        "commit38_misconfig_rejected": true,
+        "pure_update_s": 4.466824600000002,
+        "pure_with_boot_s": 6.772024100000002,
+        "light_update_s": 3.267873,
+        "light_with_boot_s": 5.973205499999998,
+        "speedup_update_only": 1.3668905125749997,
+        "speedup_with_bootstrap": 1.133733654400473
+      },
+      "cica-development/general-private/ingress": {
+        "commit38_misconfig_rejected": true,
+        "pure_update_s": 7.101174299999995,
+        "pure_with_boot_s": 9.266547499999996,
+        "light_update_s": 4.916339999999993,
+        "light_with_boot_s": 7.595969699999991,
+        "speedup_update_only": 1.4444026043764275,
+        "speedup_with_bootstrap": 1.2199294976123993
+      },
+      "cica-production/general-private/ingress": {
+        "commit38_misconfig_rejected": true,
+        "pure_update_s": 8.956839900000006,
+        "pure_with_boot_s": 11.201862700000005,
+        "light_update_s": 6.692689000000013,
+        "light_with_boot_s": 9.350887100000014,
+        "speedup_update_only": 1.3383021234065993,
+        "speedup_with_bootstrap": 1.197946524239394
+      },
+      "cica-production/general-data/ingress": {
+        "commit38_misconfig_rejected": true,
+        "pure_update_s": 4.4718843000000055,
+        "pure_with_boot_s": 6.6966691000000065,
+        "light_update_s": 3.143317400000029,
+        "light_with_boot_s": 5.807296700000036,
+        "speedup_update_only": 1.422663934606147,
+        "speedup_with_bootstrap": 1.153147401612865
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "positive": [
+    {
+      "id": "N64_weak_harmless",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_strong_harmless",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_strong_inherited",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_cert2_risky",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_cert4_risky",
+      "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_pure_lookup_K8",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_ckpt_lookup_K8",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_merkle_K8",
+      "circuit": "fw_full_N64_Q2_b2_K8",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_pure_lookup_K12",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_ckpt_lookup_K12",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N64_merkle_K12",
+      "circuit": "fw_full_N64_Q2_b2_K12",
+      "r1cs_satisfied": true
+    }
+  ],
+  "negative": [
+    {
+      "id": "lookup_forged_cited_slot",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template VerifyCoverCertLookup_249 line: 795\nError in template FullAuditLookup_250 line: 141\n"
+    },
+    {
+      "id": "lookup_forged_cited_rule_salt",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template VerifyCoverCertLookup_249 line: 795\nError in template FullAuditLookup_250 line: 141\n"
+    },
+    {
+      "id": "lookup_duplicate_pool_item",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template FullRiskPool_234 line: 107\nError in template FullAuditLookup_250 line: 107\n"
+    },
+    {
+      "id": "checkpoint_remove_referenced_lock",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template FullAuditLookup_324 line: 95\n"
+    },
+    {
+      "id": "strong_changed_policy",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLight_314 line: 60\n"
+    },
+    {
+      "id": "strong_version_jump",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLight_314 line: 51\n"
+    },
+    {
+      "id": "strong_force_inheritance_false",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "method": "direct_witness_wire_mutation",
+      "signal": "main.inherited[0]",
+      "rejected": true
+    },
+    {
+      "id": "strong_forged_new_root",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "method": "direct_witness_wire_mutation",
+      "signal": "main.new_cfg_root",
+      "rejected": true
+    },
+    {
+      "id": "lookup_forged_public_cfg_root",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "method": "direct_witness_wire_mutation",
+      "signal": "main.cfg_root",
+      "rejected": true
+    },
+    {
+      "id": "checkpoint_forged_public_aux_root",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "method": "direct_witness_wire_mutation",
+      "signal": "main.aux_root[0]",
+      "rejected": true
+    }
+  ],
+  "verifier_negative": [
+    {
+      "id": "unknown_circuit",
+      "rejected": true
+    },
+    {
+      "id": "wrong_scope",
+      "rejected": true
+    },
+    {
+      "id": "wrong_policy",
+      "rejected": true
+    },
+    {
+      "id": "wrong_anchor",
+      "rejected": true
+    },
+    {
+      "id": "invalid_signature",
+      "rejected": true
+    },
+    {
+      "id": "proof_signals_differ_from_snapshot",
+      "rejected": true
+    }
+  ],
+  "complete": true
+}

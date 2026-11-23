@@ -1,0 +1,442 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T09:01:45.935Z",
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+    "logical_cpus": 4,
+    "available_parallelism": 4,
+    "physical_cores": null,
+    "ram_bytes": 34078011392,
+    "os": "Windows 11 Home China",
+    "os_release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.21.0",
+    "snarkjs": "0.7.5",
+    "ffjavascript": "0.2.63",
+    "actual_logical_cpus": 24,
+    "worker_limit": 4,
+    "affinity_mask": "21760"
+  },
+  "records": [
+    {
+      "id": "N16_light_freeze",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "constraints": 28208,
+      "wires": 27674,
+      "domain": 32768,
+      "zkey_bytes": 19023344,
+      "vk_bytes": 3841,
+      "asset_load_ms": 8.02940000000001,
+      "witness_stats": {
+        "n": 5,
+        "mean": 80.15047999999997,
+        "p50": 77.9019000000003,
+        "p95": 86.29539999999997,
+        "max": 86.29539999999997
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 1264.39814,
+        "p50": 1252.1291999999999,
+        "p95": 1292.3711000000003,
+        "max": 1292.3711000000003
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 15.307340000000114,
+        "p50": 16.52480000000014,
+        "p95": 20.645799999999326,
+        "max": 20.645799999999326
+      },
+      "rows": [
+        {
+          "witness_ms": 77.9019000000003,
+          "prove_ms": 1275.8457999999996,
+          "verify_ms": 16.52480000000014,
+          "witness_density": {
+            "wires": 27674,
+            "nonzero": 20797,
+            "fraction": 0.751499602514996
+          },
+          "envelope_ms": 0.2622000000001208,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N16_light_freeze_r1_0001.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 75.76789999999983,
+          "prove_ms": 1252.1291999999999,
+          "verify_ms": 20.079000000000633,
+          "envelope_ms": 0.2294000000001688,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N16_light_freeze_r2_0002.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 76.04429999999957,
+          "prove_ms": 1250.9634999999998,
+          "verify_ms": 9.743900000000394,
+          "envelope_ms": 0.13299999999981083,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N16_light_freeze_r3_0003.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 86.29539999999997,
+          "prove_ms": 1250.6811000000007,
+          "verify_ms": 20.645799999999326,
+          "envelope_ms": 0.13940000000002328,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N16_light_freeze_r4_0004.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 84.74290000000019,
+          "prove_ms": 1292.3711000000003,
+          "verify_ms": 9.54320000000007,
+          "envelope_ms": 0.123899999999594,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N16_light_freeze_r5_0005.json",
+          "actual_workers": 4
+        }
+      ]
+    },
+    {
+      "id": "N64_light_freeze",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "constraints": 26068,
+      "wires": 25742,
+      "domain": 32768,
+      "zkey_bytes": 17517712,
+      "vk_bytes": 3839,
+      "asset_load_ms": 9.418700000000172,
+      "witness_stats": {
+        "n": 5,
+        "mean": 78.14041999999972,
+        "p50": 75.72199999999975,
+        "p95": 84.68739999999889,
+        "max": 84.68739999999889
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 1367.0395999999996,
+        "p50": 1347.032799999999,
+        "p95": 1447.1751000000004,
+        "max": 1447.1751000000004
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 13.029600000000574,
+        "p50": 14.428499999999985,
+        "p95": 15.475000000000364,
+        "max": 15.475000000000364
+      },
+      "rows": [
+        {
+          "witness_ms": 75.32740000000013,
+          "prove_ms": 1347.032799999999,
+          "verify_ms": 15.475000000000364,
+          "witness_density": {
+            "wires": 25742,
+            "nonzero": 20451,
+            "fraction": 0.7944604148861782
+          },
+          "envelope_ms": 0.23509999999987485,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_light_freeze_r1_0006.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 75.72199999999975,
+          "prove_ms": 1337.6396999999997,
+          "verify_ms": 14.428499999999985,
+          "envelope_ms": 0.13770000000113214,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_light_freeze_r2_0007.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 74.92280000000028,
+          "prove_ms": 1369.1540999999997,
+          "verify_ms": 9.191499999998996,
+          "envelope_ms": 0.12560000000121363,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_light_freeze_r3_0008.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 80.04249999999956,
+          "prove_ms": 1447.1751000000004,
+          "verify_ms": 14.930700000000797,
+          "envelope_ms": 0.13100000000122236,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_light_freeze_r4_0009.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 84.68739999999889,
+          "prove_ms": 1334.1962999999996,
+          "verify_ms": 11.122300000002724,
+          "envelope_ms": 0.2507000000005064,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_light_freeze_r5_0010.json",
+          "actual_workers": 4
+        }
+      ]
+    },
+    {
+      "id": "N64_cert2_freeze",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "constraints": 69752,
+      "wires": 69043,
+      "domain": 131072,
+      "zkey_bytes": 49151600,
+      "vk_bytes": 3839,
+      "asset_load_ms": 17.356199999998353,
+      "witness_stats": {
+        "n": 5,
+        "mean": 133.72575999999898,
+        "p50": 134.03960000000006,
+        "p95": 138.3156999999992,
+        "max": 138.3156999999992
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 3652.6819200000014,
+        "p50": 3645.633700000006,
+        "p95": 3744.2472999999954,
+        "max": 3744.2472999999954
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 12.075120000000606,
+        "p50": 11.776400000002468,
+        "p95": 13.234700000000885,
+        "max": 13.234700000000885
+      },
+      "rows": [
+        {
+          "witness_ms": 128.15679999999702,
+          "prove_ms": 3697.7363000000005,
+          "verify_ms": 11.776400000002468,
+          "witness_density": {
+            "wires": 69043,
+            "nonzero": 51746,
+            "fraction": 0.7494749648769607
+          },
+          "envelope_ms": 0.2191000000020722,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_cert2_freeze_r1_0011.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 133.87870000000112,
+          "prove_ms": 3615.316500000001,
+          "verify_ms": 11.509199999996781,
+          "envelope_ms": 0.3693999999995867,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_cert2_freeze_r2_0012.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 134.03960000000006,
+          "prove_ms": 3560.475800000004,
+          "verify_ms": 13.234700000000885,
+          "envelope_ms": 0.2559999999975844,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_cert2_freeze_r3_0013.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 134.23799999999756,
+          "prove_ms": 3645.633700000006,
+          "verify_ms": 11.545500000000175,
+          "envelope_ms": 0.23240000000077998,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_cert2_freeze_r4_0014.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 138.3156999999992,
+          "prove_ms": 3744.2472999999954,
+          "verify_ms": 12.309800000002724,
+          "envelope_ms": 0.2455000000045402,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N64_cert2_freeze_r5_0015.json",
+          "actual_workers": 4
+        }
+      ]
+    },
+    {
+      "id": "N256_light_freeze",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "constraints": 29948,
+      "wires": 29630,
+      "domain": 32768,
+      "zkey_bytes": 19440880,
+      "vk_bytes": 3838,
+      "asset_load_ms": 8.703000000001339,
+      "witness_stats": {
+        "n": 5,
+        "mean": 79.69343999999982,
+        "p50": 80.19779999999446,
+        "p95": 80.81560000000172,
+        "max": 80.81560000000172
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 1526.5135800000019,
+        "p50": 1518.655000000006,
+        "p95": 1576.3478000000032,
+        "max": 1576.3478000000032
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 12.068700000000536,
+        "p50": 11.195700000003853,
+        "p95": 15.441200000001118,
+        "max": 15.441200000001118
+      },
+      "rows": [
+        {
+          "witness_ms": 80.81560000000172,
+          "prove_ms": 1576.3478000000032,
+          "verify_ms": 11.505599999996775,
+          "witness_density": {
+            "wires": 29630,
+            "nonzero": 24349,
+            "fraction": 0.8217684778940263
+          },
+          "envelope_ms": 0.2445000000006985,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_light_freeze_r1_0016.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 79.53940000000148,
+          "prove_ms": 1544.3505000000005,
+          "verify_ms": 15.441200000001118,
+          "envelope_ms": 0.11869999999908032,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_light_freeze_r2_0017.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 80.19779999999446,
+          "prove_ms": 1518.655000000006,
+          "verify_ms": 11.099699999998847,
+          "envelope_ms": 0.14050000000133878,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_light_freeze_r3_0018.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 80.20130000000063,
+          "prove_ms": 1508.1739000000016,
+          "verify_ms": 11.195700000003853,
+          "envelope_ms": 0.3254000000015367,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_light_freeze_r4_0019.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 77.71310000000085,
+          "prove_ms": 1485.0406999999977,
+          "verify_ms": 11.101300000002084,
+          "envelope_ms": 0.2449999999953434,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_light_freeze_r5_0020.json",
+          "actual_workers": 4
+        }
+      ]
+    },
+    {
+      "id": "N256_cert2_freeze",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "constraints": 79500,
+      "wires": 78827,
+      "domain": 131072,
+      "zkey_bytes": 53990560,
+      "vk_bytes": 3835,
+      "asset_load_ms": 21.791799999999057,
+      "witness_stats": {
+        "n": 5,
+        "mean": 143.96105999999708,
+        "p50": 142.10299999999552,
+        "p95": 153.2520000000004,
+        "max": 153.2520000000004
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 3862.541799999999,
+        "p50": 3847.2145999999993,
+        "p95": 3978.7999000000054,
+        "max": 3978.7999000000054
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 12.329860000003828,
+        "p50": 12.012400000006892,
+        "p95": 13.966199999995297,
+        "max": 13.966199999995297
+      },
+      "rows": [
+        {
+          "witness_ms": 142.10299999999552,
+          "prove_ms": 3847.2145999999993,
+          "verify_ms": 11.725600000005215,
+          "witness_density": {
+            "wires": 78827,
+            "nonzero": 61420,
+            "fraction": 0.7791746482804115
+          },
+          "envelope_ms": 0.216100000005099,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_cert2_freeze_r1_0021.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 146.9218999999939,
+          "prove_ms": 3978.7999000000054,
+          "verify_ms": 13.966199999995297,
+          "envelope_ms": 0.24039999999513384,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_cert2_freeze_r2_0022.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 153.2520000000004,
+          "prove_ms": 3895.5885999999955,
+          "verify_ms": 12.291600000011385,
+          "envelope_ms": 0.23879999999917345,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_cert2_freeze_r3_0023.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 140.54720000000088,
+          "prove_ms": 3818.3580999999976,
+          "verify_ms": 11.65350000000035,
+          "envelope_ms": 0.22079999999550637,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_cert2_freeze_r4_0024.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 136.98119999999471,
+          "prove_ms": 3772.7477999999974,
+          "verify_ms": 12.012400000006892,
+          "envelope_ms": 0.24149999998917338,
+          "verified": true,
+          "proof_evidence_file": "proofs/micro_N256_cert2_freeze_r5_0025.json",
+          "actual_workers": 4
+        }
+      ]
+    }
+  ]
+}

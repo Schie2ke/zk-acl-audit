@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-22T07:41:17.128Z",
+  "purpose": "N-only fixed-Kcov=12 bridge",
+  "core_source_sha256": {
+    "fw_common.circom": "19516b0cf3b7cb44679b3410b0f9fc358f3eed71faec4b80e2042d29abf3da00",
+    "fw_full_lookup_tpl.circom": "b50b7e4f41ac88de554c7068511a42cc058942deecdd179d260636fcd0461593",
+    "fw_full_risk_pool.circom": "03a6b1ec479df6cef8d8011fa4021c1dad7b95c8210a6ede0259439fa6284f27",
+    "fw_full_pure_lookup_tpl.circom": "6bc064e5af6cd06842c321fe337d77064de4b7730ebfc73ca8f9e2c28c6823e1",
+    "fw_full_ckpt_lookup_tpl.circom": "9616e3c35b1cb6f0f450d291189b5e05f506087c255b248c279856c6809f00ce"
+  },
+  "circom_opt": "--O2",
+  "node": "v24.21.0",
+  "circuits": {
+    "fw_full_pure_lookup_N256_Q2_b2_K12": {
+      "name": "fw_full_pure_lookup_N256_Q2_b2_K12",
+      "wires": 529134,
+      "constraints": 538620,
+      "private_inputs": 5124,
+      "public_inputs": 4,
+      "outputs": 0,
+      "compile_ms": 83378.7962,
+      "setup_ms": 37603.5365,
+      "setup_done": true,
+      "ptau_power": 20,
+      "ptau_file": "<ARTIFACT_ROOT>\\circom\\build\\pot20_research_final.ptau",
+      "wrapper_sha256": "886419e725de1aada80b4aa100ab25082bd9755de97d74110e23ee0c7f454ebf",
+      "artifacts": {
+        "r1cs": {
+          "file": "m5b_supplements/build_bridge/fw_full_pure_lookup_N256_Q2_b2_K12/fw_full_pure_lookup_N256_Q2_b2_K12.r1cs",
+          "bytes": 195363520,
+          "sha256": "aa9b8e25d6f1111029fd2c992228411e4d13af3340393430adc47e13b420c477"
+        },
+        "wasm": {
+          "file": "m5b_supplements/build_bridge/fw_full_pure_lookup_N256_Q2_b2_K12/fw_full_pure_lookup_N256_Q2_b2_K12_js/fw_full_pure_lookup_N256_Q2_b2_K12.wasm",
+          "bytes": 5138374,
+          "sha256": "f50f362659cc8a7323b41f9b13066db8499de2ced52faf472d61a71742446ec6"
+        },
+        "zkey": {
+          "file": "m5b_supplements/build_bridge/fw_full_pure_lookup_N256_Q2_b2_K12/fw_full_pure_lookup_N256_Q2_b2_K12.zkey",
+          "bytes": 421966796,
+          "sha256": "f2b9ebd1eee37825cb461ee91be9124f6f7c5954176727c5257fd8b38ff3f79b"
+        },
+        "vk": {
+          "file": "m5b_supplements/build_bridge/fw_full_pure_lookup_N256_Q2_b2_K12/verification_key.json",
+          "bytes": 2565,
+          "sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b"
+        }
+      }
+    },
+    "fw_full_ckpt_lookup_N256_Q2_b2_K12": {
+      "name": "fw_full_ckpt_lookup_N256_Q2_b2_K12",
+      "wires": 677630,
+      "constraints": 686908,
+      "private_inputs": 5636,
+      "public_inputs": 5,
+      "outputs": 0,
+      "compile_ms": 204866.91069999998,
+      "setup_ms": 71957.60469999997,
+      "setup_done": true,
+      "ptau_power": 20,
+      "ptau_file": "<ARTIFACT_ROOT>\\circom\\build\\pot20_research_final.ptau",
+      "wrapper_sha256": "65f562623737ad5d88b7129aa2d64ff85f7144406dc928bb07eb70d1f4615776",
+      "artifacts": {
+        "r1cs": {
+          "file": "m5b_supplements/build_bridge/fw_full_ckpt_lookup_N256_Q2_b2_K12/fw_full_ckpt_lookup_N256_Q2_b2_K12.r1cs",
+          "bytes": 297250880,
+          "sha256": "3274feb7bb6ae4ab0310452049744fae8f4a2515452fb156d4b23dd612091388"
+        },
+        "wasm": {
+          "file": "m5b_supplements/build_bridge/fw_full_ckpt_lookup_N256_Q2_b2_K12/fw_full_ckpt_lookup_N256_Q2_b2_K12_js/fw_full_ckpt_lookup_N256_Q2_b2_K12.wasm",
+          "bytes": 6347163,
+          "sha256": "c5eb358740c51454f89054145224a659cb966b934c78d97057dbce522003471b"
+        },
+        "zkey": {
+          "file": "m5b_supplements/build_bridge/fw_full_ckpt_lookup_N256_Q2_b2_K12/fw_full_ckpt_lookup_N256_Q2_b2_K12.zkey",
+          "bytes": 558086336,
+          "sha256": "3fef3d753b6211c4efc15e7028cfca1c9aab9e75e042d414b1e3da75e662d167"
+        },
+        "vk": {
+          "file": "m5b_supplements/build_bridge/fw_full_ckpt_lookup_N256_Q2_b2_K12/verification_key.json",
+          "bytes": 2597,
+          "sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b"
+        }
+      }
+    }
+  },
+  "circom2": "0.2.23",
+  "circomlib": "2.0.5",
+  "snarkjs": "0.7.5"
+}

@@ -1,0 +1,20 @@
+{
+  "source": "git show -s --format=%H %cI at pinned local official repository clone",
+  "commits": [
+    {
+      "label": "Initial rule",
+      "sha": "c45212d8d36b0c80c32538f480ff03a210250344",
+      "timestamp": "2024-05-01T12:29:54+01:00"
+    },
+    {
+      "label": "Corrected rule",
+      "sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+      "timestamp": "2024-05-01T12:47:41+01:00"
+    },
+    {
+      "label": "Merge commit",
+      "sha": "208dc7edbe54eb61c61772d2be6503318b9b1512",
+      "timestamp": "2024-05-01T11:51:57Z"
+    }
+  ]
+}

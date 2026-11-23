@@ -1,0 +1,37 @@
+{
+  "positive": [
+    {
+      "id": "N256_weak_harmless",
+      "circuit": "fw_delta_light_N256_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_strong_harmless",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_strong_inherited",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_cert2_risky",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_pure_lookup_K28",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "r1cs_satisfied": true
+    },
+    {
+      "id": "N256_ckpt_lookup_K28",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "r1cs_satisfied": true
+    }
+  ],
+  "negative": [],
+  "verifier_negative": [],
+  "complete": true
+}

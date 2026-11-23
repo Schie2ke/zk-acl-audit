@@ -1,0 +1,21 @@
+# Dependencies and caches
+node_modules/
+package-lock.json
+__pycache__/
+*.pyc
+.pytest_cache/
+mpl-cache/
+
+# Large compiled circuit binaries & Powers-of-Tau (reproducible from source)
+*.zkey
+*.ptau
+*.r1cs
+*.wasm
+*.sym
+
+# Regenerated figure/table outputs (run paper_scripts/generate_figures_tables.py after verify_all.py)
+paper_scripts/generated/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

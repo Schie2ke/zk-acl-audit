@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "batch": "V",
+  "host": {
+    "node": "v24.21.0",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+    "logical_cpus": 24,
+    "windows": "Windows 11 Home China",
+    "ram_bytes": 34078011392,
+    "affinity_mask": 21760,
+    "worker_limit": 4,
+    "node_flags": [
+      "--max-old-space-size=8192"
+    ],
+    "frequency_and_temperature_recorded": false
+  },
+  "source_sha256": {
+    "BATCH5_PROTOCOL.md": "aa10a55099538fc218fbd1ce86e361cd6a25a9c45f90278ded83dbf180df55ea",
+    "circom/run_m7_paired_reversal.cjs": "b545611935add66284d011b278170a0e9ba9e71fb772838874c0ca0b8dedcfee",
+    "circom/m7_adoption_validation/common.cjs": "2eacacfafa4f06aeb990cf40dc9c11849d471b9dc38e2cd2a2d6535cbe5acaa7",
+    "circom/fw_zk_engine.cjs": "527241b0ffb2748692187c65631564d8dfb77b1b2651b6b76d5adc04cbab1c31",
+    "circom/fw_freeze_engine.cjs": "24ce2ae3bdde6faff17052d275056bd89050149e53c972b7b1ea152d2342a1e1",
+    "circom/fw_m4_measure.cjs": "737747e6acd5ba02673b7c5160d8bc5a4ad0b3139f4a3074e1a7c45b092e1f5d",
+    "circom/run_m6_spectrum.cjs": "497139712d92caca6397a0b2cd67d294e51b95ccfc88d2c6bba017132e0160c7",
+    "circom/m6_spectrum/spectrum_replays.json": "313b5ec49d8a2f610dd878779b7dbe838083a9e09815b527f167f765b1440e40",
+    "trace_N64_Q2.json": "857f9d03a8af00805ed8297f93384fd92ed176a50679edd496faeda27315a533",
+    "trace_N256_Q2.json": "9d5e7debee368dad2afc44b45d6e524564b13544fdb7254f67c609b73fd33fea",
+    "trace_N256_high_deny_churn.json": "f86dbf5fdd5f83c30e9e70956e100c5392b4530bf28a1cbc6d0124b149573e02"
+  },
+  "verification_keys": {
+    "fw_full_pure_lookup_N64_Q2_b2_K12": "89ad878649c46ba5ac5f8f0698896760545827c5d920cb54726e3c3357aab285",
+    "fw_full_ckpt_lookup_N64_Q2_b2_K12": "27703db1c3da9b21610b4bf7d85dcd7936d2b75a338a9a17c21783efa204b9af",
+    "fw_delta_light_freeze_N64_Q2_k4": "54ee3f67b92f5a30be8715f6043acadbc983a78c19136dd96c5406f54c005658",
+    "fw_delta_cert_freeze_N64_Q2_k2_b2": "ea216a730549b4660b9034a16678f7e5f112222df77758eb2318c34cb5245edc",
+    "fw_delta_light_strong_N64_Q2_k4": "c92a5ab0bbd310a1d0f1443174652b4c1d1dee4289fb55b523fb74ebe2010e1d",
+    "fw_delta_cert_N64_Q2_k2_b2": "bfaa66a1d3114f96306e65cbc7f3b302e9fbc79ea826c7ac9fa7d897956758c9",
+    "fw_full_pure_lookup_N256_Q2_b2_K28": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b",
+    "fw_full_ckpt_lookup_N256_Q2_b2_K28": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+    "fw_delta_light_freeze_N256_Q2_k4": "c4bdf0e71a133f3e110528e8a43645635f2354a5a0d2f7d00a62c5639223e34e",
+    "fw_delta_cert_freeze_N256_Q2_k2_b2": "0d5e7598a90bedd907378633081b77a4897bb6a13d3632297c3de665bcd475c9",
+    "fw_delta_light_strong_N256_Q2_k4": "77c6be1c3e9bf524e5a4f4d9ff48febc1d6e98d2eb4cdd50824da69f7051a8ee",
+    "fw_delta_cert_N256_Q2_k2_b2": "8403477dc6269cf0f8bba50bbde8391063fd44220a8d420f9e027dc0ae0ea3d8"
+  },
+  "m5": {
+    "fw_zk_engine.cjs": "527241b0ffb2748692187c65631564d8dfb77b1b2651b6b76d5adc04cbab1c31",
+    "fw_m4_measure.cjs": "737747e6acd5ba02673b7c5160d8bc5a4ad0b3139f4a3074e1a7c45b092e1f5d",
+    "run_m5_validation.cjs": "50db8afaa2750bbe2b95adf946d58cf195c80660967eb6e567a2eaa1ee07cbb8",
+    "verify_m5_validation.cjs": "e7a41329924b01434d70853dd2033b02960cb8f911a697a955e9d155168bbaab",
+    "summarize_m5_validation.cjs": "25919d3275b885ce334da27cf32a81eb0c1f0c018bac984609c092f6edd153a2",
+    "../trace_N64_Q2.json": "857f9d03a8af00805ed8297f93384fd92ed176a50679edd496faeda27315a533",
+    "../trace_N256_Q2.json": "9d5e7debee368dad2afc44b45d6e524564b13544fdb7254f67c609b73fd33fea"
+  },
+  "schedule": [
+    {
+      "workload": "synth_64",
+      "round": 1,
+      "position": 1,
+      "architecture": "pure_full",
+      "seed": 710010,
+      "id": "synth_64_r1_pure_full"
+    },
+    {
+      "workload": "synth_64",
+      "round": 1,
+      "position": 2,
+      "architecture": "delta_freeze",
+      "seed": 710010,
+      "id": "synth_64_r1_delta_freeze"
+    },
+    {
+      "workload": "synth_64",
+      "round": 1,
+      "position": 3,
+      "architecture": "delta_lock",
+      "seed": 710010,
+      "id": "synth_64_r1_delta_lock"
+    },
+    {
+      "workload": "synth_64",
+      "round": 2,
+      "position": 1,
+      "architecture": "delta_freeze",
+      "seed": 710020,
+      "id": "synth_64_r2_delta_freeze"
+    },
+    {
+      "workload": "synth_64",
+      "round": 2,
+      "position": 2,
+      "architecture": "delta_lock",
+      "seed": 710020,
+      "id": "synth_64_r2_delta_lock"
+    },
+    {
+      "workload": "synth_64",
+      "round": 2,
+      "position": 3,
+      "architecture": "pure_full",
+      "seed": 710020,
+      "id": "synth_64_r2_pure_full"
+    },
+    {
+      "workload": "synth_64",
+      "round": 3,
+      "position": 1,
+      "architecture": "delta_lock",
+      "seed": 710030,
+      "id": "synth_64_r3_delta_lock"
+    },
+    {
+      "workload": "synth_64",
+      "round": 3,
+      "position": 2,
+      "architecture": "pure_full",
+      "seed": 710030,
+      "id": "synth_64_r3_pure_full"
+    },
+    {
+      "workload": "synth_64",
+      "round": 3,
+      "position": 3,
+      "architecture": "delta_freeze",
+      "seed": 710030,
+      "id": "synth_64_r3_delta_freeze"
+    },
+    {
+      "workload": "synth_256",
+      "round": 1,
+      "position": 1,
+      "architecture": "pure_full",
+      "seed": 710310,
+      "id": "synth_256_r1_pure_full"
+    },
+    {
+      "workload": "synth_256",
+      "round": 1,
+      "position": 2,
+      "architecture": "delta_freeze",
+      "seed": 710310,
+      "id": "synth_256_r1_delta_freeze"
+    },
+    {
+      "workload": "synth_256",
+      "round": 1,
+      "position": 3,
+      "architecture": "delta_lock",
+      "seed": 710310,
+      "id": "synth_256_r1_delta_lock"
+    },
+    {
+      "workload": "synth_256",
+      "round": 2,
+      "position": 1,
+      "architecture": "delta_freeze",
+      "seed": 710320,
+      "id": "synth_256_r2_delta_freeze"
+    },
+    {
+      "workload": "synth_256",
+      "round": 2,
+      "position": 2,
+      "architecture": "delta_lock",
+      "seed": 710320,
+      "id": "synth_256_r2_delta_lock"
+    },
+    {
+      "workload": "synth_256",
+      "round": 2,
+      "position": 3,
+      "architecture": "pure_full",
+      "seed": 710320,
+      "id": "synth_256_r2_pure_full"
+    },
+    {
+      "workload": "synth_256",
+      "round": 3,
+      "position": 1,
+      "architecture": "delta_lock",
+      "seed": 710330,
+      "id": "synth_256_r3_delta_lock"
+    },
+    {
+      "workload": "synth_256",
+      "round": 3,
+      "position": 2,
+      "architecture": "pure_full",
+      "seed": 710330,
+      "id": "synth_256_r3_pure_full"
+    },
+    {
+      "workload": "synth_256",
+      "round": 3,
+      "position": 3,
+      "architecture": "delta_freeze",
+      "seed": 710330,
+      "id": "synth_256_r3_delta_freeze"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 1,
+      "position": 1,
+      "architecture": "pure_full",
+      "seed": 710610,
+      "id": "synth_256_high_deny_churn_r1_pure_full"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 1,
+      "position": 2,
+      "architecture": "delta_freeze",
+      "seed": 710610,
+      "id": "synth_256_high_deny_churn_r1_delta_freeze"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 1,
+      "position": 3,
+      "architecture": "delta_lock",
+      "seed": 710610,
+      "id": "synth_256_high_deny_churn_r1_delta_lock"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 2,
+      "position": 1,
+      "architecture": "delta_freeze",
+      "seed": 710620,
+      "id": "synth_256_high_deny_churn_r2_delta_freeze"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 2,
+      "position": 2,
+      "architecture": "delta_lock",
+      "seed": 710620,
+      "id": "synth_256_high_deny_churn_r2_delta_lock"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 2,
+      "position": 3,
+      "architecture": "pure_full",
+      "seed": 710620,
+      "id": "synth_256_high_deny_churn_r2_pure_full"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 3,
+      "position": 1,
+      "architecture": "delta_lock",
+      "seed": 710630,
+      "id": "synth_256_high_deny_churn_r3_delta_lock"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 3,
+      "position": 2,
+      "architecture": "pure_full",
+      "seed": 710630,
+      "id": "synth_256_high_deny_churn_r3_pure_full"
+    },
+    {
+      "workload": "synth_256_high_deny_churn",
+      "round": 3,
+      "position": 3,
+      "architecture": "delta_freeze",
+      "seed": 710630,
+      "id": "synth_256_high_deny_churn_r3_delta_freeze"
+    }
+  ],
+  "protocol": "BATCH5_PROTOCOL.md",
+  "timing": "update total=sum of five parts; bootstrap excludes input construction; proof output and signature creation excluded",
+  "expected_proofs": 900
+}

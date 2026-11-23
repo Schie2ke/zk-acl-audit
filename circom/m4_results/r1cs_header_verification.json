@@ -1,0 +1,95 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "name": "fw_delta_light_N64_Q2_k4",
+      "wires": 28523,
+      "public_inputs": 7,
+      "constraints": 28664
+    },
+    {
+      "name": "fw_delta_cert_N64_Q2_k2_b2",
+      "wires": 127384,
+      "public_inputs": 8,
+      "constraints": 127890
+    },
+    {
+      "name": "fw_delta_cert_N64_Q2_k4_b2",
+      "wires": 239587,
+      "public_inputs": 8,
+      "constraints": 240632
+    },
+    {
+      "name": "fw_full_N64_Q2_b2_K8",
+      "wires": 300398,
+      "public_inputs": 5,
+      "constraints": 303180
+    },
+    {
+      "name": "fw_full_N64_Q2_b2_K12",
+      "wires": 388454,
+      "public_inputs": 5,
+      "constraints": 391732
+    },
+    {
+      "name": "fw_delta_light_N256_Q2_k4",
+      "wires": 34355,
+      "public_inputs": 7,
+      "constraints": 34480
+    },
+    {
+      "name": "fw_delta_cert_N256_Q2_k2_b2",
+      "wires": 153692,
+      "public_inputs": 8,
+      "constraints": 154110
+    },
+    {
+      "name": "fw_delta_light_strong_N64_Q2_k4",
+      "wires": 30327,
+      "public_inputs": 7,
+      "constraints": 30536
+    },
+    {
+      "name": "fw_delta_light_strong_N256_Q2_k4",
+      "wires": 36159,
+      "public_inputs": 7,
+      "constraints": 36352
+    },
+    {
+      "name": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "wires": 170014,
+      "public_inputs": 4,
+      "constraints": 173244
+    },
+    {
+      "name": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "wires": 205934,
+      "public_inputs": 5,
+      "constraints": 209132
+    },
+    {
+      "name": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "wires": 209814,
+      "public_inputs": 4,
+      "constraints": 213732
+    },
+    {
+      "name": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "wires": 246758,
+      "public_inputs": 5,
+      "constraints": 250660
+    },
+    {
+      "name": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "wires": 756206,
+      "public_inputs": 4,
+      "constraints": 768444
+    },
+    {
+      "name": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "wires": 921086,
+      "public_inputs": 5,
+      "constraints": 933180
+    }
+  ]
+}

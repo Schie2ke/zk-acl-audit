@@ -1,0 +1,2435 @@
+{
+  "routes": [
+    {
+      "architecture": "pure_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 22.696699999999964
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 5.624400000000151
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 5.440500000000156
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 5.801999999999907
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 5.482500000000073
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 5.488500000000158
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 5.596700000000055
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 5.4331999999999425
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 2,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 6.088600000000042
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 6,
+          "newly_locked": 0,
+          "prep_ms": 5.657899999999927
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.299599999999828
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.578500000000076
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 6.529099999999971
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.6223999999999705
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 5.588999999999942
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 5.605000000000018
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 5.7275999999999385
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.6978999999998905
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.283399999999801
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.220199999999977
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.09680000000003
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.187799999999925
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.190499999999929
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.269500000000107
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.189399999999978
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 5.042599999999993
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.263400000000047
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 5.305900000000065
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 3,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 6.158300000000054
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 5.3034999999999854
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 5.123399999999947
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 4.984400000000051
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 5.05639999999994
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 4.904499999999871
+        }
+      ],
+      "counts": {
+        "pure_lookup": 34
+      },
+      "full_reasons": {
+        "ALWAYS_FULL": 34
+      },
+      "complete": true
+    },
+    {
+      "architecture": "checkpoint_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 16.807999999999993
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 16.28539999999998
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 17.570899999999938
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 20.698699999999917
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 4,
+          "newly_locked": 0,
+          "prep_ms": 15.828900000000203
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 15.766300000000001
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 15.86200000000008
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 15.992600000000039
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 2,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 16.198399999999992
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 6,
+          "newly_locked": 0,
+          "prep_ms": 17.260400000000118
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.90190000000007
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 17.739700000000084
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.515600000000177
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.409700000000157
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 16.98129999999992
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 16.998199999999997
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 16.618099999999913
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 17.077800000000025
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.359899999999925
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.516200000000026
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 17.616999999999962
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 19.071199999999862
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 16.58640000000014
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 16.35050000000001
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.33490000000029
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.883699999999862
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.07230000000027
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 16.74810000000025
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 3,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 18.646999999999935
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 16.639700000000175
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 17.01000000000022
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 16.799099999999726
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 17.714500000000044
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 16.127800000000207
+        }
+      ],
+      "counts": {
+        "ckpt_lookup": 34
+      },
+      "full_reasons": {
+        "ALWAYS_FULL": 34
+      },
+      "complete": true
+    },
+    {
+      "architecture": "weak_light_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.766099999999824
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.521400000000085
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.67009999999982
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.085399999999936
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.945999999999913
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 16.47539999999981
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.406399999999849
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.57320000000027
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 2,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.032200000000103
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.31919999999991
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.952800000000025
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.908900000000358
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.895600000000286
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.952499999999873
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 16.86329999999998
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 16.571899999999914
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.546299999999974
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.102599999999711
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.56820000000016
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.299099999999726
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 16.690700000000106
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.702299999999923
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 16.777000000000044
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.102300000000014
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 15.76070000000027
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.322599999999966
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.039099999999962
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.033899999999903
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 3,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 18.471500000000106
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.698199999999815
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.412199999999757
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 17.29469999999992
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.558600000000297
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.374499999999898
+        }
+      ],
+      "counts": {
+        "light": 23,
+        "ckpt_lookup": 11
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW": 9,
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2
+      },
+      "complete": true
+    },
+    {
+      "architecture": "strong_light_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.131099999999606
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.227700000000368
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.159000000000106
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.109899999999925
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.802000000000135
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 5,
+          "newly_locked": 0,
+          "prep_ms": 16.452400000000125
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.620300000000043
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.17470000000003
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 2,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 17.04190000000017
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.228200000000015
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 15.95640000000003
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 15.677299999999832
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.627199999999903
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.828700000000026
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 9,
+          "newly_locked": 0,
+          "prep_ms": 16.047199999999975
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 15.829999999999927
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.552700000000186
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.307600000000093
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.279700000000048
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 16.08159999999998
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 15.958599999999933
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.113199999999779
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.235099999999875
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.818900000000212
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 1,
+          "risky_count": 8,
+          "newly_locked": 0,
+          "prep_ms": 17.718399999999747
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.910300000000007
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.213200000000143
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.651699999999892
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "changed_slots": 3,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 26.536099999999806
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.231999999999971
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.396300000000338
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 23.132600000000366
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.390399999999772
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.434999999999945
+        }
+      ],
+      "counts": {
+        "strong": 23,
+        "ckpt_lookup": 11
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW": 9,
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2
+      },
+      "complete": true
+    },
+    {
+      "architecture": "strong_light_cert2_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.79320000000007
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.724999999999909
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.828600000000279
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.405700000000252
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.997299999999996
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 2,
+          "prep_ms": 20.4679000000001
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.146699999999782
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.670599999999922
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 2,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 16.137499999999818
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.063199999999597
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 21.034999999999854
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 20.69439999999986
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.503000000000156
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.231600000000071
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 1,
+          "prep_ms": 16.913500000000113
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 19.155199999999695
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.4074999999998
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.300600000000031
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 15.325700000000325
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 20.71230000000014
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 2,
+          "prep_ms": 22.179999999999836
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.546900000000278
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.599899999999707
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.528499999999894
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 16.3128999999999
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.2183
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.28839999999991
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.859799999999723
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "CERT_FALLBACK:BATCH_EXCEEDS_K_MAX",
+          "changed_slots": 3,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 25.023799999999937
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.107100000000173
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.60089999999991
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 23.344100000000253
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.284500000000207
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.43139999999994
+        }
+      ],
+      "counts": {
+        "strong": 23,
+        "cert": 8,
+        "ckpt_lookup": 3
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2,
+        "CERT_FALLBACK:BATCH_EXCEEDS_K_MAX": 1
+      },
+      "complete": true
+    },
+    {
+      "architecture": "strong_light_cert4_full",
+      "trace": "trace_N64_Q2.json",
+      "bootstrap_in_update_totals": false,
+      "bootstrap": null,
+      "rows": [
+        {
+          "step": 1,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.731200000000172
+        },
+        {
+          "step": 2,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.936200000000099
+        },
+        {
+          "step": 3,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.711099999999988
+        },
+        {
+          "step": 4,
+          "operation": "deny_demote_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.63110000000006
+        },
+        {
+          "step": 5,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.972600000000057
+        },
+        {
+          "step": 6,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 2,
+          "prep_ms": 16.01949999999988
+        },
+        {
+          "step": 7,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 10.007700000000114
+        },
+        {
+          "step": 8,
+          "operation": "deny_add_redundant_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.847999999999956
+        },
+        {
+          "step": 9,
+          "operation": "batch_2_3",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 2,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 18.87609999999995
+        },
+        {
+          "step": 10,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.125499999999647
+        },
+        {
+          "step": 11,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 18.563000000000102
+        },
+        {
+          "step": 12,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 17.96369999999979
+        },
+        {
+          "step": 13,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.69380000000001
+        },
+        {
+          "step": 14,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.297500000000127
+        },
+        {
+          "step": 15,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 1,
+          "prep_ms": 21.170500000000175
+        },
+        {
+          "step": 16,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 15.887299999999868
+        },
+        {
+          "step": 17,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.2800000000002
+        },
+        {
+          "step": 18,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.791000000000167
+        },
+        {
+          "step": 19,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 11.837300000000141
+        },
+        {
+          "step": 20,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 7,
+          "newly_locked": 0,
+          "prep_ms": 24.735400000000027
+        },
+        {
+          "step": 21,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 2,
+          "prep_ms": 19.994199999999637
+        },
+        {
+          "step": 22,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 12.116599999999835
+        },
+        {
+          "step": 23,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 9.377100000000155
+        },
+        {
+          "step": 24,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.465599999999995
+        },
+        {
+          "step": 25,
+          "operation": "add_shadowed_subnet_allow",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 16.959000000000287
+        },
+        {
+          "step": 26,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 15.185100000000148
+        },
+        {
+          "step": 27,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.37099999999964
+        },
+        {
+          "step": 28,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.900400000000445
+        },
+        {
+          "step": 29,
+          "operation": "batch_2_3",
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k4_b2",
+          "reason": "OK",
+          "changed_slots": 3,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 23.71900000000005
+        },
+        {
+          "step": 30,
+          "operation": "decommission_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.583800000000338
+        },
+        {
+          "step": 31,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 14.061099999999897
+        },
+        {
+          "step": 32,
+          "operation": "deny_narrow_deny",
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "changed_slots": 1,
+          "risky_count": 10,
+          "newly_locked": 0,
+          "prep_ms": 24.42579999999998
+        },
+        {
+          "step": 33,
+          "operation": "deny_widen_deny",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.287599999999657
+        },
+        {
+          "step": 34,
+          "operation": "add_harmless_allow",
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "changed_slots": 1,
+          "risky_count": null,
+          "newly_locked": 0,
+          "prep_ms": 13.303900000000795
+        }
+      ],
+      "counts": {
+        "strong": 23,
+        "cert": 9,
+        "ckpt_lookup": 2
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2
+      },
+      "complete": true
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "N64_weak_harmless",
+      "name": "fw_delta_light_N64_Q2_k4",
+      "mode": "light"
+    },
+    {
+      "id": "N64_strong_harmless",
+      "name": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong"
+    },
+    {
+      "id": "N64_strong_inherited",
+      "name": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong"
+    },
+    {
+      "id": "N64_cert2_risky",
+      "name": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert"
+    },
+    {
+      "id": "N64_cert4_risky",
+      "name": "fw_delta_cert_N64_Q2_k4_b2",
+      "mode": "cert"
+    },
+    {
+      "id": "N64_pure_lookup_K8",
+      "name": "fw_full_pure_lookup_N64_Q2_b2_K8",
+      "mode": "pure_lookup"
+    },
+    {
+      "id": "N64_ckpt_lookup_K8",
+      "name": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "mode": "ckpt_lookup"
+    },
+    {
+      "id": "N64_merkle_K8",
+      "name": "fw_full_N64_Q2_b2_K8",
+      "mode": "merkle"
+    },
+    {
+      "id": "N64_pure_lookup_K12",
+      "name": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup"
+    },
+    {
+      "id": "N64_ckpt_lookup_K12",
+      "name": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup"
+    },
+    {
+      "id": "N64_merkle_K12",
+      "name": "fw_full_N64_Q2_b2_K12",
+      "mode": "merkle"
+    },
+    {
+      "id": "N256_weak_harmless",
+      "name": "fw_delta_light_N256_Q2_k4",
+      "mode": "light"
+    },
+    {
+      "id": "N256_strong_harmless",
+      "name": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong"
+    },
+    {
+      "id": "N256_strong_inherited",
+      "name": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong"
+    },
+    {
+      "id": "N256_cert2_risky",
+      "name": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert"
+    },
+    {
+      "id": "N256_pure_lookup_K28",
+      "name": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup"
+    },
+    {
+      "id": "N256_ckpt_lookup_K28",
+      "name": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup"
+    }
+  ],
+  "complete": true
+}

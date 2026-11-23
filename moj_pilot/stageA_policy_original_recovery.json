@@ -1,0 +1,12 @@
+{
+  "schema": "policy_original_recovery/v1",
+  "generated_utc": "2026-11-22T10:04:07.650Z",
+  "source": "circom/m5b_supplements/initialize_m5b.cjs",
+  "original_registered_utc": "2026-11-22T07:36:38.548Z",
+  "recovered_file": "preregistered_policy_original_recovered.json",
+  "recovered_sha256": "8e05a36006f6581af3b9b1baf0a1595884db7424960c0c2de0394800f9799819",
+  "matches_original_sidecar": true,
+  "current_preregistered_file_replaced": false,
+  "current_sidecar_replaced": false,
+  "explanation": "Separate byte-exact recovery of the initial preregistration, checked against the independently retained original digest. Existing results used a later policy file and retain their original scope."
+}

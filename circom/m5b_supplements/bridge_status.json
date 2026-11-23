@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_NOT_MEASURED",
+  "created_utc": "2026-11-22T07:55:23.304Z",
+  "bridge_agent_runner": "m5b_supplements/bridge_agent_runner.cjs",
+  "root_entry_concurrent_write_preserved": true,
+  "benchmarks_started": false,
+  "new_groth16_proofs_generated_by_this_agent": 0,
+  "planned_fixtures": 4,
+  "planned_proofs_including_warmups": 24,
+  "circuits": [
+    {
+      "name": "fw_full_pure_lookup_N256_Q2_b2_K12",
+      "wires": 529134,
+      "constraints": 538620,
+      "public_inputs": 4,
+      "domain": 1048576,
+      "zkey_bytes": 421966796,
+      "vk_bytes": 2565,
+      "setup_done": true
+    },
+    {
+      "name": "fw_full_ckpt_lookup_N256_Q2_b2_K12",
+      "wires": 677630,
+      "constraints": 686908,
+      "public_inputs": 5,
+      "domain": 1048576,
+      "zkey_bytes": 558086336,
+      "vk_bytes": 2597,
+      "setup_done": true
+    }
+  ],
+  "fixture_description": "bridge_fixture_description.json",
+  "frozen_integrity": "bridge_freeze_integrity.json"
+}

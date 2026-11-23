@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "status": "completed",
+  "preregistered_protocol_sha256": "e1a262979a075a8c8dbf9618dcecaf6288ec9c5d52d9271d8b48e263c274a3d3",
+  "selected_repositories": [],
+  "tables": [],
+  "routing_statistics_computed": false,
+  "screening_ledger_sha256": "5256ff8557d892fce19a0143ba7ec786b4864bc1e83408e28ef39bd49386055e",
+  "stageB_gate": "not_applicable_no_qualifiers"
+}

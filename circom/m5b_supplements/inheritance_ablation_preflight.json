@@ -1,0 +1,1151 @@
+{
+  "schema": 1,
+  "complete": true,
+  "kind": "controlled_mechanism_ablation",
+  "N": 64,
+  "Q": 2,
+  "b": 2,
+  "K_cov": 12,
+  "scope": "100",
+  "cfg_seed": 95301,
+  "aux_seed": 195301,
+  "risk_instances_per_snapshot": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+  ],
+  "peak_risk_instances": 6,
+  "capacity_note": "All five architectures reuse the frozen N64 K_cov=12 FULL artifacts for a common configured capacity; this controlled trace does not claim minimum-capacity production performance.",
+  "trace_file": "trace_N64_inheritance_ablation.json",
+  "trace_sha256": "b0bf9a808fc0fa0cf8e0f8c2538a3ca3c9704c46a5f5319236a828f060017bf2",
+  "measured": false,
+  "architectures": [
+    {
+      "architecture": "pure_full",
+      "initial_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+      "initial_aux_root": null,
+      "policy_hash": "14794182111625495825483567138053109348950959870627768744464287607023360901608",
+      "counts": {
+        "pure_lookup": 11
+      },
+      "full_reasons": {
+        "ALWAYS_FULL": 11
+      },
+      "rows": [
+        {
+          "step": 1,
+          "op_name": "shrink_risky_allow_ports",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+          "new_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 2,
+          "op_name": "shrink_risky_allow_source_ip",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "new_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 3,
+          "op_name": "shrink_risky_allow_protocol_to_tcp",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "new_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 4,
+          "op_name": "demote_risky_allow_A",
+          "kind": "inherit_demote",
+          "edited_slot": 16,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "new_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 5,
+          "op_name": "demote_risky_allow_B",
+          "kind": "inherit_demote",
+          "edited_slot": 17,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "new_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 6,
+          "op_name": "demote_harmless_https_allow",
+          "kind": "harmless",
+          "edited_slot": 20,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "new_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 7,
+          "op_name": "add_harmless_8443_allow",
+          "kind": "harmless",
+          "edited_slot": 26,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "new_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 8,
+          "op_name": "add_shadowed_risky_allow_A_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 24,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "new_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 9,
+          "op_name": "expand_existing_risky_allow_ports",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 18,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "new_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 10,
+          "op_name": "add_shadowed_risky_allow_B_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 25,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "new_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "risky_count": 6,
+          "newly_locked": 0
+        },
+        {
+          "step": 11,
+          "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+          "kind": "break_locked_deny",
+          "edited_slot": 0,
+          "mode": "pure_lookup",
+          "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+          "reason": "ALWAYS_FULL",
+          "previous_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "new_cfg_root": "10207904160336057751750147778114030554200452321062889680462145769139712866959",
+          "risky_count": 6,
+          "newly_locked": 0
+        }
+      ],
+      "complete": true
+    },
+    {
+      "architecture": "weak_light_full",
+      "initial_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+      "initial_aux_root": "19996835229120321917026892146438209718267097371402994272725180557234008287154",
+      "policy_hash": "14794182111625495825483567138053109348950959870627768744464287607023360901608",
+      "counts": {
+        "ckpt_lookup": 9,
+        "light": 2
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW": 8,
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 1
+      },
+      "rows": [
+        {
+          "step": 1,
+          "op_name": "shrink_risky_allow_ports",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+          "new_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 2,
+          "op_name": "shrink_risky_allow_source_ip",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "new_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 3,
+          "op_name": "shrink_risky_allow_protocol_to_tcp",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "new_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 4,
+          "op_name": "demote_risky_allow_A",
+          "kind": "inherit_demote",
+          "edited_slot": 16,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "new_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 5,
+          "op_name": "demote_risky_allow_B",
+          "kind": "inherit_demote",
+          "edited_slot": 17,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "new_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "risky_count": 4,
+          "newly_locked": 0
+        },
+        {
+          "step": 6,
+          "op_name": "demote_harmless_https_allow",
+          "kind": "harmless",
+          "edited_slot": 20,
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "new_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 7,
+          "op_name": "add_harmless_8443_allow",
+          "kind": "harmless",
+          "edited_slot": 26,
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "new_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 8,
+          "op_name": "add_shadowed_risky_allow_A_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 24,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "new_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 9,
+          "op_name": "expand_existing_risky_allow_ports",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 18,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "new_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 10,
+          "op_name": "add_shadowed_risky_allow_B_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 25,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "new_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "risky_count": 6,
+          "newly_locked": 0
+        },
+        {
+          "step": 11,
+          "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+          "kind": "break_locked_deny",
+          "edited_slot": 0,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "previous_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "new_cfg_root": "10207904160336057751750147778114030554200452321062889680462145769139712866959",
+          "risky_count": 6,
+          "newly_locked": 0
+        }
+      ],
+      "complete": true
+    },
+    {
+      "architecture": "strong_light_full",
+      "initial_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+      "initial_aux_root": "19996835229120321917026892146438209718267097371402994272725180557234008287154",
+      "policy_hash": "14794182111625495825483567138053109348950959870627768744464287607023360901608",
+      "counts": {
+        "strong": 7,
+        "ckpt_lookup": 4
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW": 3,
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 1
+      },
+      "rows": [
+        {
+          "step": 1,
+          "op_name": "shrink_risky_allow_ports",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+          "new_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 2,
+          "op_name": "shrink_risky_allow_source_ip",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "new_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 3,
+          "op_name": "shrink_risky_allow_protocol_to_tcp",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "new_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 4,
+          "op_name": "demote_risky_allow_A",
+          "kind": "inherit_demote",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "new_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 5,
+          "op_name": "demote_risky_allow_B",
+          "kind": "inherit_demote",
+          "edited_slot": 17,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "new_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 6,
+          "op_name": "demote_harmless_https_allow",
+          "kind": "harmless",
+          "edited_slot": 20,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "new_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 7,
+          "op_name": "add_harmless_8443_allow",
+          "kind": "harmless",
+          "edited_slot": 26,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "new_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 8,
+          "op_name": "add_shadowed_risky_allow_A_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 24,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "new_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 9,
+          "op_name": "expand_existing_risky_allow_ports",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 18,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "new_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "risky_count": 5,
+          "newly_locked": 0
+        },
+        {
+          "step": 10,
+          "op_name": "add_shadowed_risky_allow_B_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 25,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW",
+          "previous_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "new_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "risky_count": 6,
+          "newly_locked": 0
+        },
+        {
+          "step": 11,
+          "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+          "kind": "break_locked_deny",
+          "edited_slot": 0,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "previous_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "new_cfg_root": "10207904160336057751750147778114030554200452321062889680462145769139712866959",
+          "risky_count": 6,
+          "newly_locked": 0
+        }
+      ],
+      "complete": true
+    },
+    {
+      "architecture": "weak_light_cert2_full",
+      "initial_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+      "initial_aux_root": "19996835229120321917026892146438209718267097371402994272725180557234008287154",
+      "policy_hash": "14794182111625495825483567138053109348950959870627768744464287607023360901608",
+      "counts": {
+        "cert": 8,
+        "light": 2,
+        "ckpt_lookup": 1
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 1
+      },
+      "rows": [
+        {
+          "step": 1,
+          "op_name": "shrink_risky_allow_ports",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+          "new_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 2,
+          "op_name": "shrink_risky_allow_source_ip",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "new_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 3,
+          "op_name": "shrink_risky_allow_protocol_to_tcp",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "new_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 4,
+          "op_name": "demote_risky_allow_A",
+          "kind": "inherit_demote",
+          "edited_slot": 16,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "new_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 5,
+          "op_name": "demote_risky_allow_B",
+          "kind": "inherit_demote",
+          "edited_slot": 17,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "new_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 6,
+          "op_name": "demote_harmless_https_allow",
+          "kind": "harmless",
+          "edited_slot": 20,
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "new_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 7,
+          "op_name": "add_harmless_8443_allow",
+          "kind": "harmless",
+          "edited_slot": 26,
+          "mode": "light",
+          "circuit": "fw_delta_light_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "new_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 8,
+          "op_name": "add_shadowed_risky_allow_A_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 24,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "new_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "risky_count": null,
+          "newly_locked": 1
+        },
+        {
+          "step": 9,
+          "op_name": "expand_existing_risky_allow_ports",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 18,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "new_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 10,
+          "op_name": "add_shadowed_risky_allow_B_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 25,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "new_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "risky_count": null,
+          "newly_locked": 2
+        },
+        {
+          "step": 11,
+          "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+          "kind": "break_locked_deny",
+          "edited_slot": 0,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "previous_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "new_cfg_root": "10207904160336057751750147778114030554200452321062889680462145769139712866959",
+          "risky_count": 6,
+          "newly_locked": 0
+        }
+      ],
+      "complete": true
+    },
+    {
+      "architecture": "strong_light_cert2_full",
+      "initial_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+      "initial_aux_root": "19996835229120321917026892146438209718267097371402994272725180557234008287154",
+      "policy_hash": "14794182111625495825483567138053109348950959870627768744464287607023360901608",
+      "counts": {
+        "strong": 7,
+        "cert": 3,
+        "ckpt_lookup": 1
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 1
+      },
+      "rows": [
+        {
+          "step": 1,
+          "op_name": "shrink_risky_allow_ports",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "2271246525919336725070726576824791610213551476568405770120829004470055055519",
+          "new_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 2,
+          "op_name": "shrink_risky_allow_source_ip",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "4612029770077610803064805779949354159230893271604645171024568744349139245318",
+          "new_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 3,
+          "op_name": "shrink_risky_allow_protocol_to_tcp",
+          "kind": "inherit_shrink",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "18019744987720572184572142085276914995741579001275410208231954338537348500909",
+          "new_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 4,
+          "op_name": "demote_risky_allow_A",
+          "kind": "inherit_demote",
+          "edited_slot": 16,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "14085809834175806990439885810391063367177742592897550717350480664894019395127",
+          "new_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 5,
+          "op_name": "demote_risky_allow_B",
+          "kind": "inherit_demote",
+          "edited_slot": 17,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "12973014015472017627255834995766174932224500856901941672954746837906151979967",
+          "new_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 6,
+          "op_name": "demote_harmless_https_allow",
+          "kind": "harmless",
+          "edited_slot": 20,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17205318598451489811211284475925968279770031627712017140102507107074374071633",
+          "new_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 7,
+          "op_name": "add_harmless_8443_allow",
+          "kind": "harmless",
+          "edited_slot": 26,
+          "mode": "strong",
+          "circuit": "fw_delta_light_strong_N64_Q2_k4",
+          "reason": "OK",
+          "previous_cfg_root": "17798308659960176879206551243122092649697659316688976472533287406053207680136",
+          "new_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 8,
+          "op_name": "add_shadowed_risky_allow_A_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 24,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "15554034867232351658749640157158172040218727001994908608244427402654377626916",
+          "new_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "risky_count": null,
+          "newly_locked": 1
+        },
+        {
+          "step": 9,
+          "op_name": "expand_existing_risky_allow_ports",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 18,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "16303325862325886925673909605910573246456853521927717320101964526817261357213",
+          "new_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "risky_count": null,
+          "newly_locked": 0
+        },
+        {
+          "step": 10,
+          "op_name": "add_shadowed_risky_allow_B_subnet2",
+          "kind": "new_or_expanded_risky",
+          "edited_slot": 25,
+          "mode": "cert",
+          "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+          "reason": "OK",
+          "previous_cfg_root": "15400621981313341900001136197679184419759788449218943773917853994963855822343",
+          "new_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "risky_count": null,
+          "newly_locked": 2
+        },
+        {
+          "step": 11,
+          "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+          "kind": "break_locked_deny",
+          "edited_slot": 0,
+          "mode": "ckpt_lookup",
+          "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW",
+          "previous_cfg_root": "1764650175715341582286160672878830043195243308025354927755789635244362877579",
+          "new_cfg_root": "10207904160336057751750147778114030554200452321062889680462145769139712866959",
+          "risky_count": 6,
+          "newly_locked": 0
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "route_table": [
+    {
+      "step": 1,
+      "op_name": "shrink_risky_allow_ports",
+      "kind": "inherit_shrink",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 2,
+      "op_name": "shrink_risky_allow_source_ip",
+      "kind": "inherit_shrink",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 3,
+      "op_name": "shrink_risky_allow_protocol_to_tcp",
+      "kind": "inherit_shrink",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 4,
+      "op_name": "demote_risky_allow_A",
+      "kind": "inherit_demote",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 5,
+      "op_name": "demote_risky_allow_B",
+      "kind": "inherit_demote",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "op_name": "demote_harmless_https_allow",
+      "kind": "harmless",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "light",
+          "reason": "OK"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "light",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 7,
+      "op_name": "add_harmless_8443_allow",
+      "kind": "harmless",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "light",
+          "reason": "OK"
+        },
+        "strong_light_full": {
+          "mode": "strong",
+          "reason": "OK"
+        },
+        "weak_light_cert2_full": {
+          "mode": "light",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "strong",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 8,
+      "op_name": "add_shadowed_risky_allow_A_subnet2",
+      "kind": "new_or_expanded_risky",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 9,
+      "op_name": "expand_existing_risky_allow_ports",
+      "kind": "new_or_expanded_risky",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 10,
+      "op_name": "add_shadowed_risky_allow_B_subnet2",
+      "kind": "new_or_expanded_risky",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "strong_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW"
+        },
+        "weak_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        },
+        "strong_light_cert2_full": {
+          "mode": "cert",
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "step": 11,
+      "op_name": "narrow_locked_deny_preserving_current_allow_cover",
+      "kind": "break_locked_deny",
+      "routes": {
+        "pure_full": {
+          "mode": "pure_lookup",
+          "reason": "ALWAYS_FULL"
+        },
+        "weak_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW"
+        },
+        "strong_light_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW"
+        },
+        "weak_light_cert2_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW"
+        },
+        "strong_light_cert2_full": {
+          "mode": "ckpt_lookup",
+          "reason": "LIGHT_FALLBACK:LOCKED_DENY_NARROW"
+        }
+      }
+    }
+  ],
+  "additional_inheritance_hit_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "weak_cert_work_diverted_to_strong_light_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "cert2_independent_remaining_steps": [
+    8,
+    9,
+    10
+  ],
+  "interpretation": "One deliberately controlled mechanism trace; not an estimate of production update frequencies or statistical significance.",
+  "timing_scope": "Per-update config prep, envelope signature checks, witness/prove/verify; crypto/asset initialization, signature generation and evidence I/O excluded. Including-bootstrap adds measured initial config/certificate prep and initial proof pipeline."
+}

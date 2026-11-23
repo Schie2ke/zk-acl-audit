@@ -1,0 +1,193 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T08:10:35.872Z",
+  "fixture_description": "Exact trace_N64_Q2.json initial 64 rules (4 risky instances, Q=2) padded with 192 DUMMY slots to N=256, keeping K_cov=12 fixed to isolate single-factor table-size N scaling.",
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+    "logical_cpus": 4,
+    "available_parallelism": 4,
+    "physical_cores": null,
+    "ram_bytes": 34078011392,
+    "os": "Windows 11 Home China",
+    "os_release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.21.0",
+    "snarkjs": "0.7.5",
+    "ffjavascript": "0.2.63",
+    "actual_logical_cpus": 24,
+    "worker_limit": 4,
+    "affinity_mask": "21760"
+  },
+  "records": [
+    {
+      "id": "N256_pure_lookup_K12_bridge",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "constraints": 538620,
+      "wires": 529134,
+      "domain": 1048576,
+      "zkey_bytes": 421966796,
+      "vk_bytes": 2565,
+      "asset_load_ms": 154.00610000000052,
+      "risky_count": 4,
+      "witness_stats": {
+        "n": 5,
+        "mean": 751.7618800000018,
+        "p50": 755.9961999999941,
+        "p95": 767.881400000002,
+        "max": 767.881400000002
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 19124.70182,
+        "p50": 19055.6014,
+        "p95": 19361.310500000007,
+        "max": 19361.310500000007
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 10.193620000002557,
+        "p50": 9.310200000007171,
+        "p95": 12.035000000003492,
+        "max": 12.035000000003492
+      },
+      "rows": [
+        {
+          "witness_ms": 767.881400000002,
+          "prove_ms": 18896.6075,
+          "verify_ms": 11.559800000002724,
+          "witness_density": {
+            "wires": 529134,
+            "nonzero": 306254,
+            "fraction": 0.578783446159196
+          },
+          "envelope_ms": 0.2525999999998021,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_pure_lookup_K12_bridge_r1.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 725.9745000000039,
+          "prove_ms": 19055.6014,
+          "verify_ms": 12.035000000003492,
+          "envelope_ms": 0.32220000000233995,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_pure_lookup_K12_bridge_r2.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 758.9086000000098,
+          "prove_ms": 18966.19619999999,
+          "verify_ms": 8.887900000001537,
+          "envelope_ms": 0.2529999999969732,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_pure_lookup_K12_bridge_r3.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 755.9961999999941,
+          "prove_ms": 19343.7935,
+          "verify_ms": 9.310200000007171,
+          "envelope_ms": 0.31780000000435393,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_pure_lookup_K12_bridge_r4.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 750.0486999999994,
+          "prove_ms": 19361.310500000007,
+          "verify_ms": 9.175199999997858,
+          "envelope_ms": 0.2387999999918975,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_pure_lookup_K12_bridge_r5.json",
+          "actual_workers": 4
+        }
+      ]
+    },
+    {
+      "id": "N256_ckpt_lookup_K12_bridge",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "constraints": 686908,
+      "wires": 677630,
+      "domain": 1048576,
+      "zkey_bytes": 558086336,
+      "vk_bytes": 2597,
+      "asset_load_ms": 193.68090000000666,
+      "risky_count": 4,
+      "witness_stats": {
+        "n": 5,
+        "mean": 1008.452099999995,
+        "p50": 994.1812999999966,
+        "p95": 1121.2411000000138,
+        "max": 1121.2411000000138
+      },
+      "prove_stats": {
+        "n": 5,
+        "mean": 22870.578200000007,
+        "p50": 22025.221300000005,
+        "p95": 27033.162299999996,
+        "max": 27033.162299999996
+      },
+      "verify_stats": {
+        "n": 5,
+        "mean": 9.624599999998463,
+        "p50": 9.560599999997066,
+        "p95": 10.378800000005867,
+        "max": 10.378800000005867
+      },
+      "rows": [
+        {
+          "witness_ms": 1121.2411000000138,
+          "prove_ms": 22025.221300000005,
+          "verify_ms": 9.560599999997066,
+          "witness_density": {
+            "wires": 677630,
+            "nonzero": 454479,
+            "fraction": 0.6706890190812095
+          },
+          "envelope_ms": 0.3745000000053551,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_ckpt_lookup_K12_bridge_r1.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 970.2956000000122,
+          "prove_ms": 23496.33109999998,
+          "verify_ms": 10.378800000005867,
+          "envelope_ms": 0.282100000011269,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_ckpt_lookup_K12_bridge_r2.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 994.1812999999966,
+          "prove_ms": 27033.162299999996,
+          "verify_ms": 9.693499999993946,
+          "envelope_ms": 0.24210000000311993,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_ckpt_lookup_K12_bridge_r3.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 1016.5164999999979,
+          "prove_ms": 21237.163,
+          "verify_ms": 9.066500000015367,
+          "envelope_ms": 0.2495000000053551,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_ckpt_lookup_K12_bridge_r4.json",
+          "actual_workers": 4
+        },
+        {
+          "witness_ms": 940.0259999999544,
+          "prove_ms": 20561.01330000005,
+          "verify_ms": 9.42359999998007,
+          "envelope_ms": 0.22269999998388812,
+          "verified": true,
+          "proof_evidence_file": "proofs_bridge/N256_ckpt_lookup_K12_bridge_r5.json",
+          "actual_workers": 4
+        }
+      ]
+    }
+  ]
+}

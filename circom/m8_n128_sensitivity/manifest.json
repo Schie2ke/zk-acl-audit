@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "batch": "VI-N128",
+  "workload": "synth_128_high_deny_churn",
+  "N_tier": 128,
+  "d": 7,
+  "Q": 2,
+  "b": 2,
+  "K_cov": 28,
+  "steps": 32,
+  "host": {
+    "node": "v24.21.0",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+    "logical_cpus": 24,
+    "windows": "Windows 11 Home China",
+    "ram_bytes": 34078011392,
+    "affinity_mask": 21760,
+    "worker_limit": 4,
+    "node_flags": [
+      "--max-old-space-size=8192"
+    ],
+    "frequency_and_temperature_recorded": false
+  },
+  "circuits": {
+    "pure_full": "fw_full_pure_lookup_N128_Q2_b2_K28",
+    "ckpt_full": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+    "light_freeze": "fw_delta_light_freeze_N128_Q2_k4",
+    "cert_freeze": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+    "strong_light": "fw_delta_light_strong_N128_Q2_k4",
+    "cert_lock": "fw_delta_cert_N128_Q2_k2_b2"
+  },
+  "circuit_sizes": {
+    "fw_full_pure_lookup_N128_Q2_b2_K28": {
+      "constraints": 506688,
+      "domain": 524288,
+      "zkey_bytes": 354966076,
+      "r1cs_sha256": "47d3e6db161e12fea04f8ed5dd5d9a9411152c4424846115143348187a17084c",
+      "vk_sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b"
+    },
+    "fw_full_ckpt_lookup_N128_Q2_b2_K28": {
+      "constraints": 588992,
+      "domain": 1048576,
+      "zkey_bytes": 459874864,
+      "r1cs_sha256": "e1bc3aaead960707f1351ebe14e7b0cb78d69df653a82b1934e5b8f339b8ff9b",
+      "vk_sha256": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b"
+    },
+    "fw_delta_light_freeze_N128_Q2_k4": {
+      "constraints": 28008,
+      "domain": 32768,
+      "zkey_bytes": 18479296,
+      "r1cs_sha256": "9f9ace5457d56455ab7177418cdab71a9b290c4baedc25c68e9e94d1fa207f3a",
+      "vk_sha256": "caaed0a6ba1a1e6ea87246cd68952ac816193c6389fc744b48b4b53d97ace8dc"
+    },
+    "fw_delta_cert_freeze_N128_Q2_k2_b2": {
+      "constraints": 74626,
+      "domain": 131072,
+      "zkey_bytes": 51571080,
+      "r1cs_sha256": "3393f506371a3e6a0f05d2fbc5d76e9efb2ab462105a210776a4520af404fd14",
+      "vk_sha256": "1566d5ab87b3d01960162bba1dea1ef61a8ec012f3fa900a2e937f4d4bb858fc"
+    },
+    "fw_delta_light_strong_N128_Q2_k4": {
+      "constraints": 33444,
+      "domain": 65536,
+      "zkey_bytes": 24192172,
+      "r1cs_sha256": "4e87b37ddea02c2b73f056d662c96043bf51e6769e12d05a894296da95916a7c",
+      "vk_sha256": "e55c27a11d76216ce19ba550e0b00f02550f2bfab7b51ee5822fad3bbe9d16ea"
+    },
+    "fw_delta_cert_N128_Q2_k2_b2": {
+      "constraints": 141000,
+      "domain": 262144,
+      "zkey_bytes": 101296256,
+      "r1cs_sha256": "8c2404f041dd1ea0350d19fdc76adab7932b6eda0de0afaf543b3ca26dd963d4",
+      "vk_sha256": "27146d99389de43a6a81bda984a13d67fda23032b1d65d6aa45308a72d41a3fd"
+    }
+  },
+  "verification_keys": {
+    "fw_full_pure_lookup_N128_Q2_b2_K28": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b",
+    "fw_full_ckpt_lookup_N128_Q2_b2_K28": "797ae9c2a24740e3dac542f8f6c282d0424a2ad5753beccbace5ab1a4281ed2b",
+    "fw_delta_light_freeze_N128_Q2_k4": "caaed0a6ba1a1e6ea87246cd68952ac816193c6389fc744b48b4b53d97ace8dc",
+    "fw_delta_cert_freeze_N128_Q2_k2_b2": "1566d5ab87b3d01960162bba1dea1ef61a8ec012f3fa900a2e937f4d4bb858fc",
+    "fw_delta_light_strong_N128_Q2_k4": "e55c27a11d76216ce19ba550e0b00f02550f2bfab7b51ee5822fad3bbe9d16ea",
+    "fw_delta_cert_N128_Q2_k2_b2": "27146d99389de43a6a81bda984a13d67fda23032b1d65d6aa45308a72d41a3fd"
+  },
+  "trace_sha256": "2d1bb147d7e5486aae594c0032182c2a25192b282a2ba59988ec784f2e73584d",
+  "expected_proofs": 297
+}

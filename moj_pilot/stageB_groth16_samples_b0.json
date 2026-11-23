@@ -1,0 +1,1021 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T08:39:52.627Z",
+  "head_commit_sha": "59ef9fccefa072c5d6eb0fef3f1ea56188e600af",
+  "preregistered_policy_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+  "scope_id": "200",
+  "policy_explanation": {
+    "policy_name": "P_admin_rdp",
+    "Q": 4,
+    "F_q_meaning": [
+      "F_0: src 0.0.0.0-9.255.255.255 -> dst any, TCP dp=3389",
+      "F_1: src 11.0.0.0-172.15.255.255 -> dst any, TCP dp=3389",
+      "F_2: src 172.32.0.0-192.167.255.255 -> dst any, TCP dp=3389",
+      "F_3: src 192.169.0.0-255.255.255.255 -> dst any, TCP dp=3389"
+    ],
+    "risky_instance_alignment": "In general-private and general-data ingress tables, one broad ALLOW (rule 5100: 0.0.0.0/0 TCP 1024-65535) intersects all 4 non-RFC1918 intervals -> exact risky_count=4 (matching K_cov=4). In general-public ingress tables (not replayed as dynamic traces because 0 post-#39 ingress edits occurred), two broad ALLOW rules (5100 and 7100) yield fleet-wide max_risky=8."
+  },
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+    "logical_cpus": 4,
+    "available_parallelism": 4,
+    "physical_cores": null,
+    "ram_bytes": 34078011392,
+    "os": "Windows 11 Home China",
+    "os_release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.21.0",
+    "snarkjs": "0.7.5",
+    "ffjavascript": "0.2.63",
+    "actual_logical_cpus": 24,
+    "worker_limit": 4,
+    "affinity_mask": "21760"
+  },
+  "circuits": {
+    "fw_full_pure_lookup_N16_Q4_b0_K4": {
+      "constraints": 42868,
+      "wires": 41814,
+      "domain": 65536,
+      "zkey_bytes": 32663340,
+      "vk_bytes": 3476,
+      "asset_load_ms": 14.076099999999997
+    },
+    "fw_full_ckpt_lookup_N16_Q4_b0_K4": {
+      "constraints": 51208,
+      "wires": 50166,
+      "domain": 65536,
+      "zkey_bytes": 40772400,
+      "vk_bytes": 3662,
+      "asset_load_ms": 16.05520000000024
+    },
+    "fw_delta_light_strong_N16_Q4_k4": {
+      "constraints": 28212,
+      "wires": 27883,
+      "domain": 32768,
+      "zkey_bytes": 19866780,
+      "vk_bytes": 4022,
+      "asset_load_ms": 11.192700000000514
+    }
+  },
+  "scopes": {
+    "laa-development/general-private/ingress": {
+      "scope_key": "laa-development/general-private/ingress",
+      "scope_id": "200",
+      "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+      "N_tier": 16,
+      "Q": 4,
+      "b": 0,
+      "K_cov": 4,
+      "actual_risky_instances_per_version": 4,
+      "pure_full": {
+        "counts": {
+          "pure_lookup": 2
+        },
+        "bootstrap": {
+          "witness_ms": 112.11659999999938,
+          "prove_ms": 2058.717600000001,
+          "verify_ms": 13.413099999999758,
+          "envelope_ms": 0.24360000000069704,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_pure_full_b0_001_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2184.4909000000007,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 71,
+            "commit_sha": "6dffdb7a4a04ce1e0100bf3e1b2f925c6a9df612",
+            "date": "2026-07-03",
+            "message": "Adds ingress for tcp 443 (https) from laa-workspaces VPC to laa-general-private subnets.",
+            "provenance": {
+              "pr": "#13522",
+              "merge_sha": "c2d00c021",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.127599999999802,
+            "witness_ms": 98.17439999999988,
+            "prove_ms": 2049.0997000000007,
+            "verify_ms": 14.759299999999712,
+            "envelope_ms": 0.23060000000077707,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_pure_full_b0_002_c71.json",
+            "actual_workers": 4,
+            "total_ms": 2163.391600000001
+          },
+          {
+            "step": 2,
+            "commit_index": 74,
+            "commit_sha": "cda4c21fbdce3d8113a59fa7123dd9fa402d494f",
+            "date": "2026-10-08",
+            "message": "Adding ports and ingress rules for OAS dev URLs acces in workspaces",
+            "provenance": {
+              "pr": "#14209",
+              "merge_sha": "37d9dbcb1",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 2,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.0967000000000553,
+            "witness_ms": 107.28759999999966,
+            "prove_ms": 2051.4673000000003,
+            "verify_ms": 12.630999999999403,
+            "envelope_ms": 0.23669999999947322,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_pure_full_b0_003_c74.json",
+            "actual_workers": 4,
+            "total_ms": 2172.719299999999
+          }
+        ],
+        "update_total_ms": 4336.1109,
+        "update_total_with_bootstrap_ms": 6520.6018
+      },
+      "strong_light_full": {
+        "counts": {
+          "strong": 2
+        },
+        "bootstrap": {
+          "witness_ms": 132.5054999999993,
+          "prove_ms": 2653.1381999999994,
+          "verify_ms": 12.732200000002194,
+          "envelope_ms": 0.27510000000074797,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_strong_light_full_b0_004_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2798.6510000000017,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 71,
+            "commit_sha": "6dffdb7a4a04ce1e0100bf3e1b2f925c6a9df612",
+            "date": "2026-07-03",
+            "message": "Adds ingress for tcp 443 (https) from laa-workspaces VPC to laa-general-private subnets.",
+            "provenance": {
+              "pr": "#13522",
+              "merge_sha": "c2d00c021",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.6719999999986612,
+            "witness_ms": 135.19750000000204,
+            "prove_ms": 1641.8833000000013,
+            "verify_ms": 16.301799999997456,
+            "envelope_ms": 0.2809999999990396,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_strong_light_full_b0_005_c71.json",
+            "actual_workers": 4,
+            "total_ms": 1796.3355999999985
+          },
+          {
+            "step": 2,
+            "commit_index": 74,
+            "commit_sha": "cda4c21fbdce3d8113a59fa7123dd9fa402d494f",
+            "date": "2026-10-08",
+            "message": "Adding ports and ingress rules for OAS dev URLs acces in workspaces",
+            "provenance": {
+              "pr": "#14209",
+              "merge_sha": "37d9dbcb1",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 2,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 3.1542999999983294,
+            "witness_ms": 100.04439999999886,
+            "prove_ms": 1705.936099999999,
+            "verify_ms": 12.470400000001973,
+            "envelope_ms": 0.1477999999988242,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/laa_development_general_private_ingress_strong_light_full_b0_006_c74.json",
+            "actual_workers": 4,
+            "total_ms": 1821.752999999997
+          }
+        ],
+        "update_total_ms": 3618.0885999999955,
+        "update_total_with_bootstrap_ms": 6416.739599999997
+      },
+      "speedup_update_only": 1.1984534872916062,
+      "speedup_with_bootstrap": 1.016186132907747,
+      "first_breakeven_step_with_bootstrap": 2,
+      "cumulative_with_bootstrap": [
+        {
+          "step": 0,
+          "label": "bootstrap",
+          "cum_pure_ms": 2184.4909000000007,
+          "cum_inc_ms": 2798.6510000000017,
+          "net_saving_ms": -614.160100000001
+        },
+        {
+          "step": 1,
+          "commit_index": 71,
+          "cum_pure_ms": 4347.8825000000015,
+          "cum_inc_ms": 4594.9866,
+          "net_saving_ms": -247.10409999999865
+        },
+        {
+          "step": 2,
+          "commit_index": 74,
+          "cum_pure_ms": 6520.6018,
+          "cum_inc_ms": 6416.739599999997,
+          "net_saving_ms": 103.86220000000321
+        }
+      ]
+    },
+    "cica-development/general-private/ingress": {
+      "scope_key": "cica-development/general-private/ingress",
+      "scope_id": "200",
+      "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+      "N_tier": 16,
+      "Q": 4,
+      "b": 0,
+      "K_cov": 4,
+      "actual_risky_instances_per_version": 4,
+      "pure_full": {
+        "counts": {
+          "pure_lookup": 3
+        },
+        "bootstrap": {
+          "witness_ms": 103.03949999999895,
+          "prove_ms": 2129.298300000002,
+          "verify_ms": 13.411000000000058,
+          "envelope_ms": 0.23289999999906286,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_pure_full_b0_007_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2245.9817000000003,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 56,
+            "commit_sha": "ff22a3a216cc4ad5acc2e5684ef2c45877c9d230",
+            "date": "2025-11-27",
+            "message": "Custom rules for CICA general_private rules to allow access from AP.",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit before #57/#58/#59 in PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.1671000000023923,
+            "witness_ms": 108.77179999999862,
+            "prove_ms": 2102.5634000000027,
+            "verify_ms": 12.66019999999844,
+            "envelope_ms": 0.2540000000008149,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_pure_full_b0_008_c56.json",
+            "actual_workers": 4,
+            "total_ms": 2225.416500000003
+          },
+          {
+            "step": 2,
+            "commit_index": 59,
+            "commit_sha": "9b45438e2a6ac2fc953a67bdf1c574eeecf6a99c",
+            "date": "2025-11-27",
+            "message": "Rogue /32 removed",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.2163999999975204,
+            "witness_ms": 107.61100000000079,
+            "prove_ms": 2079.022100000002,
+            "verify_ms": 12.73739999999816,
+            "envelope_ms": 0.24130000000150176,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_pure_full_b0_009_c59.json",
+            "actual_workers": 4,
+            "total_ms": 2200.8282
+          },
+          {
+            "step": 3,
+            "commit_index": 66,
+            "commit_sha": "9b2cd451630270d9cf6ec9648da82a480cad120d",
+            "date": "2026-01-05",
+            "message": "Broaden CICA NACL source",
+            "provenance": {
+              "pr": "#12202",
+              "merge_sha": "a90485ca0",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.0741999999991094,
+            "witness_ms": 98.2563999999984,
+            "prove_ms": 2056.9976000000024,
+            "verify_ms": 13.86909999999989,
+            "envelope_ms": 0.2407999999995809,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_pure_full_b0_010_c66.json",
+            "actual_workers": 4,
+            "total_ms": 2170.4380999999994
+          }
+        ],
+        "update_total_ms": 6596.682800000002,
+        "update_total_with_bootstrap_ms": 8842.664500000003
+      },
+      "strong_light_full": {
+        "counts": {
+          "strong": 3
+        },
+        "bootstrap": {
+          "witness_ms": 137.67289999999775,
+          "prove_ms": 2566.7180000000008,
+          "verify_ms": 8.63430000000153,
+          "envelope_ms": 0.24870000000009895,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_strong_light_full_b0_011_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2713.2739,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 56,
+            "commit_sha": "ff22a3a216cc4ad5acc2e5684ef2c45877c9d230",
+            "date": "2025-11-27",
+            "message": "Custom rules for CICA general_private rules to allow access from AP.",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit before #57/#58/#59 in PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.333199999997305,
+            "witness_ms": 90.13129999999728,
+            "prove_ms": 1529.6624000000047,
+            "verify_ms": 9.320999999996275,
+            "envelope_ms": 0.2426999999988766,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_strong_light_full_b0_012_c56.json",
+            "actual_workers": 4,
+            "total_ms": 1631.6905999999944
+          },
+          {
+            "step": 2,
+            "commit_index": 59,
+            "commit_sha": "9b45438e2a6ac2fc953a67bdf1c574eeecf6a99c",
+            "date": "2025-11-27",
+            "message": "Rogue /32 removed",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.2563000000009197,
+            "witness_ms": 95.6727000000028,
+            "prove_ms": 1528.5193999999974,
+            "verify_ms": 20.162499999998545,
+            "envelope_ms": 0.13249999999970896,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_strong_light_full_b0_013_c59.json",
+            "actual_workers": 4,
+            "total_ms": 1646.7433999999994
+          },
+          {
+            "step": 3,
+            "commit_index": 66,
+            "commit_sha": "9b2cd451630270d9cf6ec9648da82a480cad120d",
+            "date": "2026-01-05",
+            "message": "Broaden CICA NACL source",
+            "provenance": {
+              "pr": "#12202",
+              "merge_sha": "a90485ca0",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.2817999999970198,
+            "witness_ms": 90.74139999999898,
+            "prove_ms": 1505.786,
+            "verify_ms": 12.83299999999872,
+            "envelope_ms": 0.11770000000251457,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_development_general_private_ingress_strong_light_full_b0_014_c66.json",
+            "actual_workers": 4,
+            "total_ms": 1611.7598999999973
+          }
+        ],
+        "update_total_ms": 4890.193899999991,
+        "update_total_with_bootstrap_ms": 7603.467799999991
+      },
+      "speedup_update_only": 1.3489613980337292,
+      "speedup_with_bootstrap": 1.1629778322991007,
+      "first_breakeven_step_with_bootstrap": 1,
+      "cumulative_with_bootstrap": [
+        {
+          "step": 0,
+          "label": "bootstrap",
+          "cum_pure_ms": 2245.9817000000003,
+          "cum_inc_ms": 2713.2739,
+          "net_saving_ms": -467.29219999999987
+        },
+        {
+          "step": 1,
+          "commit_index": 56,
+          "cum_pure_ms": 4471.398200000003,
+          "cum_inc_ms": 4344.964499999995,
+          "net_saving_ms": 126.43370000000868
+        },
+        {
+          "step": 2,
+          "commit_index": 59,
+          "cum_pure_ms": 6672.226400000003,
+          "cum_inc_ms": 5991.707899999994,
+          "net_saving_ms": 680.5185000000092
+        },
+        {
+          "step": 3,
+          "commit_index": 66,
+          "cum_pure_ms": 8842.664500000003,
+          "cum_inc_ms": 7603.467799999991,
+          "net_saving_ms": 1239.1967000000113
+        }
+      ]
+    },
+    "cica-production/general-private/ingress": {
+      "scope_key": "cica-production/general-private/ingress",
+      "scope_id": "200",
+      "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+      "N_tier": 16,
+      "Q": 4,
+      "b": 0,
+      "K_cov": 4,
+      "actual_risky_instances_per_version": 4,
+      "pure_full": {
+        "counts": {
+          "pure_lookup": 4
+        },
+        "bootstrap": {
+          "witness_ms": 98.094600000004,
+          "prove_ms": 2108.909999999996,
+          "verify_ms": 13.155500000000757,
+          "envelope_ms": 0.2036999999982072,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_pure_full_b0_015_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2220.363799999999,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 56,
+            "commit_sha": "ff22a3a216cc4ad5acc2e5684ef2c45877c9d230",
+            "date": "2025-11-27",
+            "message": "Custom rules for CICA general_private rules to allow access from AP.",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit before #57/#58/#59 in PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.2805999999982305,
+            "witness_ms": 100.93990000000485,
+            "prove_ms": 2092.6048999999985,
+            "verify_ms": 12.78059999999823,
+            "envelope_ms": 0.23470000000088476,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_pure_full_b0_016_c56.json",
+            "actual_workers": 4,
+            "total_ms": 2207.8407000000007
+          },
+          {
+            "step": 2,
+            "commit_index": 57,
+            "commit_sha": "e26ae4437f7a80bf76971aa2ce458a94f4504b40",
+            "date": "2025-11-27",
+            "message": "Dev only first for testing",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit removing cica-prod before merge of PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.3035999999992782,
+            "witness_ms": 104.57719999999972,
+            "prove_ms": 2088.8319000000047,
+            "verify_ms": 12.637699999999313,
+            "envelope_ms": 0.2448000000003958,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_pure_full_b0_017_c57.json",
+            "actual_workers": 4,
+            "total_ms": 2207.5952000000034
+          },
+          {
+            "step": 3,
+            "commit_index": 60,
+            "commit_sha": "5548287a63513364a79a0b8a0ef2810a4d2bc26d",
+            "date": "2025-11-28",
+            "message": "Reworks locals to allow for different cidr blocks for each cica_vpc_key. Also adds egress rules.",
+            "provenance": {
+              "pr": "#11990",
+              "merge_sha": "ca411e250",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.177400000000489,
+            "witness_ms": 100.28020000000106,
+            "prove_ms": 2204.5138000000006,
+            "verify_ms": 16.627599999999802,
+            "envelope_ms": 0.23139999999693828,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_pure_full_b0_018_c60.json",
+            "actual_workers": 4,
+            "total_ms": 2322.830399999999
+          },
+          {
+            "step": 4,
+            "commit_index": 63,
+            "commit_sha": "59fcf9941346399e8ded758b600568c5249b6051",
+            "date": "2025-12-01",
+            "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+            "provenance": {
+              "pr": "#12037",
+              "merge_sha": "1dc642001",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.3887000000031549,
+            "witness_ms": 104.39719999999943,
+            "prove_ms": 2208.027199999997,
+            "verify_ms": 12.278100000003178,
+            "envelope_ms": 0.223599999997532,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_pure_full_b0_019_c63.json",
+            "actual_workers": 4,
+            "total_ms": 2326.3148
+          }
+        ],
+        "update_total_ms": 9064.581100000003,
+        "update_total_with_bootstrap_ms": 11284.944900000002
+      },
+      "strong_light_full": {
+        "counts": {
+          "strong": 4
+        },
+        "bootstrap": {
+          "witness_ms": 122.87200000000303,
+          "prove_ms": 2463.8534999999974,
+          "verify_ms": 8.10280000000057,
+          "envelope_ms": 0.23249999999825377,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_strong_light_full_b0_020_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2595.0607999999993,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 56,
+            "commit_sha": "ff22a3a216cc4ad5acc2e5684ef2c45877c9d230",
+            "date": "2025-11-27",
+            "message": "Custom rules for CICA general_private rules to allow access from AP.",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit before #57/#58/#59 in PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.3021000000007916,
+            "witness_ms": 87.59040000000095,
+            "prove_ms": 1481.485799999995,
+            "verify_ms": 14.85109999999986,
+            "envelope_ms": 0.23060000000259606,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_strong_light_full_b0_021_c56.json",
+            "actual_workers": 4,
+            "total_ms": 1586.4599999999991
+          },
+          {
+            "step": 2,
+            "commit_index": 57,
+            "commit_sha": "e26ae4437f7a80bf76971aa2ce458a94f4504b40",
+            "date": "2025-11-27",
+            "message": "Dev only first for testing",
+            "provenance": {
+              "pr": "#11988",
+              "merge_sha": "60dc82b89",
+              "on_main_as_merge_head": false,
+              "note": "PR intermediate commit removing cica-prod before merge of PR #11988"
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.0579999999972642,
+            "witness_ms": 97.06870000000345,
+            "prove_ms": 1513.4634000000005,
+            "verify_ms": 9.423499999997148,
+            "envelope_ms": 0.12569999999686843,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_strong_light_full_b0_022_c57.json",
+            "actual_workers": 4,
+            "total_ms": 1622.1392999999953
+          },
+          {
+            "step": 3,
+            "commit_index": 60,
+            "commit_sha": "5548287a63513364a79a0b8a0ef2810a4d2bc26d",
+            "date": "2025-11-28",
+            "message": "Reworks locals to allow for different cidr blocks for each cica_vpc_key. Also adds egress rules.",
+            "provenance": {
+              "pr": "#11990",
+              "merge_sha": "ca411e250",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.5228000000061,
+            "witness_ms": 86.93759999999747,
+            "prove_ms": 1597.4892000000036,
+            "verify_ms": 16.031699999999546,
+            "envelope_ms": 0.2044000000023516,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_strong_light_full_b0_023_c60.json",
+            "actual_workers": 4,
+            "total_ms": 1703.185700000009
+          },
+          {
+            "step": 4,
+            "commit_index": 63,
+            "commit_sha": "59fcf9941346399e8ded758b600568c5249b6051",
+            "date": "2025-12-01",
+            "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+            "provenance": {
+              "pr": "#12037",
+              "merge_sha": "1dc642001",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.170799999999872,
+            "witness_ms": 86.4774000000034,
+            "prove_ms": 1573.6728999999978,
+            "verify_ms": 12.365200000000186,
+            "envelope_ms": 0.21649999999499414,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_private_ingress_strong_light_full_b0_024_c63.json",
+            "actual_workers": 4,
+            "total_ms": 1674.9027999999962
+          }
+        ],
+        "update_total_ms": 6586.6878,
+        "update_total_with_bootstrap_ms": 9181.748599999999
+      },
+      "speedup_update_only": 1.3761971684766967,
+      "speedup_with_bootstrap": 1.229062719055497,
+      "first_breakeven_step_with_bootstrap": 1,
+      "cumulative_with_bootstrap": [
+        {
+          "step": 0,
+          "label": "bootstrap",
+          "cum_pure_ms": 2220.363799999999,
+          "cum_inc_ms": 2595.0607999999993,
+          "net_saving_ms": -374.6970000000001
+        },
+        {
+          "step": 1,
+          "commit_index": 56,
+          "cum_pure_ms": 4428.2045,
+          "cum_inc_ms": 4181.520799999998,
+          "net_saving_ms": 246.6837000000014
+        },
+        {
+          "step": 2,
+          "commit_index": 57,
+          "cum_pure_ms": 6635.799700000003,
+          "cum_inc_ms": 5803.660099999994,
+          "net_saving_ms": 832.1396000000095
+        },
+        {
+          "step": 3,
+          "commit_index": 60,
+          "cum_pure_ms": 8958.630100000002,
+          "cum_inc_ms": 7506.845800000003,
+          "net_saving_ms": 1451.7842999999993
+        },
+        {
+          "step": 4,
+          "commit_index": 63,
+          "cum_pure_ms": 11284.944900000002,
+          "cum_inc_ms": 9181.748599999999,
+          "net_saving_ms": 2103.1963000000032
+        }
+      ]
+    },
+    "cica-production/general-data/ingress": {
+      "scope_key": "cica-production/general-data/ingress",
+      "scope_id": "200",
+      "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
+      "N_tier": 16,
+      "Q": 4,
+      "b": 0,
+      "K_cov": 4,
+      "actual_risky_instances_per_version": 4,
+      "pure_full": {
+        "counts": {
+          "pure_lookup": 2
+        },
+        "bootstrap": {
+          "witness_ms": 103.32019999999466,
+          "prove_ms": 1985.2023000000045,
+          "verify_ms": 15.014299999995274,
+          "envelope_ms": 0.2217000000018743,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_pure_full_b0_025_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2103.7584999999963,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 63,
+            "commit_sha": "59fcf9941346399e8ded758b600568c5249b6051",
+            "date": "2025-12-01",
+            "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+            "provenance": {
+              "pr": "#12037",
+              "merge_sha": "1dc642001",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.1885000000038417,
+            "witness_ms": 112.1739000000016,
+            "prove_ms": 2086.5045000000027,
+            "verify_ms": 13.324199999995471,
+            "envelope_ms": 0.23730000000068685,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_pure_full_b0_026_c63.json",
+            "actual_workers": 4,
+            "total_ms": 2213.4284000000043
+          },
+          {
+            "step": 2,
+            "commit_index": 66,
+            "commit_sha": "9b2cd451630270d9cf6ec9648da82a480cad120d",
+            "date": "2026-01-05",
+            "message": "Broaden CICA NACL source",
+            "provenance": {
+              "pr": "#12202",
+              "merge_sha": "a90485ca0",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "pure_lookup",
+            "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+            "reason": "ALWAYS_FULL",
+            "prep_ms": 1.4081000000005588,
+            "witness_ms": 107.86199999999371,
+            "prove_ms": 2050.240800000007,
+            "verify_ms": 16.787799999998242,
+            "envelope_ms": 0.2529999999969732,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_pure_full_b0_027_c66.json",
+            "actual_workers": 4,
+            "total_ms": 2176.5516999999963
+          }
+        ],
+        "update_total_ms": 4389.980100000001,
+        "update_total_with_bootstrap_ms": 6493.738599999997
+      },
+      "strong_light_full": {
+        "counts": {
+          "strong": 2
+        },
+        "bootstrap": {
+          "witness_ms": 121.99889999999868,
+          "prove_ms": 2419.1775999999954,
+          "verify_ms": 12.003100000001723,
+          "envelope_ms": 0.23550000000250293,
+          "verified": true,
+          "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_strong_light_full_b0_028_c39_boot.json",
+          "actual_workers": 4,
+          "total_ms": 2553.4150999999983,
+          "commit_index": 39,
+          "commit_sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+          "risky_count": 4,
+          "provenance": {
+            "pr": "#6919",
+            "merge_sha": "208dc7edb",
+            "on_main_as_merge_head": true
+          }
+        },
+        "rows": [
+          {
+            "step": 1,
+            "commit_index": 63,
+            "commit_sha": "59fcf9941346399e8ded758b600568c5249b6051",
+            "date": "2025-12-01",
+            "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+            "provenance": {
+              "pr": "#12037",
+              "merge_sha": "1dc642001",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.315600000001723,
+            "witness_ms": 91.62800000001153,
+            "prove_ms": 1449.5601000000024,
+            "verify_ms": 16.19789999999921,
+            "envelope_ms": 0.22719999999389984,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_strong_light_full_b0_029_c63.json",
+            "actual_workers": 4,
+            "total_ms": 1559.9288000000088
+          },
+          {
+            "step": 2,
+            "commit_index": 66,
+            "commit_sha": "9b2cd451630270d9cf6ec9648da82a480cad120d",
+            "date": "2026-01-05",
+            "message": "Broaden CICA NACL source",
+            "provenance": {
+              "pr": "#12202",
+              "merge_sha": "a90485ca0",
+              "on_main_as_merge_head": true
+            },
+            "changed_slots": 1,
+            "risky_count": 4,
+            "mode": "strong",
+            "circuit": "fw_delta_light_strong_N16_Q4_k4",
+            "reason": "OK",
+            "prep_ms": 2.042300000000978,
+            "witness_ms": 87.97499999999127,
+            "prove_ms": 1439.9561000000103,
+            "verify_ms": 11.372099999993225,
+            "envelope_ms": 0.11500000000523869,
+            "verified": true,
+            "proof_evidence_file": "moj_pilot/proofs_stageB_b0/cica_production_general_data_ingress_strong_light_full_b0_030_c66.json",
+            "actual_workers": 4,
+            "total_ms": 1541.460500000001
+          }
+        ],
+        "update_total_ms": 3101.38930000001,
+        "update_total_with_bootstrap_ms": 5654.804400000008
+      },
+      "speedup_update_only": 1.4154882458645184,
+      "speedup_with_bootstrap": 1.1483577752043885,
+      "first_breakeven_step_with_bootstrap": 1,
+      "cumulative_with_bootstrap": [
+        {
+          "step": 0,
+          "label": "bootstrap",
+          "cum_pure_ms": 2103.7584999999963,
+          "cum_inc_ms": 2553.4150999999983,
+          "net_saving_ms": -449.6566000000021
+        },
+        {
+          "step": 1,
+          "commit_index": 63,
+          "cum_pure_ms": 4317.186900000001,
+          "cum_inc_ms": 4113.343900000007,
+          "net_saving_ms": 203.84299999999348
+        },
+        {
+          "step": 2,
+          "commit_index": 66,
+          "cum_pure_ms": 6493.738599999997,
+          "cum_inc_ms": 5654.804400000008,
+          "net_saving_ms": 838.9341999999888
+        }
+      ]
+    }
+  }
+}

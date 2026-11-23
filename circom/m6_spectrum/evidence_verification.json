@@ -1,0 +1,2598 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T09:53:53.458Z",
+  "total_proofs_verified": 370,
+  "unreferenced_proof_files": 0,
+  "records": [
+    {
+      "file": "micro_N16_light_freeze_r1_0001.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N16_light_freeze_r2_0002.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N16_light_freeze_r3_0003.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N16_light_freeze_r4_0004.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N16_light_freeze_r5_0005.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_cert2_freeze_r1_0021.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_cert2_freeze_r2_0022.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_cert2_freeze_r3_0023.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_cert2_freeze_r4_0024.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_cert2_freeze_r5_0025.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_light_freeze_r1_0016.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_light_freeze_r2_0017.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_light_freeze_r3_0018.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_light_freeze_r4_0019.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N256_light_freeze_r5_0020.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_cert2_freeze_r1_0011.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_cert2_freeze_r2_0012.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_cert2_freeze_r3_0013.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_cert2_freeze_r4_0014.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_cert2_freeze_r5_0015.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_light_freeze_r1_0006.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_light_freeze_r2_0007.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_light_freeze_r3_0008.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_light_freeze_r4_0009.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "micro_N64_light_freeze_r5_0010.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_freeze_boot_0039.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_freeze_s01_0040.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_freeze_s02_0041.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_freeze_s03_0042.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_lock_boot_0043.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_lock_s01_0044.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_lock_s02_0045.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_delta_lock_s03_0046.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_pure_full_boot_0035.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_pure_full_s01_0036.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_pure_full_s02_0037.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_development_general_private_ingress_pure_full_s03_0038.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_freeze_boot_0065.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_freeze_s01_0066.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_freeze_s02_0067.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_lock_boot_0068.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_lock_s01_0069.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_delta_lock_s02_0070.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_pure_full_boot_0062.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_pure_full_s01_0063.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_data_ingress_pure_full_s02_0064.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_freeze_boot_0052.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_freeze_s01_0053.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_freeze_s02_0054.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_freeze_s03_0055.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_freeze_s04_0056.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_lock_boot_0057.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_lock_s01_0058.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_lock_s02_0059.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_lock_s03_0060.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_delta_lock_s04_0061.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_pure_full_boot_0047.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_pure_full_s01_0048.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_pure_full_s02_0049.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_pure_full_s03_0050.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_cica_production_general_private_ingress_pure_full_s04_0051.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_freeze_boot_0029.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_freeze_s01_0030.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_freeze_s02_0031.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_lock_boot_0032.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_lock_s01_0033.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_delta_lock_s02_0034.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_pure_full_boot_0026.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_pure_full_s01_0027.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "moj_laa_development_general_private_ingress_pure_full_s02_0028.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_boot_0208.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s01_0209.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s02_0210.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s03_0211.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s04_0212.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s05_0213.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s06_0214.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s07_0215.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s08_0216.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s09_0217.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s10_0218.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s11_0219.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s12_0220.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s13_0221.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s14_0222.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s15_0223.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s16_0224.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s17_0225.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s18_0226.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s19_0227.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s20_0228.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s21_0229.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s22_0230.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s23_0231.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s24_0232.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s25_0233.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s26_0234.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s27_0235.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s28_0236.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s29_0237.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s30_0238.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_freeze_s31_0239.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_boot_0240.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s01_0241.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s02_0242.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s03_0243.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s04_0244.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s05_0245.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s06_0246.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s07_0247.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s08_0248.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s09_0249.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s10_0250.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s11_0251.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s12_0252.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s13_0253.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s14_0254.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s15_0255.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s16_0256.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s17_0257.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s18_0258.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s19_0259.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s20_0260.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s21_0261.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s22_0262.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s23_0263.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s24_0264.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s25_0265.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s26_0266.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s27_0267.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s28_0268.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s29_0269.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s30_0270.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_delta_lock_s31_0271.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_boot_0176.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s01_0177.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s02_0178.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s03_0179.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s04_0180.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s05_0181.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s06_0182.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s07_0183.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s08_0184.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s09_0185.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s10_0186.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s11_0187.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s12_0188.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s13_0189.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s14_0190.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s15_0191.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s16_0192.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s17_0193.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s18_0194.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s19_0195.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s20_0196.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s21_0197.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s22_0198.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s23_0199.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s24_0200.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s25_0201.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s26_0202.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s27_0203.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s28_0204.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s29_0205.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s30_0206.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_Q2_pure_full_s31_0207.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_boot_0305.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s01_0306.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s02_0307.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s03_0308.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s04_0309.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s05_0310.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s06_0311.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s07_0312.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s08_0313.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s09_0314.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s10_0315.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s11_0316.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s12_0317.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s13_0318.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s14_0319.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s15_0320.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s16_0321.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s17_0322.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s18_0323.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s19_0324.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s20_0325.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s21_0326.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s22_0327.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s23_0328.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s24_0329.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s25_0330.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s26_0331.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s27_0332.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s28_0333.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s29_0334.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s30_0335.json",
+      "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s31_0336.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_freeze_s32_0337.json",
+      "circuit": "fw_delta_light_freeze_N256_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_boot_0338.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s01_0339.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s02_0340.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s03_0341.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s04_0342.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s05_0343.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s06_0344.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s07_0345.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s08_0346.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s09_0347.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s10_0348.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s11_0349.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s12_0350.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s13_0351.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s14_0352.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s15_0353.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s16_0354.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s17_0355.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s18_0356.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s19_0357.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s20_0358.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s21_0359.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s22_0360.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s23_0361.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s24_0362.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s25_0363.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s26_0364.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s27_0365.json",
+      "circuit": "fw_full_ckpt_lookup_N256_Q2_b2_K28",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s28_0366.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s29_0367.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s30_0368.json",
+      "circuit": "fw_delta_cert_N256_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s31_0369.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_delta_lock_s32_0370.json",
+      "circuit": "fw_delta_light_strong_N256_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_boot_0272.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s01_0273.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s02_0274.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s03_0275.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s04_0276.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s05_0277.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s06_0278.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s07_0279.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s08_0280.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s09_0281.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s10_0282.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s11_0283.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s12_0284.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s13_0285.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s14_0286.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s15_0287.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s16_0288.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s17_0289.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s18_0290.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s19_0291.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s20_0292.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s21_0293.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s22_0294.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s23_0295.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s24_0296.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s25_0297.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s26_0298.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s27_0299.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s28_0300.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s29_0301.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s30_0302.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s31_0303.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N256_high_deny_churn_pure_full_s32_0304.json",
+      "circuit": "fw_full_pure_lookup_N256_Q2_b2_K28",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_boot_0106.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s01_0107.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s02_0108.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s03_0109.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s04_0110.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s05_0111.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s06_0112.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s07_0113.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s08_0114.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s09_0115.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s10_0116.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s11_0117.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s12_0118.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s13_0119.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s14_0120.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s15_0121.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s16_0122.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s17_0123.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s18_0124.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s19_0125.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s20_0126.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s21_0127.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s22_0128.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s23_0129.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s24_0130.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s25_0131.json",
+      "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+      "mode": "cert_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s26_0132.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s27_0133.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s28_0134.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s29_0135.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s30_0136.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s31_0137.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s32_0138.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s33_0139.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_freeze_s34_0140.json",
+      "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+      "mode": "light_freeze",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_boot_0141.json",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s01_0142.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s02_0143.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s03_0144.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s04_0145.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s05_0146.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s06_0147.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s07_0148.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s08_0149.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s09_0150.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s10_0151.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s11_0152.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s12_0153.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s13_0154.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s14_0155.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s15_0156.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s16_0157.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s17_0158.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s18_0159.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s19_0160.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s20_0161.json",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s21_0162.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s22_0163.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s23_0164.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s24_0165.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s25_0166.json",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "mode": "cert",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s26_0167.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s27_0168.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s28_0169.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s29_0170.json",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s30_0171.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s31_0172.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s32_0173.json",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+      "mode": "ckpt_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s33_0174.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_delta_lock_s34_0175.json",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mode": "strong",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_boot_0071.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s01_0072.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s02_0073.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s03_0074.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s04_0075.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s05_0076.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s06_0077.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s07_0078.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s08_0079.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s09_0080.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s10_0081.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s11_0082.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s12_0083.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s13_0084.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s14_0085.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s15_0086.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s16_0087.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s17_0088.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s18_0089.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s19_0090.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s20_0091.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s21_0092.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s22_0093.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s23_0094.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s24_0095.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s25_0096.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s26_0097.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s27_0098.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s28_0099.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s29_0100.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s30_0101.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s31_0102.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s32_0103.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s33_0104.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    },
+    {
+      "file": "synth_N64_Q2_pure_full_s34_0105.json",
+      "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+      "mode": "pure_lookup",
+      "proof_verified": true,
+      "signed_snapshot_verified": true
+    }
+  ]
+}

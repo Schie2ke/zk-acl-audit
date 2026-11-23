@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T07:24:55.731Z",
+  "runs": 21,
+  "proofs": 708,
+  "root_checks": 708,
+  "parameter_files": 36,
+  "unreferenced_proof_files": 0,
+  "raw_numeric_report_modified": false,
+  "report_view_formatter_sha256": "fb370f0ba8de749e3fa9592f9a643d84f8c8a6a2f232bf314bd2e808e7b06281",
+  "files_sha256": {
+    "manifest.json": "1100d24a53c38c08dbada58fea3da615c49c61b3c834b0d6e6ed67eafc330cf7",
+    "report.json": "20c5d0494cb4264e47733a41b1eced8ef08fc7e7c5013104bd387500275c0c71",
+    "verification.json": "bbf82eb78be1f08039ad24d2e80aa2695730287cae50d7458013b60d4baa2337",
+    "trace_root_verification.json": "917bb0e7cd56d0198c031eb81b7d7bc7039050f433f822773575f7c11c7b720a",
+    "M5_results.md": "ce6782a7dfc26fd5b2c7957c250213f69f9adf9119ba47b0fc1e28d089ab70f6"
+  },
+  "review_documents": [
+    "M5_statistics_audit.md",
+    "M5_methods_and_limits.md",
+    "M5_REPRODUCTION.md"
+  ]
+}

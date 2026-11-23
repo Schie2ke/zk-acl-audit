@@ -1,0 +1,6 @@
+{
+  "id": "unlocked_citation_with_consistent_aux_root",
+  "recomputed_aux_root": true,
+  "rejected": true,
+  "detail": "Error: Assert Failed. Error in template VerifyCoverCertLookup_323 line: 810\nError in template FullAuditLookup_324 line: 141\n"
+}

@@ -1,0 +1,127 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-22T07:52:38.018Z",
+  "r1cs_comparisons": {
+    "fw_full_ckpt_lookup_N64_Q2_b2_K8": {
+      "formal_r1cs_sha256": "26ad737b4424acd5f2889fca93fa335a7adc11fda8e84fcd0956470f16d6f7db",
+      "diag_sanity0_r1cs_sha256": "26ad737b4424acd5f2889fca93fa335a7adc11fda8e84fcd0956470f16d6f7db",
+      "byte_identical": true
+    },
+    "fw_delta_light_strong_N64_Q2_k4": {
+      "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "diag_sanity0_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "byte_identical": true
+    }
+  },
+  "checks": [
+    {
+      "id": "unlocked_citation_with_consistent_aux_root",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "recomputed_consistent_root": "aux_root",
+      "r1cs_sha256_byte_identical": true,
+      "production_wasm_error": "Error: Assert Failed. Error in template VerifyCoverCertLookup_323 line: 810\nError in template FullAuditLookup_324 line: 141",
+      "diag_sanity0_witness_generated": false,
+      "diag_sanity0_wasm_error": "Error: Assert Failed. Error in template VerifyCoverCertLookup_323 line: 810\nError in template FullAuditLookup_324 line: 141",
+      "formal_r1cs_satisfied": null,
+      "formal_r1cs_rejected": null
+    },
+    {
+      "id": "promote_priority",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "recomputed_consistent_root": "new_cfg_root",
+      "r1cs_sha256_byte_identical": true,
+      "production_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "diag_sanity0_witness_generated": false,
+      "diag_sanity0_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "formal_r1cs_satisfied": null,
+      "formal_r1cs_rejected": null
+    },
+    {
+      "id": "expand_allow_box",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "recomputed_consistent_root": "new_cfg_root",
+      "r1cs_sha256_byte_identical": true,
+      "production_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "diag_sanity0_witness_generated": false,
+      "diag_sanity0_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "formal_r1cs_satisfied": null,
+      "formal_r1cs_rejected": null
+    },
+    {
+      "id": "insert_new_risky_allow",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "recomputed_consistent_root": "new_cfg_root",
+      "r1cs_sha256_byte_identical": true,
+      "production_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "diag_sanity0_witness_generated": false,
+      "diag_sanity0_wasm_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 183",
+      "formal_r1cs_satisfied": null,
+      "formal_r1cs_rejected": null
+    }
+  ],
+  "circom2_sanity_check_0_note": "Empirically observed on circom2@0.2.23 WASM in Node WASI: illegal inputs triggered === runtime assertions under both --sanity_check 0 and 2 while preserving byte-identical .r1cs. We therefore generated consistent witnesses via a relaxed --O0 diagnostic build, validated the exact mapping pipeline with valid positive controls (wtns.check === true), and verified all 4 malicious witnesses against the unmodified production .r1cs (wtns.check === false).",
+  "formal_r1cs_mapped_checks": [
+    {
+      "id": "unlocked_citation_with_consistent_aux_root",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "omitted_in_diag_only": "circuits/fw_common.circom:810 (geometry.need_leaf[l] * (1 - lockAcc[l][N]) === 0)",
+      "formal_r1cs_sha256": "26ad737b4424acd5f2889fca93fa335a7adc11fda8e84fcd0956470f16d6f7db",
+      "mapped_wires": 205934,
+      "formal_wires": 205934,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": false,
+      "formal_r1cs_rejected": true
+    },
+    {
+      "id": "promote_priority",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+      "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "mapped_wires": 30327,
+      "formal_wires": 30327,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": false,
+      "formal_r1cs_rejected": true
+    },
+    {
+      "id": "expand_allow_box",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+      "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "mapped_wires": 30327,
+      "formal_wires": 30327,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": false,
+      "formal_r1cs_rejected": true
+    },
+    {
+      "id": "insert_new_risky_allow",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "omitted_in_diag_only": "circuits/fw_delta_light_tpl.circom:183 (need_empty[u] * (1 - inters[u][q].is_empty) === 0)",
+      "formal_r1cs_sha256": "e5b54df2323c7da1f1c46355ab15eeabd45171dfbf5c37c7023def1d467509e5",
+      "mapped_wires": 30327,
+      "formal_wires": 30327,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": false,
+      "formal_r1cs_rejected": true
+    }
+  ],
+  "positive_mapping_controls": [
+    {
+      "id": "positive_control_N64_ckpt_lookup_K8",
+      "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K8",
+      "mapped_wires": 205934,
+      "formal_wires": 205934,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": true
+    },
+    {
+      "id": "positive_control_N64_strong_inherited",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "mapped_wires": 30327,
+      "formal_wires": 30327,
+      "unmapped_wires": 0,
+      "formal_r1cs_satisfied": true
+    }
+  ]
+}

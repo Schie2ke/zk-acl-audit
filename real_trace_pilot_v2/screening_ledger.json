@@ -1,0 +1,169 @@
+{
+  "schema": 2,
+  "batch": "V",
+  "complete": true,
+  "policy": "P_admin_rdp",
+  "selected": [],
+  "preregistered_protocol_sha256": "e1a262979a075a8c8dbf9618dcecaf6288ec9c5d52d9271d8b48e263c274a3d3",
+  "confirmed_pins_sha256": "ee4453f0ab63b5202cb86aefe19f5aa393f9769ac044364fe88a42e24e1f8329",
+  "candidates": [
+    {
+      "id": "kubernetes-k8s-io",
+      "repo": "https://github.com/kubernetes/k8s.io.git",
+      "path": "infra/gcp/terraform",
+      "provider": "gcp-vpc",
+      "direction": "ingress",
+      "pinned_commit_sha": "5c7fa8e9f093df085f62a3627d656204f8188d24",
+      "path_commits": 806,
+      "status": "excluded",
+      "reason": "NO_EXPLICIT_DENY_IN_SCOPED_VPC_FIREWALL_DECLARATIONS",
+      "native_firewall_resources": 2,
+      "native_action_blocks": {
+        "ALLOW": 5,
+        "DENY": 0
+      },
+      "declaration_labels": [
+        "maintenance-firewall-internet",
+        "maintenance-firewall-internal"
+      ],
+      "evidence_blobs": [
+        {
+          "path": "infra/gcp/terraform/k8s-infra-gcp-gcve/vmware-engine.tf",
+          "git_blob_oid": "554b0ac298d872d792d9383ccb6716e9acbf6fc6",
+          "sha256": "3ca601aeff19e191efa6ab8901ff1f0ac514ede1714603b18fea494e829321e7"
+        }
+      ],
+      "observations": [
+        "The pinned directory contains two direct GCP VPC firewall resources in the maintenance network module.",
+        "The five explicit action blocks are ALLOW. Default ingress denial does not count as an explicit DENY rule.",
+        "Cloud Armor and VMware policy constructs are distinct from the declared GCP VPC first-match table.",
+        "External, managed or effective live rules are outside the pinned source and are not inferred."
+      ],
+      "effective_rules": null,
+      "qualified_tables": 0
+    },
+    {
+      "id": "ona-gcp-runner",
+      "repo": "https://github.com/gitpod-io/terraform-google-ona-runner.git",
+      "path": "firewall.tf",
+      "provider": "gcp-vpc",
+      "direction": "ingress",
+      "pinned_commit_sha": "063cc9dbf8ce3c51f37176af322c4b129bef2a36",
+      "path_commits": 7,
+      "status": "excluded",
+      "reason": "PATH_HISTORY_BELOW_30",
+      "effective_rules": null,
+      "qualified_tables": 0,
+      "observations": [
+        "History-depth gate applied before table inspection."
+      ]
+    },
+    {
+      "id": "arch-infrastructure",
+      "repo": "https://github.com/archlinux/infrastructure.git",
+      "path": "roles",
+      "provider": "nftables-or-iptables",
+      "direction": "ingress",
+      "pinned_commit_sha": "1edff5660acb2efd3c8c96926ad2f94b61073aed",
+      "path_commits": 3081,
+      "status": "excluded",
+      "reason": "FIREWALLD_ZONE_AND_RUNTIME_RULE_GRAPH_NOT_STATICALLY_RESOLVED",
+      "native_firewalld_module_calls": 2,
+      "other_firewall_related_blob_paths": [
+        "1edff5660acb2efd3c8c96926ad2f94b61073aed:roles/fail2ban/templates/firewallcmd-ipset-allports.conf.j2",
+        "1edff5660acb2efd3c8c96926ad2f94b61073aed:roles/fail2ban/templates/jail.local.j2",
+        "1edff5660acb2efd3c8c96926ad2f94b61073aed:roles/gitlab_runner/tasks/main.yml",
+        "1edff5660acb2efd3c8c96926ad2f94b61073aed:roles/quassel/tasks/main.yml"
+      ],
+      "evidence_blobs": [
+        {
+          "path": "roles/firewalld/tasks/main.yml",
+          "git_blob_oid": "61b76ad1b4dfa4492ad4db62c1f77433a4b00890",
+          "sha256": "a8e4b45d2dfdc03ac7413707153309a10a267c050b06e12375eb8e6789819465"
+        },
+        {
+          "path": "roles/firewalld/templates/firewalld.conf.j2",
+          "git_blob_oid": "800b255c77e05ae14ad758f1cdcfa8b26974b7a6",
+          "sha256": "d3897598255d2ddc84a634b7b9c48bc016541ffa9d30235440f45e5728f8ab57"
+        },
+        {
+          "path": "group_vars/all/common.yml",
+          "git_blob_oid": "7e50a530992172b3696b7aba1166cc9f8804501c",
+          "sha256": "8ff004dd723c326a296bbe303de9e6a8f6fa06ceed5ee130adc413721c3e5be6"
+        }
+      ],
+      "observations": [
+        "The declared roles install the distribution package and select a default zone. The firewalld version and shipped zone/chain definitions are not pinned by the role.",
+        "Other roles add host-dependent service and rich rules, and fail2ban can apply runtime mutations. These are configuration instructions rather than a full flat ordered INPUT table.",
+        "The role paths do not supply a complete per-interface effective ingress rule graph with materialized zone sources, hook order and default actions. Even a static new-flow projection cannot assume these inputs.",
+        "Module call counts are not counts of effective rules in a single table."
+      ],
+      "effective_rules": null,
+      "qualified_tables": 0
+    },
+    {
+      "id": "wikimedia-puppet",
+      "repo": "https://github.com/wikimedia/operations-puppet.git",
+      "path": "modules/ferm",
+      "provider": "ferm-iptables",
+      "direction": "ingress",
+      "pinned_commit_sha": "3272a8248b365d2831fadd5e3f68df7c9ca95b65",
+      "path_commits": 117,
+      "status": "excluded",
+      "reason": "HOST_FERM_CATALOG_AND_INCLUDE_GRAPH_NOT_FULLY_RESOLVED",
+      "downstream_profile_or_manifest_files": 74,
+      "evidence_blobs": [
+        {
+          "path": "modules/ferm/files/ferm.conf",
+          "git_blob_oid": "6353fd296ed6fc805da8b0196a727895ca6d5cab",
+          "sha256": "b7d61dd2012abde2406a01c711143adbe570f2e7491252259540331fcb192ee4"
+        },
+        {
+          "path": "modules/ferm/files/functions.conf",
+          "git_blob_oid": "6f0ab21f1f30bc43751f567731433894cff6e01e",
+          "sha256": "ac4049df7a7fa6722e18516be26bffd38c1fafd91fbd1c21da95ba4f8f604191"
+        },
+        {
+          "path": "modules/ferm/manifests/init.pp",
+          "git_blob_oid": "816a22a82bd5096d361bfe0e5af85ecf2c91e134",
+          "sha256": "e656944ad642d3bba90f102e70d34c5bbd312b707b36e15eae50df5d2ea8ba8a"
+        },
+        {
+          "path": "modules/ferm/manifests/conf.pp",
+          "git_blob_oid": "7c1397496bac1c69176efbdbd8fe25edc4fb04b3",
+          "sha256": "2a38090fa0e407c0c804d29703d93a69a1731de180d44faae1065622f017d4f5"
+        },
+        {
+          "path": "modules/ferm/manifests/rule.pp",
+          "git_blob_oid": "9d2f4e5f02fec44fa67d5c08b8a9d1c7a4412217",
+          "sha256": "0637ec9ddbc9cd5c28c1bf431124afb8b0f57681aad85780f7a6162d83354672"
+        },
+        {
+          "path": "modules/ferm/manifests/service.pp",
+          "git_blob_oid": "a0e9812b05b88760901055e9737b9c033236a56d",
+          "sha256": "93c97c01c971a4012b62248ca07587ba86d7b003289deeca10b735d0f5ea5fba"
+        },
+        {
+          "path": "modules/ferm/templates/rule.erb",
+          "git_blob_oid": "c441b1987401b388f4c5e7cca7f44ebd366840f9",
+          "sha256": "0963de184578525927bacddbc06f3f728c101b05b0d155d38785ca91f3c90fed"
+        },
+        {
+          "path": "modules/ferm/templates/service.erb",
+          "git_blob_oid": "6460be06d2f70ee3793b905f095cbb9b9967c2cf",
+          "sha256": "8805f5d0750adeb3c73813762e7b1aa93066e5d1c84384c1f0e59cb6648a5430"
+        }
+      ],
+      "observations": [
+        "The registered module supplies includes, macros and virtual fragments, rather than a complete per-host ruleset.",
+        "Actual fragment order depends on materialized per-host resources, and the generic template renders a dynamic chain and rule body.",
+        "The registered scope alone does not resolve host-specific profile parameters, address sets, include contents or all chain transfers and defaults. A pinned compiled catalog was not present in the declared scope.",
+        "Downstream declarations do not establish the number of rules in any single table."
+      ],
+      "effective_rules": null,
+      "qualified_tables": 0
+    }
+  ],
+  "routing_statistics_computed": false,
+  "interpretation": "No pinned candidate met all source, history, ordered-static-projection and action/size gates. This is a screening result with no qualifying routing sample."
+}

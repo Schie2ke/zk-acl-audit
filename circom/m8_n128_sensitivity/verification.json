@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "total_proofs_verified": 297,
+  "total_snapshot_signatures_verified": 297,
+  "unreferenced_proof_files": 0,
+  "root_mismatches": 0,
+  "max_ledger_residual_s": 1.4210854715202004e-14,
+  "verified_utc": "2026-11-23T10:43:34.145Z"
+}

@@ -1,0 +1,95 @@
+{
+  "positive_checks": {
+    "full": true,
+    "light": true,
+    "cert": true
+  },
+  "total_negative_tests": 12,
+  "all_rejected_by_r1cs": true,
+  "cases": [
+    {
+      "id": "N1_forge_is_empty_wire",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "method": "direct_wtns_wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "··· aborting checking process at constraint 9"
+    },
+    {
+      "id": "N2_hide_edit_under_dummy_active0",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "method": "input+wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template DeltaLight_314 line: 184\n | wire:··· aborting checking process at constraint 8"
+    },
+    {
+      "id": "N3_light_unlocked_risky_allow_promotion",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "method": "malicious_input",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template DeltaLight_314 line: 164\n"
+    },
+    {
+      "id": "N4_policy_substitution_vs_public_hash",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "method": "malicious_input",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template DeltaLight_314 line: 59\n"
+    },
+    {
+      "id": "N5_field_range_overflow_2pow32_and_action3",
+      "circuit": "fw_delta_light_N64_Q2_k4",
+      "method": "direct_wtns_wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "u32:··· aborting checking process at constraint 236 | act3:··· aborting checking process at constraint 15931"
+    },
+    {
+      "id": "N6_cert_cite_stale_old_cfg_root",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "method": "malicious_input",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template VerifyCoverCert_320 line: 663\nError in template DeltaCert_321 line: 276\n"
+    },
+    {
+      "id": "N7_forged_slot_index_and_RulePrecedes_wire",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "method": "direct_wtns_wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "slot:··· aborting checking process at constraint 71403 | prec:··· aborting checking process at constraint 71382"
+    },
+    {
+      "id": "N8_omit_new_aux_lock_update",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "method": "malicious_input",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template VerifyCoverCert_320 line: 696\nError in template DeltaCert_321 line: 276\n"
+    },
+    {
+      "id": "N9_split_node_coverage_gap_wire",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "method": "direct_wtns_wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "··· aborting checking process at constraint 88964"
+    },
+    {
+      "id": "N10_version_jump_and_scope_tamper",
+      "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+      "method": "input+wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "ver:witness_gen: Error: Assert Failed. Error in template DeltaCert_321 line: 73\n | scope:··· aborting checking process at constraint 0"
+    },
+    {
+      "id": "N11_full_omit_risky_instance_wire",
+      "circuit": "fw_full_N64_Q2_b2_K8",
+      "method": "direct_wtns_wire_mutation",
+      "r1cs_rejected": true,
+      "detail": "··· aborting checking process at constraint 25"
+    },
+    {
+      "id": "N12_full_duplicate_pool_cert_masking",
+      "circuit": "fw_full_N64_Q2_b2_K8",
+      "method": "malicious_input",
+      "r1cs_rejected": true,
+      "detail": "witness_gen: Error: Assert Failed. Error in template FullAudit_323 line: 225\n"
+    }
+  ]
+}

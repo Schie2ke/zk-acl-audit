@@ -1,0 +1,196 @@
+{
+  "trace_file": "trace_N64_Q2.json",
+  "full_circuit_used": "fw_full_N64_Q2_b2_K12",
+  "microbenchmarks": {
+    "light_N64_k4": {
+      "available": true,
+      "name": "fw_delta_light_N64_Q2_k4",
+      "cold_zkey_load_ms": 11.7,
+      "zkey_mb": 19.65,
+      "vk_bytes": 4020,
+      "n_public": 7,
+      "proof_json_bytes": 723,
+      "public_json_bytes": 332,
+      "warm_witness_ms_median": 92.6,
+      "warm_prove_ms_median": 892.9,
+      "warm_verify_ms_median": 13.43,
+      "warm_total_zk_ms_median": 998.9
+    },
+    "cert_N64_k2_b2": {
+      "available": true,
+      "name": "fw_delta_cert_N64_Q2_k2_b2",
+      "cold_zkey_load_ms": 58.8,
+      "zkey_mb": 86.4,
+      "vk_bytes": 4202,
+      "n_public": 8,
+      "proof_json_bytes": 724,
+      "public_json_bytes": 411,
+      "warm_witness_ms_median": 280.7,
+      "warm_prove_ms_median": 3254.2,
+      "warm_verify_ms_median": 15.53,
+      "warm_total_zk_ms_median": 3550.5
+    },
+    "cert_N64_k4_b2": {
+      "available": true,
+      "name": "fw_delta_cert_N64_Q2_k4_b2",
+      "cold_zkey_load_ms": 101.5,
+      "zkey_mb": 163.25,
+      "vk_bytes": 4204,
+      "n_public": 8,
+      "proof_json_bytes": 724,
+      "public_json_bytes": 411,
+      "warm_witness_ms_median": 471.9,
+      "warm_prove_ms_median": 6365.2,
+      "warm_verify_ms_median": 13.06,
+      "warm_total_zk_ms_median": 6850.1
+    },
+    "full_N64_b2_K8": {
+      "available": true,
+      "name": "fw_full_N64_Q2_b2_K8",
+      "cold_zkey_load_ms": 147.5,
+      "zkey_mb": 236.48,
+      "vk_bytes": 2597,
+      "n_public": 5,
+      "proof_json_bytes": 724,
+      "public_json_bytes": 248,
+      "warm_witness_ms_median": 675.6,
+      "warm_prove_ms_median": 8114.8,
+      "warm_verify_ms_median": 12.79,
+      "warm_total_zk_ms_median": 8803.2
+    },
+    "full_N64_b2_K12": {
+      "available": true,
+      "name": "fw_full_N64_Q2_b2_K12",
+      "cold_zkey_load_ms": 148.6,
+      "zkey_mb": 289.4,
+      "vk_bytes": 2597,
+      "n_public": 5,
+      "proof_json_bytes": 724,
+      "public_json_bytes": 248,
+      "warm_witness_ms_median": 830,
+      "warm_prove_ms_median": 9536.7,
+      "warm_verify_ms_median": 12.96,
+      "warm_total_zk_ms_median": 10379.6
+    },
+    "light_N256_k4": {
+      "available": true,
+      "name": "fw_delta_light_N256_Q2_k4",
+      "cold_zkey_load_ms": 18.2,
+      "zkey_mb": 24.63,
+      "vk_bytes": 4021,
+      "n_public": 7,
+      "proof_json_bytes": 724,
+      "public_json_bytes": 333,
+      "warm_witness_ms_median": 150.3,
+      "warm_prove_ms_median": 1611,
+      "warm_verify_ms_median": 14.72,
+      "warm_total_zk_ms_median": 1776
+    },
+    "cert_N256_k2_b2": {
+      "available": true,
+      "name": "fw_delta_cert_N256_Q2_k2_b2",
+      "cold_zkey_load_ms": 78.4,
+      "zkey_mb": 107.8,
+      "vk_bytes": 4209,
+      "n_public": 8,
+      "proof_json_bytes": 725,
+      "public_json_bytes": 412,
+      "warm_witness_ms_median": 370.4,
+      "warm_prove_ms_median": 4954.5,
+      "warm_verify_ms_median": 19.83,
+      "warm_total_zk_ms_median": 5344.7
+    }
+  },
+  "trace_ablation": {
+    "always_full": {
+      "arch": "ALWAYS_FULL",
+      "steps": 34,
+      "counts": {
+        "Light": 0,
+        "Cert": 0,
+        "Full": 34
+      },
+      "full_reasons": {
+        "ALWAYS_FULL": 34
+      },
+      "total_solve_prep_ms": 618.5,
+      "total_witness_ms": 21081.6,
+      "total_prove_ms": 263205,
+      "total_verify_ms": 289.9,
+      "grand_total_ms": 285195,
+      "p50_step_ms": 8096.5,
+      "p95_step_ms": 10280.7,
+      "max_step_ms": 10426.6,
+      "speedup_vs_always_full": 1,
+      "speedup_vs_light_plus_full": 0.51
+    },
+    "light_plus_full": {
+      "arch": "LIGHT_FULL",
+      "steps": 34,
+      "counts": {
+        "Light": 23,
+        "Cert": 0,
+        "Full": 11
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:REQUIRES_CERT_RISKY_ALLOW": 9,
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2
+      },
+      "total_solve_prep_ms": 652.3,
+      "total_witness_ms": 11699.7,
+      "total_prove_ms": 131540.8,
+      "total_verify_ms": 436.3,
+      "grand_total_ms": 144329.1,
+      "p50_step_ms": 1320.4,
+      "p95_step_ms": 10966.3,
+      "max_step_ms": 11128.3,
+      "speedup_vs_always_full": 1.98,
+      "speedup_vs_light_plus_full": 1
+    },
+    "light_cert_k2_plus_full": {
+      "arch": "LIGHT_CERT_FULL",
+      "steps": 34,
+      "counts": {
+        "Light": 23,
+        "Cert": 8,
+        "Full": 3
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2,
+        "CERT_FALLBACK:BATCH_EXCEEDS_K_MAX": 1
+      },
+      "total_solve_prep_ms": 604.9,
+      "total_witness_ms": 7816.5,
+      "total_prove_ms": 83872.9,
+      "total_verify_ms": 457.3,
+      "grand_total_ms": 92751.6,
+      "p50_step_ms": 1270.9,
+      "p95_step_ms": 10390.8,
+      "max_step_ms": 11050,
+      "speedup_vs_always_full": 3.07,
+      "speedup_vs_light_plus_full": 1.56
+    },
+    "light_cert_k4_plus_full": {
+      "arch": "LIGHT_CERT_FULL",
+      "steps": 34,
+      "counts": {
+        "Light": 23,
+        "Cert": 9,
+        "Full": 2
+      },
+      "full_reasons": {
+        "LIGHT_FALLBACK:LOCKED_DENY_NARROW": 2
+      },
+      "total_solve_prep_ms": 609.1,
+      "total_witness_ms": 9360.7,
+      "total_prove_ms": 106967.6,
+      "total_verify_ms": 440,
+      "grand_total_ms": 117377.3,
+      "p50_step_ms": 1306.9,
+      "p95_step_ms": 10762.3,
+      "max_step_ms": 11923.6,
+      "speedup_vs_always_full": 2.43,
+      "speedup_vs_light_plus_full": 1.23
+    }
+  }
+}

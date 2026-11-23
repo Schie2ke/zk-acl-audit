@@ -1,0 +1,2027 @@
+{
+  "complete": true,
+  "repository": "https://github.com/ministryofjustice/modernisation-platform",
+  "head_commit_sha": "59ef9fccefa072c5d6eb0fef3f1ea56188e600af",
+  "head_commit_date": "2026-11-20 17:11:50 +0000",
+  "preregistered_policy_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+  "operational_scope_caveat": "Historical IaC Revision Replay only. Per MoJ runbook (source/runbooks/revoke-network-access.html.md.erb), manual emergency NACL rules added via AWS console are not detected as Terraform drift because aws_network_acl_rule manages rules non-authoritatively.",
+  "total_commits_touching_vpc_nacls": 76,
+  "commit_era_counts": {
+    "pre_refactor_legacy_2021_2022": 16,
+    "modern_declarative_2022_2026": 60
+  },
+  "modern_commit_status_counts": {
+    "invalid_cidr_syntax": 1,
+    "ok": 56,
+    "terraform_invalid_commit": 3
+  },
+  "head_environment_count": 38,
+  "head_total_nacl_direction_tables": 304,
+  "head_zero_silent_drop_ledger": {
+    "resolved_5d": 1104,
+    "resolved_all_proto_projected": 1406,
+    "unsupported_protocol": 0,
+    "unresolved_external_ref": 0,
+    "invalid_cidr_syntax": 0
+  },
+  "head_capacity_histogram": {
+    "16": 300,
+    "32": 4
+  },
+  "head_max_active_rules_per_direction": {
+    "ingress": 11,
+    "egress": 18
+  },
+  "head_preregistered_policy_summary_ingress": {
+    "P_admin_rdp": {
+      "safe_tables": 152,
+      "unsafe_tables": 0,
+      "shadowed_safe_tables": 114,
+      "max_risky": 8,
+      "max_b": 0
+    },
+    "P_admin_ssh": {
+      "safe_tables": 152,
+      "unsafe_tables": 0,
+      "shadowed_safe_tables": 0,
+      "max_risky": 0,
+      "max_b": 0
+    },
+    "P_admin_combined": {
+      "safe_tables": 152,
+      "unsafe_tables": 0,
+      "shadowed_safe_tables": 114,
+      "max_risky": 8,
+      "max_b": 0
+    },
+    "P_db": {
+      "safe_tables": 38,
+      "unsafe_tables": 114,
+      "shadowed_safe_tables": 0,
+      "max_risky": 0,
+      "max_b": 0
+    },
+    "P_smb": {
+      "safe_tables": 152,
+      "unsafe_tables": 0,
+      "shadowed_safe_tables": 0,
+      "max_risky": 0,
+      "max_b": 0
+    }
+  },
+  "commit_ledger": [
+    {
+      "index": 1,
+      "sha": "a2218f379efc0a38b853fb81f4f67ad8502ad2a7",
+      "date": "2021-01-06 14:08:02 +0000",
+      "message": "various changes to core-vpc code",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 2,
+      "sha": "f366979504f21509d9f797d58359a7a83ed4cc7e",
+      "date": "2021-01-07 13:19:07 +0000",
+      "message": "feature-refactor-nacl-module",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 3,
+      "sha": "5d1872664d58759c39fb7126ac7e492fcc6dfd67",
+      "date": "2021-01-07 13:24:02 +0000",
+      "message": "Commit changes made by code formatters",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 4,
+      "sha": "a7f248e0b197e159335c375002fb8c77c5693551",
+      "date": "2021-02-04 14:18:46 +0000",
+      "message": "Cleanup VPC custom NACLs module",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 5,
+      "sha": "a349688ddcbd385880edd5f394d5b3d90d195528",
+      "date": "2021-04-06 12:52:20 +0100",
+      "message": "enhancement/update-vpc_nacl-module",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 6,
+      "sha": "915fb125529ee43c72b8ccb0ba8e095944c21cec",
+      "date": "2021-07-01 16:03:00 +0100",
+      "message": "Terraform and AWS version changes",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 7,
+      "sha": "7b551cda67ec385fbb4ec19adc9612923bde85f7",
+      "date": "2021-09-08 14:07:16 +0100",
+      "message": "Add workflow to automate module documentation",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 8,
+      "sha": "a69f2a9cf6518b2ac943b3b821e872c70513865b",
+      "date": "2021-09-10 09:27:27 +0000",
+      "message": "terraform-docs: automated action",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 9,
+      "sha": "73aea168c1d6cea6aac709f7f990f7619cdb8394",
+      "date": "2021-10-22 17:39:24 +0100",
+      "message": "add data subnet nacl rules for endpoints",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 10,
+      "sha": "20be64a93e5c8d387dc70f19d1dc2d260b4c79de",
+      "date": "2021-10-22 16:40:25 +0000",
+      "message": "Commit changes made by code formatters",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 11,
+      "sha": "2ed2f2d6ddbffa3ff7375a2b880576d3ae52001d",
+      "date": "2021-10-29 12:55:38 +0000",
+      "message": "terraform-docs: automated action",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 12,
+      "sha": "d0071e3e80ecd834e81f57c0cac2460539355823",
+      "date": "2021-11-02 14:55:00 +0000",
+      "message": "Add rule number to NACL identifier",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 13,
+      "sha": "c4e303e2a89b3bb88cc3b7f64a968d7dff3a263e",
+      "date": "2022-02-15 11:36:06 +0000",
+      "message": "Prevent auto upgrade to AWS provider 4.0.0",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 14,
+      "sha": "a63a9a61a2038de77777d776ab4630dd3c3003fa",
+      "date": "2022-03-02 18:55:01 +0000",
+      "message": "Feature/provider v4 (#1494)",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 15,
+      "sha": "34e9991fef005564d04ed9678c3f70ff2535b5e3",
+      "date": "2022-03-04 14:58:16 +0000",
+      "message": "Bump actions/checkout from 2.4.0 to 3 (#1507)",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 16,
+      "sha": "8afe9d3489b3dc62a9db3971b904f17f7121184f",
+      "date": "2022-04-01 09:47:23 +0100",
+      "message": "Bump terraform-docs/gh-actions from 0.11.0 to 1 (#1640)",
+      "era": "pre_refactor_legacy_2021_2022",
+      "status": "excluded_pre_refactor_live_s3_prefix_list",
+      "note": "Legacy module consumed AWS live S3 prefix-list CIDRs (var.cidrs_for_s3_endpoints); cannot be statically resolved offline without AWS state."
+    },
+    {
+      "index": 17,
+      "sha": "4dc833f8c7ffceb4f2edb3d44feb49ae835b2c1e",
+      "date": "2022-09-15 20:01:04 +0100",
+      "message": "Refactor Network ACL statements (#2292)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 18,
+      "sha": "f72ad43f4476555d3116d6dd38fed3af5176d215",
+      "date": "2022-09-16 09:56:06 +0100",
+      "message": "where a from_port or to_port is relevant, supply a value, else supply null (#2315)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 19,
+      "sha": "8a11de90be7cf2eaa46a301d3513ed0a668a0173",
+      "date": "2022-09-22 14:37:41 +0100",
+      "message": "Network ACLs are all attached to a vpc and 1+ subnets.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 20,
+      "sha": "1b4d6c7091e81a77a0065a2664a0cc6bc22bfd7d",
+      "date": "2022-09-22 14:48:28 +0100",
+      "message": "Network ACLs are all attached to a vpc and 1+ subnets.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 21,
+      "sha": "3d3ffd2c1ba3e91cee30e2ee215f543626317f54",
+      "date": "2022-09-23 06:36:45 +0100",
+      "message": "Ignoring logging R53 DNS zone queries.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 22,
+      "sha": "57a6d03cda3e5abf68455ab3ca40751e435e7a53",
+      "date": "2022-09-23 07:18:15 +0100",
+      "message": "tfsec.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 23,
+      "sha": "2dbed72124b4b189b15556f1749a78ab195d733f",
+      "date": "2022-09-23 07:28:02 +0100",
+      "message": "tflint, excluding DNS logging.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 24,
+      "sha": "f6f65e3592860ff807ac5536f95ff06471a8fa95",
+      "date": "2022-10-05 16:13:27 +0100",
+      "message": "Remove tgw-return-routes module and conduct refactoring (#2374)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 25,
+      "sha": "f35176243baa696cb0cb0a653f77f55f5f2aa228",
+      "date": "2023-05-02 18:41:06 +0100",
+      "message": "Allow egress traffic on port 80 in non-public subnets",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 26,
+      "sha": "6a0b43408bf4abb3ef6c97fc4553a46348d6c810",
+      "date": "2023-05-12 10:34:06 +0100",
+      "message": "Code Changes for equip networking",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 27,
+      "sha": "73f4996722452bc8a53198347565e18ebf432a24",
+      "date": "2023-05-24 13:13:33 +0100",
+      "message": "Add more ignores for SCA",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 28,
+      "sha": "fe9f1e81e59b034e3010f358dd2c7c70bc1743b1",
+      "date": "2023-06-06 10:08:45 +0100",
+      "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 29,
+      "sha": "7308af5d361a58c63fd05100387439185091ba57",
+      "date": "2023-06-06 15:45:44 +0100",
+      "message": "Remove SMTP Submission changes (#4156)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 30,
+      "sha": "5d22cf6ef4976543389cde439fee90727a540746",
+      "date": "2023-06-21 12:02:26 +0100",
+      "message": "Update to modules and core-* accounts to v5. (#4366)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 31,
+      "sha": "918c8921d2c37a91ae59797eeed495b2412e5c3b",
+      "date": "2023-07-04 09:12:22 +0100",
+      "message": "updated syntax to consistently set terraform required_version (#4460)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 32,
+      "sha": "d05e8a76bc83f932c21f769a760a22cc25d48643",
+      "date": "2023-07-21 13:46:43 +0100",
+      "message": "Allow customers to send outbound email through egress VPCs (#4610)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 33,
+      "sha": "1495edc90903dd838172f7fd76ae5bbb236c0134",
+      "date": "2023-07-25 12:50:10 +0100",
+      "message": "add inline firewall rule and update nacls vpc",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 34,
+      "sha": "e86ab290e941b2b5d92ee28f75b6d3bb07c4a8c7",
+      "date": "2023-07-26 09:57:36 +0100",
+      "message": "added config for access to redshift serverless from Global Protect, added VPC endpoints and NACL rules for redshift serverless (#4635)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 35,
+      "sha": "1aae6e67fb2cc25e7cb255670ce20858362b8b8c",
+      "date": "2023-08-25 09:14:13 +0000",
+      "message": "terraform-docs: automated action",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 36,
+      "sha": "42e766e66615c53966f01ac5d7c030b9d080d413",
+      "date": "2024-02-05 09:02:26 +0000",
+      "message": "Update main.tf (#6126)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 37,
+      "sha": "f5c061c531c1dff8d725601118eee1ae6d3448d0",
+      "date": "2024-04-02 14:16:23 +0100",
+      "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 38,
+      "sha": "c45212d8d36b0c80c32538f480ff03a210250344",
+      "date": "2024-05-01 12:29:54 +0100",
+      "message": "added entry to prevent RDP traffic in to public subnet hosts",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 39,
+      "sha": "dcc438deff5294a68f8958d9986ad01e4f8f61db",
+      "date": "2024-05-01 12:47:41 +0100",
+      "message": "correctly set action to deny",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 40,
+      "sha": "1a07408275d8c4836e20672b0298e96fe13a8e2b",
+      "date": "2024-10-16 11:29:22 +0100",
+      "message": "trivy ignore AVD-AWS-0102 for subnet NACLs",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 41,
+      "sha": "c80a71dbe751d126efc750ea6512c282cd96524e",
+      "date": "2024-10-16 12:01:52 +0100",
+      "message": "add justification for trivy ignores",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 42,
+      "sha": "9a89ad968908a48749020af1004ff3d0a73de92c",
+      "date": "2025-06-10 14:16:06 +0100",
+      "message": "Adds nacl to allow ssh (port 22) outbound to internet.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 43,
+      "sha": "7ebffed3982f2b0dad57528776194cacf7f5fd0d",
+      "date": "2025-06-10 15:11:27 +0100",
+      "message": "Amended to rule number 5600 as 5500 already exists in general-private.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 44,
+      "sha": "e38ad247f2afd65182d56da902089fabf40b2e8c",
+      "date": "2025-06-19 14:41:36 +0100",
+      "message": "Remove broad outbound SSH rule for all general-private subnets and restrict to only LAA private subnets",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 45,
+      "sha": "cf8aaabc89da5ce49926c9ff7ad2bafaa80f95d7",
+      "date": "2025-06-23 09:48:58 +0100",
+      "message": "scope the creation of the rules so they only apply to LAA",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 46,
+      "sha": "93559fda81258df309b9be8bb168d90b2fe6ab7d",
+      "date": "2025-06-23 11:54:22 +0100",
+      "message": "relax NACL SSH rule to allow 0.0.0.0/0 for LAA envs",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 47,
+      "sha": "27387a22c401f020e5bec422c8ac8bd42ca55b03",
+      "date": "2025-06-27 08:02:14 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 48,
+      "sha": "e08ad4c2b5edb76f0de77e70460dfe310025d5ec",
+      "date": "2025-07-09 16:31:50 +0100",
+      "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+      "era": "modern_declarative_2022_2026",
+      "status": "terraform_invalid_commit",
+      "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+    },
+    {
+      "index": 49,
+      "sha": "c1bfefc6ceaa046f8414aa66af7fe0e832073f62",
+      "date": "2025-07-09 16:37:08 +0100",
+      "message": "Updated notes and tabs.",
+      "era": "modern_declarative_2022_2026",
+      "status": "terraform_invalid_commit",
+      "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+    },
+    {
+      "index": 50,
+      "sha": "7812da1df7b78bab8172a75c0eabfde5bd7335b8",
+      "date": "2025-07-09 16:42:00 +0100",
+      "message": "Fixed local ref",
+      "era": "modern_declarative_2022_2026",
+      "status": "terraform_invalid_commit",
+      "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+    },
+    {
+      "index": 51,
+      "sha": "36d620f139c06b6e0a96e2f5e4001a58e7f2c76c",
+      "date": "2025-07-09 16:46:36 +0100",
+      "message": "Fixed duplicate keys",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 52,
+      "sha": "de8f96495839e5a18eb88117d0836150825cb70f",
+      "date": "2025-07-10 04:54:36 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 53,
+      "sha": "0b92a6a25d1ee24a204030c8d165aceafc7c4f0c",
+      "date": "2025-07-14 12:12:38 +0100",
+      "message": "core-vpc",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 54,
+      "sha": "bdb4b3e0d97f349fc60c6b5da28da075065c26f1",
+      "date": "2025-07-15 10:49:37 +0100",
+      "message": "Update README for v6 modules",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 55,
+      "sha": "fcd69b9e5ac87cd3b3a8e019e06d0357f10d2b7e",
+      "date": "2025-07-15 09:53:13 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 56,
+      "sha": "ff22a3a216cc4ad5acc2e5684ef2c45877c9d230",
+      "date": "2025-11-27 15:46:17 +0000",
+      "message": "Custom rules for CICA general_private rules to allow access from AP.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 57,
+      "sha": "e26ae4437f7a80bf76971aa2ce458a94f4504b40",
+      "date": "2025-11-27 15:55:39 +0000",
+      "message": "Dev only first for testing",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 58,
+      "sha": "ffff79ab84bdf4744f77929b1d2fb87e4594ae2c",
+      "date": "2025-11-27 16:01:36 +0000",
+      "message": "Updated source CIDR for dev.",
+      "era": "modern_declarative_2022_2026",
+      "status": "invalid_cidr_syntax",
+      "error": "general-private/ingress/cica_custom_ap_db_rules:cica_general_private_subnets_ap_db: invalid_cidr_syntax (10.26.128.19/32/32 (Only one '/' permitted in '10.26.128.19/32/32'))"
+    },
+    {
+      "index": 59,
+      "sha": "9b45438e2a6ac2fc953a67bdf1c574eeecf6a99c",
+      "date": "2025-11-27 16:04:46 +0000",
+      "message": "Rogue /32 removed",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 60,
+      "sha": "5548287a63513364a79a0b8a0ef2810a4d2bc26d",
+      "date": "2025-11-28 09:49:37 +0000",
+      "message": "Reworks locals to allow for different cidr blocks for each cica_vpc_key. Also adds egress rules.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 61,
+      "sha": "92a675e0b51b5dfe8919c7dae6ffef38db33cefd",
+      "date": "2025-11-28 10:25:51 +0000",
+      "message": "Wider port range for egress rule.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 62,
+      "sha": "bbfa535770002b7be2aa92aa2bf0ed69dc39b769",
+      "date": "2025-12-01 05:00:13 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 63,
+      "sha": "59fcf9941346399e8ded758b600568c5249b6051",
+      "date": "2025-12-01 11:12:06 +0000",
+      "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 64,
+      "sha": "1dc6420017a6e412ab4ba3b0cce0471d6bc12168",
+      "date": "2025-12-01 11:21:06 +0000",
+      "message": "Merge pull request #12037 from ministryofjustice/different-production-subnets",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 65,
+      "sha": "4a5299e775ff48473bda4299eafa76e04ba93f5a",
+      "date": "2025-12-03 09:11:12 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 66,
+      "sha": "9b2cd451630270d9cf6ec9648da82a480cad120d",
+      "date": "2026-01-05 14:10:01 +0000",
+      "message": "Broaden CICA NACL source",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 67,
+      "sha": "2cb8fcc8b4fc1699c779d0bb58aae5922c134457",
+      "date": "2026-06-10 14:29:32 +0100",
+      "message": "Adds outbound ssh (port 22) for specific CIDRs in hmpps-production general private subnets",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 68,
+      "sha": "ed2e9c0085b55ec2b04d7079d6cce403b492e72d",
+      "date": "2026-06-10 14:34:43 +0100",
+      "message": "Amended comment.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 69,
+      "sha": "70a75326bdd01245d1ed739be990b53d6637ac8d",
+      "date": "2026-06-11 06:21:26 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 70,
+      "sha": "2c33894fd9a1fadceca21009c306206c9b55fb6d",
+      "date": "2026-06-24 09:13:52 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 71,
+      "sha": "6dffdb7a4a04ce1e0100bf3e1b2f925c6a9df612",
+      "date": "2026-07-03 15:32:31 +0100",
+      "message": "Adds ingress for tcp 443 (https) from laa-workspaces VPC to laa-general-private subnets.",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 72,
+      "sha": "86cc1a57df5485265b5d9803b9acf1583e75f50b",
+      "date": "2026-07-06 06:12:39 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 73,
+      "sha": "3e1e2a5290f2bd7951cec9ab8ea6a57558b7b4cd",
+      "date": "2026-07-08 09:15:08 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 74,
+      "sha": "cda4c21fbdce3d8113a59fa7123dd9fa402d494f",
+      "date": "2026-10-08 16:04:54 +0100",
+      "message": "Adding ports and ingress rules for OAS dev URLs acces in workspaces",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 75,
+      "sha": "39d776c669f51aec47cd0d20b0876b506f81accf",
+      "date": "2026-10-08 16:10:36 +0100",
+      "message": "Adding ports and ingress rules for OAS dev URLs acces in workspaces",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "index": 76,
+      "sha": "26f95369c5e84f4d33abe2db4586381aa2c874c9",
+      "date": "2026-10-08 15:15:32 +0000",
+      "message": "Automated signed commit update",
+      "era": "modern_declarative_2022_2026",
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "replay_summaries": {
+    "laa-development/general-private/ingress": {
+      "vpc": "laa-development",
+      "subnet_nacl": "general-private",
+      "direction": "ingress",
+      "stable_slot_universe": 14,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 5,
+        "4000": 6,
+        "4100": 7,
+        "4200": 8,
+        "5100": 10,
+        "5200": 11,
+        "5400": 13,
+        "5300": 12,
+        "2010": 1,
+        "5000": 9,
+        "2200": 2,
+        "2201": 3,
+        "2202": 4
+      },
+      "max_concurrent_active_rules": 11,
+      "minimal_pow2_capacity": 16,
+      "max_risky_under_P_admin_rdp": 4,
+      "batch_k_values": [
+        1,
+        2
+      ],
+      "route_counts_under_P_admin_rdp": {
+        "bootstrap_safe_full": 1,
+        "unsafe_or_invalid_rejected": 9,
+        "recovery_safe_full": 0,
+        "weak_light": 2,
+        "strong_light_extra_inherited": 0,
+        "cert2_needed": 0,
+        "full_needed_locked_break": 0
+      },
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 7,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 38,
+          "sha": "c45212d8d3",
+          "date": "2024-05-01",
+          "message": "added entry to prevent RDP traffic in to public subnet hosts",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 8,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 39,
+          "sha": "dcc438deff",
+          "date": "2024-05-01",
+          "message": "correctly set action to deny",
+          "event_type": "recovery_or_bootstrap_SAFE_FULL",
+          "active_rules": 8,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "locked_slots": [
+            9
+          ],
+          "decision": "ACCEPT_FULL_CHECKPOINT"
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 71,
+          "sha": "6dffdb7a4a",
+          "date": "2026-07-03",
+          "message": "Adds ingress for tcp 443 (https) from laa-workspaces VPC to laa-general-private subnets.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 74,
+          "sha": "cda4c21fbd",
+          "date": "2026-10-08",
+          "message": "Adding ports and ingress rules for OAS dev URLs acces in workspaces",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 11,
+          "changed_slots_k": 2,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 2,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        }
+      ]
+    },
+    "laa-development/general-public/ingress": {
+      "vpc": "laa-development",
+      "subnet_nacl": "general-public",
+      "direction": "ingress",
+      "stable_slot_universe": 14,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 2,
+        "4000": 3,
+        "4100": 4,
+        "4200": 5,
+        "5100": 7,
+        "7000": 11,
+        "7100": 12,
+        "7200": 13,
+        "5200": 8,
+        "5400": 10,
+        "5300": 9,
+        "2010": 1,
+        "5000": 6
+      },
+      "max_concurrent_active_rules": 11,
+      "minimal_pow2_capacity": 16,
+      "max_risky_under_P_admin_rdp": 8,
+      "batch_k_values": [],
+      "route_counts_under_P_admin_rdp": {
+        "bootstrap_safe_full": 1,
+        "unsafe_or_invalid_rejected": 9,
+        "recovery_safe_full": 0,
+        "weak_light": 0,
+        "strong_light_extra_inherited": 0,
+        "cert2_needed": 0,
+        "full_needed_locked_break": 0
+      },
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 9,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 9,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 9,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 9,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 10,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 38,
+          "sha": "c45212d8d3",
+          "date": "2024-05-01",
+          "message": "added entry to prevent RDP traffic in to public subnet hosts",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 11,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 39,
+          "sha": "dcc438deff",
+          "date": "2024-05-01",
+          "message": "correctly set action to deny",
+          "event_type": "recovery_or_bootstrap_SAFE_FULL",
+          "active_rules": 11,
+          "risky_count": 8,
+          "max_b_needed": 0,
+          "locked_slots": [
+            6
+          ],
+          "decision": "ACCEPT_FULL_CHECKPOINT"
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        }
+      ]
+    },
+    "cica-development/general-private/ingress": {
+      "vpc": "cica-development",
+      "subnet_nacl": "general-private",
+      "direction": "ingress",
+      "stable_slot_universe": 12,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 3,
+        "4000": 4,
+        "4100": 5,
+        "4200": 6,
+        "5100": 8,
+        "5200": 9,
+        "5400": 11,
+        "5300": 10,
+        "2010": 1,
+        "5000": 7,
+        "2015": 2
+      },
+      "max_concurrent_active_rules": 9,
+      "minimal_pow2_capacity": 16,
+      "max_risky_under_P_admin_rdp": 4,
+      "batch_k_values": [
+        1,
+        1,
+        1
+      ],
+      "route_counts_under_P_admin_rdp": {
+        "bootstrap_safe_full": 1,
+        "unsafe_or_invalid_rejected": 10,
+        "recovery_safe_full": 0,
+        "weak_light": 3,
+        "strong_light_extra_inherited": 0,
+        "cert2_needed": 0,
+        "full_needed_locked_break": 0
+      },
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 7,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 38,
+          "sha": "c45212d8d3",
+          "date": "2024-05-01",
+          "message": "added entry to prevent RDP traffic in to public subnet hosts",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 8,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 39,
+          "sha": "dcc438deff",
+          "date": "2024-05-01",
+          "message": "correctly set action to deny",
+          "event_type": "recovery_or_bootstrap_SAFE_FULL",
+          "active_rules": 8,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "locked_slots": [
+            7
+          ],
+          "decision": "ACCEPT_FULL_CHECKPOINT"
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 56,
+          "sha": "ff22a3a216",
+          "date": "2025-11-27",
+          "message": "Custom rules for CICA general_private rules to allow access from AP.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 58,
+          "sha": "ffff79ab84",
+          "date": "2025-11-27",
+          "message": "Updated source CIDR for dev.",
+          "event_type": "invalid_cidr_or_proto_rejected",
+          "error": "cica_custom_ap_db_rules:cica_general_private_subnets_ap_db:invalid_cidr_syntax:10.26.128.19/32/32 (Only one '/' permitted in '10.26.128.19/32/32')"
+        },
+        {
+          "commit_index": 59,
+          "sha": "9b45438e2a",
+          "date": "2025-11-27",
+          "message": "Rogue /32 removed",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 66,
+          "sha": "9b2cd45163",
+          "date": "2026-01-05",
+          "message": "Broaden CICA NACL source",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        }
+      ]
+    },
+    "cica-production/general-private/ingress": {
+      "vpc": "cica-production",
+      "subnet_nacl": "general-private",
+      "direction": "ingress",
+      "stable_slot_universe": 12,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 3,
+        "4000": 4,
+        "4100": 5,
+        "4200": 6,
+        "5100": 8,
+        "5200": 9,
+        "5400": 11,
+        "5300": 10,
+        "2010": 1,
+        "5000": 7,
+        "2015": 2
+      },
+      "max_concurrent_active_rules": 9,
+      "minimal_pow2_capacity": 16,
+      "max_risky_under_P_admin_rdp": 4,
+      "batch_k_values": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "route_counts_under_P_admin_rdp": {
+        "bootstrap_safe_full": 1,
+        "unsafe_or_invalid_rejected": 9,
+        "recovery_safe_full": 0,
+        "weak_light": 4,
+        "strong_light_extra_inherited": 0,
+        "cert2_needed": 0,
+        "full_needed_locked_break": 0
+      },
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 7,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 38,
+          "sha": "c45212d8d3",
+          "date": "2024-05-01",
+          "message": "added entry to prevent RDP traffic in to public subnet hosts",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 8,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 39,
+          "sha": "dcc438deff",
+          "date": "2024-05-01",
+          "message": "correctly set action to deny",
+          "event_type": "recovery_or_bootstrap_SAFE_FULL",
+          "active_rules": 8,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "locked_slots": [
+            7
+          ],
+          "decision": "ACCEPT_FULL_CHECKPOINT"
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 56,
+          "sha": "ff22a3a216",
+          "date": "2025-11-27",
+          "message": "Custom rules for CICA general_private rules to allow access from AP.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 57,
+          "sha": "e26ae4437f",
+          "date": "2025-11-27",
+          "message": "Dev only first for testing",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 8,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 60,
+          "sha": "5548287a63",
+          "date": "2025-11-28",
+          "message": "Reworks locals to allow for different cidr blocks for each cica_vpc_key. Also adds egress rules.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 63,
+          "sha": "59fcf99413",
+          "date": "2025-12-01",
+          "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 8,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        }
+      ]
+    },
+    "cica-production/general-data/ingress": {
+      "vpc": "cica-production",
+      "subnet_nacl": "general-data",
+      "direction": "ingress",
+      "stable_slot_universe": 12,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 3,
+        "4000": 4,
+        "4100": 5,
+        "4200": 6,
+        "5100": 8,
+        "5200": 9,
+        "5400": 11,
+        "5300": 10,
+        "2010": 1,
+        "5000": 7,
+        "2015": 2
+      },
+      "max_concurrent_active_rules": 9,
+      "minimal_pow2_capacity": 16,
+      "max_risky_under_P_admin_rdp": 4,
+      "batch_k_values": [
+        1,
+        1
+      ],
+      "route_counts_under_P_admin_rdp": {
+        "bootstrap_safe_full": 1,
+        "unsafe_or_invalid_rejected": 9,
+        "recovery_safe_full": 0,
+        "weak_light": 2,
+        "strong_light_extra_inherited": 0,
+        "cert2_needed": 0,
+        "full_needed_locked_break": 0
+      },
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 6,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 7,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 38,
+          "sha": "c45212d8d3",
+          "date": "2024-05-01",
+          "message": "added entry to prevent RDP traffic in to public subnet hosts",
+          "event_type": "semantic_change_UNSAFE_P_admin_rdp",
+          "active_rules": 8,
+          "decision": "REJECT_UNSAFE"
+        },
+        {
+          "commit_index": 39,
+          "sha": "dcc438deff",
+          "date": "2024-05-01",
+          "message": "correctly set action to deny",
+          "event_type": "recovery_or_bootstrap_SAFE_FULL",
+          "active_rules": 8,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "locked_slots": [
+            7
+          ],
+          "decision": "ACCEPT_FULL_CHECKPOINT"
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 63,
+          "sha": "59fcf99413",
+          "date": "2025-12-01",
+          "message": "Amends NACL rule to apply changes to general-data if the VPC is production.",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        },
+        {
+          "commit_index": 66,
+          "sha": "9b2cd45163",
+          "date": "2026-01-05",
+          "message": "Broaden CICA NACL source",
+          "event_type": "semantic_change_SAFE",
+          "active_rules": 9,
+          "changed_slots_k": 1,
+          "risky_count": 4,
+          "max_b_needed": 0,
+          "router": {
+            "k": 1,
+            "weak_light": true,
+            "strong_light": true,
+            "cert2": true,
+            "cert4": true,
+            "reason": "HARMLESS_LIGHT"
+          },
+          "decision": "ACCEPT_WEAK_AND_STRONG_LIGHT"
+        }
+      ]
+    },
+    "laa-development/general-private/egress": {
+      "vpc": "laa-development",
+      "subnet_nacl": "general-private",
+      "direction": "egress",
+      "stable_slot_universe": 20,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 3,
+        "4000": 4,
+        "4100": 5,
+        "4200": 6,
+        "5000": 7,
+        "5100": 8,
+        "5300": 10,
+        "5400": 11,
+        "5200": 9,
+        "2010": 1,
+        "5500": 12,
+        "5600": 13,
+        "6010": 14,
+        "6011": 15,
+        "6012": 16,
+        "6050": 17,
+        "6051": 18,
+        "6052": 19,
+        "2200": 2
+      },
+      "max_concurrent_active_rules": 18,
+      "minimal_pow2_capacity": 32,
+      "max_risky_under_P_admin_rdp": 0,
+      "batch_k_values": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        4,
+        3,
+        3,
+        1
+      ],
+      "route_counts_under_P_admin_rdp": null,
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 6,
+          "changed_slots_k": 6
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "egress_semantic_change",
+          "active_rules": 7,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 26,
+          "sha": "6a0b43408b",
+          "date": "2023-05-12",
+          "message": "Code Changes for equip networking",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 8,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 32,
+          "sha": "d05e8a76bc",
+          "date": "2023-07-21",
+          "message": "Allow customers to send outbound email through egress VPCs (#4610)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 33,
+          "sha": "1495edc909",
+          "date": "2023-07-25",
+          "message": "add inline firewall rule and update nacls vpc",
+          "event_type": "egress_semantic_change",
+          "active_rules": 10,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 11,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 42,
+          "sha": "9a89ad9689",
+          "date": "2025-06-10",
+          "message": "Adds nacl to allow ssh (port 22) outbound to internet.",
+          "event_type": "egress_semantic_change",
+          "active_rules": 12,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 43,
+          "sha": "7ebffed398",
+          "date": "2025-06-10",
+          "message": "Amended to rule number 5600 as 5500 already exists in general-private.",
+          "event_type": "egress_semantic_change",
+          "active_rules": 12,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 44,
+          "sha": "e38ad247f2",
+          "date": "2025-06-19",
+          "message": "Remove broad outbound SSH rule for all general-private subnets and restrict to only LAA private subnets",
+          "event_type": "egress_semantic_change",
+          "active_rules": 14,
+          "changed_slots_k": 4
+        },
+        {
+          "commit_index": 46,
+          "sha": "93559fda81",
+          "date": "2025-06-23",
+          "message": "relax NACL SSH rule to allow 0.0.0.0/0 for LAA envs",
+          "event_type": "egress_semantic_change",
+          "active_rules": 14,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 51,
+          "sha": "36d620f139",
+          "date": "2025-07-09",
+          "message": "Fixed duplicate keys",
+          "event_type": "egress_semantic_change",
+          "active_rules": 17,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 71,
+          "sha": "6dffdb7a4a",
+          "date": "2026-07-03",
+          "message": "Adds ingress for tcp 443 (https) from laa-workspaces VPC to laa-general-private subnets.",
+          "event_type": "egress_semantic_change",
+          "active_rules": 18,
+          "changed_slots_k": 1
+        }
+      ]
+    },
+    "hmpps-production/general-private/egress": {
+      "vpc": "hmpps-production",
+      "subnet_nacl": "general-private",
+      "direction": "egress",
+      "stable_slot_universe": 17,
+      "rule_number_to_slot": {
+        "1000": 0,
+        "3000": 2,
+        "4000": 3,
+        "4100": 4,
+        "4200": 5,
+        "5000": 6,
+        "5100": 7,
+        "5300": 9,
+        "5400": 10,
+        "5200": 8,
+        "2010": 1,
+        "5500": 11,
+        "5600": 13,
+        "6010": 14,
+        "6011": 15,
+        "6012": 16,
+        "5501": 12
+      },
+      "max_concurrent_active_rules": 14,
+      "minimal_pow2_capacity": 32,
+      "max_risky_under_P_admin_rdp": 0,
+      "batch_k_values": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        4,
+        3,
+        2
+      ],
+      "route_counts_under_P_admin_rdp": null,
+      "events": [
+        {
+          "commit_index": 17,
+          "sha": "4dc833f8c7",
+          "date": "2022-09-15",
+          "message": "Refactor Network ACL statements (#2292)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 6,
+          "changed_slots_k": 6
+        },
+        {
+          "commit_index": 25,
+          "sha": "f35176243b",
+          "date": "2023-05-02",
+          "message": "Allow egress traffic on port 80 in non-public subnets",
+          "event_type": "egress_semantic_change",
+          "active_rules": 7,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 26,
+          "sha": "6a0b43408b",
+          "date": "2023-05-12",
+          "message": "Code Changes for equip networking",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 28,
+          "sha": "fe9f1e81e5",
+          "date": "2023-06-06",
+          "message": "Allow SMTP Submission traffic to CJSM (#4147)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 29,
+          "sha": "7308af5d36",
+          "date": "2023-06-06",
+          "message": "Remove SMTP Submission changes (#4156)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 8,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 32,
+          "sha": "d05e8a76bc",
+          "date": "2023-07-21",
+          "message": "Allow customers to send outbound email through egress VPCs (#4610)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 9,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 33,
+          "sha": "1495edc909",
+          "date": "2023-07-25",
+          "message": "add inline firewall rule and update nacls vpc",
+          "event_type": "egress_semantic_change",
+          "active_rules": 10,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 37,
+          "sha": "f5c061c531",
+          "date": "2024-04-02",
+          "message": "added hard-coded NACL rule allowing east/west between VPCs and new range attached to core-shared-services (#6662)",
+          "event_type": "egress_semantic_change",
+          "active_rules": 11,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 42,
+          "sha": "9a89ad9689",
+          "date": "2025-06-10",
+          "message": "Adds nacl to allow ssh (port 22) outbound to internet.",
+          "event_type": "egress_semantic_change",
+          "active_rules": 12,
+          "changed_slots_k": 1
+        },
+        {
+          "commit_index": 43,
+          "sha": "7ebffed398",
+          "date": "2025-06-10",
+          "message": "Amended to rule number 5600 as 5500 already exists in general-private.",
+          "event_type": "egress_semantic_change",
+          "active_rules": 12,
+          "changed_slots_k": 2
+        },
+        {
+          "commit_index": 44,
+          "sha": "e38ad247f2",
+          "date": "2025-06-19",
+          "message": "Remove broad outbound SSH rule for all general-private subnets and restrict to only LAA private subnets",
+          "event_type": "egress_semantic_change",
+          "active_rules": 14,
+          "changed_slots_k": 4
+        },
+        {
+          "commit_index": 45,
+          "sha": "cf8aaabc89",
+          "date": "2025-06-23",
+          "message": "scope the creation of the rules so they only apply to LAA",
+          "event_type": "egress_semantic_change",
+          "active_rules": 11,
+          "changed_slots_k": 3
+        },
+        {
+          "commit_index": 48,
+          "sha": "e08ad4c2b5",
+          "date": "2025-07-09",
+          "message": "Adds NACL rules for port 8022 outbound for laa-general-private subnets only",
+          "event_type": "terraform_invalid_commit",
+          "error": "terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 49,
+          "sha": "c1bfefc6ce",
+          "date": "2025-07-09",
+          "message": "Updated notes and tabs.",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']; terraform_type_error:contains_on_map_laa_custom_egress_tcp_acl_rules"
+        },
+        {
+          "commit_index": 50,
+          "sha": "7812da1df7",
+          "date": "2025-07-09",
+          "message": "Fixed local ref",
+          "event_type": "terraform_invalid_commit",
+          "error": "duplicate_hcl_keys:laa_custom_egress_tcp_acl_rules:['laa_general_private_subnet_a_ftp_custom', 'laa_general_private_subnet_a_ftp_custom']"
+        },
+        {
+          "commit_index": 67,
+          "sha": "2cb8fcc8b4",
+          "date": "2026-06-10",
+          "message": "Adds outbound ssh (port 22) for specific CIDRs in hmpps-production general private subnets",
+          "event_type": "egress_semantic_change",
+          "active_rules": 13,
+          "changed_slots_k": 2
+        }
+      ]
+    }
+  }
+}

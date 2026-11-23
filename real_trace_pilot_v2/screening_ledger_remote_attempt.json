@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "batch": "V",
+  "preregistered_protocol_sha256": "e1a262979a075a8c8dbf9618dcecaf6288ec9c5d52d9271d8b48e263c274a3d3",
+  "policy": "P_admin_rdp",
+  "selected": [],
+  "complete": false,
+  "candidates": [
+    {
+      "id": "kubernetes-k8s-io",
+      "repo": "https://github.com/kubernetes/k8s.io.git",
+      "path": "infra/gcp/terraform",
+      "provider": "gcp-vpc",
+      "direction": "ingress",
+      "pinned_commit_sha": null,
+      "path_commits": null,
+      "effective_rules": null,
+      "observed_actions": null,
+      "status": "blocked",
+      "attempts": [
+        {
+          "action": "git ls-remote --symref origin HEAD",
+          "exit_code": 128,
+          "diagnostic": "fatal: unable to access 'https://github.com/kubernetes/k8s.io.git/': Failed to connect to github.com port 443 via 127.0.0.1 after 1 ms: Could not connect to server"
+        }
+      ],
+      "reason": "GIT_REMOTE_UNAVAILABLE"
+    },
+    {
+      "id": "ona-gcp-runner",
+      "repo": "https://github.com/gitpod-io/terraform-google-ona-runner.git",
+      "path": "firewall.tf",
+      "provider": "gcp-vpc",
+      "direction": "ingress",
+      "pinned_commit_sha": null,
+      "path_commits": null,
+      "effective_rules": null,
+      "observed_actions": null,
+      "status": "blocked",
+      "attempts": [
+        {
+          "action": "git ls-remote --symref origin HEAD",
+          "exit_code": 128,
+          "diagnostic": "fatal: unable to access 'https://github.com/gitpod-io/terraform-google-ona-runner.git/': Failed to connect to github.com port 443 via 127.0.0.1 after 1 ms: Could not connect to server"
+        }
+      ],
+      "reason": "GIT_REMOTE_UNAVAILABLE"
+    },
+    {
+      "id": "arch-infrastructure",
+      "repo": "https://github.com/archlinux/infrastructure.git",
+      "path": "roles",
+      "provider": "nftables-or-iptables",
+      "direction": "ingress",
+      "pinned_commit_sha": null,
+      "path_commits": null,
+      "effective_rules": null,
+      "observed_actions": null,
+      "status": "blocked",
+      "attempts": [
+        {
+          "action": "git ls-remote --symref origin HEAD",
+          "exit_code": 128,
+          "diagnostic": "fatal: unable to access 'https://github.com/archlinux/infrastructure.git/': Failed to connect to github.com port 443 via 127.0.0.1 after 1 ms: Could not connect to server"
+        }
+      ],
+      "reason": "GIT_REMOTE_UNAVAILABLE"
+    },
+    {
+      "id": "wikimedia-puppet",
+      "repo": "https://github.com/wikimedia/operations-puppet.git",
+      "path": "modules/ferm",
+      "provider": "ferm-iptables",
+      "direction": "ingress",
+      "pinned_commit_sha": null,
+      "path_commits": null,
+      "effective_rules": null,
+      "observed_actions": null,
+      "status": "blocked",
+      "attempts": [
+        {
+          "action": "git ls-remote --symref origin HEAD",
+          "exit_code": 128,
+          "diagnostic": "fatal: unable to access 'https://github.com/wikimedia/operations-puppet.git/': Failed to connect to github.com port 443 via 127.0.0.1 after 1 ms: Could not connect to server"
+        }
+      ],
+      "reason": "GIT_REMOTE_UNAVAILABLE"
+    }
+  ],
+  "routing_statistics_computed": false,
+  "scope": "Pending or blocked candidates are not negative eligibility findings."
+}

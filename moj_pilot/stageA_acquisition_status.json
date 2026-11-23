@@ -1,0 +1,12 @@
+{
+  "status": "source_available_existing_scan_needs_acceptance_remediation",
+  "complete": false,
+  "repository": "https://github.com/ministryofjustice/modernisation-platform.git",
+  "head_commit": "59ef9fccefa072c5d6eb0fef3f1ea56188e600af",
+  "source_acquisition_complete": true,
+  "history_scan_complete": false,
+  "ledger_complete": false,
+  "stageB_gate": false,
+  "note": "Earlier acquisition attempts were unavailable in this child session, but a complete local clone subsequently appeared. This status supersedes the earlier source-blocked status; it does not certify the existing scan.",
+  "acceptance_audit": "stageA_acceptance_scope_audit.json"
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "batch": "V",
+  "created_utc": "2026-11-23T01:37:18.044744+00:00",
+  "status": "eligibility_and_policy_frozen_before_routing",
+  "candidate_order": [
+    {
+      "id": "kubernetes-k8s-io",
+      "repo": "https://github.com/kubernetes/k8s.io.git",
+      "path": "infra/gcp/terraform",
+      "provider": "gcp-vpc",
+      "direction": "ingress"
+    },
+    {
+      "id": "ona-gcp-runner",
+      "repo": "https://github.com/gitpod-io/terraform-google-ona-runner.git",
+      "path": "firewall.tf",
+      "provider": "gcp-vpc",
+      "direction": "ingress"
+    },
+    {
+      "id": "arch-infrastructure",
+      "repo": "https://github.com/archlinux/infrastructure.git",
+      "path": "roles",
+      "provider": "nftables-or-iptables",
+      "direction": "ingress"
+    },
+    {
+      "id": "wikimedia-puppet",
+      "repo": "https://github.com/wikimedia/operations-puppet.git",
+      "path": "modules/ferm",
+      "provider": "ferm-iptables",
+      "direction": "ingress"
+    }
+  ],
+  "pinning": "Resolve origin HEAD with git ls-remote, record its full SHA and path. Hash the completed source pins independently before normalization and routing. An inaccessible pin is an acquisition blocker, not a negative eligibility result.",
+  "use": "First two qualifying repositories in fixed order; retain every exclusion and any unresolved prior candidate. Stop making selection claims if an earlier candidate cannot be screened.",
+  "inclusion": {
+    "minimum_path_commits": 30,
+    "minimum_effective_rules_at_pinned_snapshot": 24,
+    "allows_and_denies_required": true,
+    "supported_fitting_capacities": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "operational_repository_required": true
+  },
+  "policy": {
+    "id": "P_admin_rdp",
+    "Q": 4,
+    "scope": "IPv4 TCP/UDP ingress; only TCP 3389 forbidden",
+    "box_order": [
+      "src_low",
+      "src_high",
+      "dst_low",
+      "dst_high",
+      "sport_low",
+      "sport_high",
+      "dport_low",
+      "dport_high",
+      "proto_mask"
+    ],
+    "forbidden_boxes": [
+      [
+        0,
+        167772159,
+        0,
+        4294967295,
+        0,
+        65535,
+        3389,
+        3389,
+        1
+      ],
+      [
+        184549376,
+        2886729727,
+        0,
+        4294967295,
+        0,
+        65535,
+        3389,
+        3389,
+        1
+      ],
+      [
+        2887778304,
+        3232235519,
+        0,
+        4294967295,
+        0,
+        65535,
+        3389,
+        3389,
+        1
+      ],
+      [
+        3232301056,
+        4294967295,
+        0,
+        4294967295,
+        0,
+        65535,
+        3389,
+        3389,
+        1
+      ]
+    ],
+    "sealed_source": "moj_pilot/preregistered_policy.json",
+    "sealed_source_sha256": "a63216297027f38d6d9689d858d2a1f66b5a06d6e9ccf10b50be01e7f4a20ad8",
+    "secondary": []
+  },
+  "projection": {
+    "gcp_vpc": "Only a declared network and ingress endpoint scope. Resolve network/project, target tags, source tags, service accounts and external variables independently for the revision; unresolved scopes are unsupported. Smaller integer priorities precede larger ones, DENY wins native ties. Ingress implicit DENY is the default; if a policy tier or effective inherited rule is unknown, exclude that scope.",
+    "host_filter": "Only explicit ordered accept/deny in a single declared ingress chain or a reviewed order-preserving expansion. Reject unresolved jumps, returns, dynamic sets, interface/address identity, rules in other hooks/tables that change the result, and default permit unless faithfully modeled.",
+    "calico": "Native tier, selector, endpoint and default action must be statically resolved; Pass, rule transfers and unknown inherited tiers are unsupported unless their full first-match expansion is verified.",
+    "state": "Explicitly separate the new-flow static projection from established/related state. Never interpret the projection as total deployed reachability.",
+    "protocols": "IPv4 TCP and UDP only. Record every pure out-of-domain term, every exact All-protocol projection, and every unresolved semantic feature in the revision ledger."
+  },
+  "history": "Pinned default-branch first-parent path walk, oldest first. Include each considered commit even when unchanged or rejected; support re-admission by a fresh checkpoint after gaps.",
+  "model": {
+    "k_light": 4,
+    "k_cert": 2,
+    "b_cert": 2,
+    "m_lock": 8,
+    "solver_node_budget": 2000,
+    "max_minimum_depth_test": 4,
+    "lock_strategy": "lock_reuse_first"
+  },
+  "reporting": "No route metrics or circuit samples before source pinning and screening. No endpoint or packet-counterexample publication."
+}

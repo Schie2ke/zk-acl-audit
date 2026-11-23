@@ -1,0 +1,18 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12800HX",
+  "logical_cpus": 4,
+  "available_parallelism": 24,
+  "physical_cores": null,
+  "ram_bytes": 34078011392,
+  "os": "Windows 11 Home China",
+  "os_release": "10.0.26200",
+  "arch": "x64",
+  "node": "v24.21.0",
+  "snarkjs": "0.7.5",
+  "ffjavascript": "0.2.63",
+  "actual_logical_cpus": 24,
+  "worker_limit": 4,
+  "affinity_mask": null,
+  "timing_scope": "prep + Ed25519 snapshot check + witness + Groth16 prove + verify and signal matching; asset load separate",
+  "clock_temperature_instrumented": false
+}

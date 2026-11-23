@@ -1,0 +1,347 @@
+{
+  "runtime_sec": 155.7,
+  "stress_sweep": {
+    "churn_5pct": {
+      "deny_churn_prob": 0.05,
+      "N_tier": 256,
+      "modes": {
+        "always_full": {
+          "safe_commits": 501,
+          "unsafe_rejected": 39,
+          "false_accepts": 0,
+          "fast_deltas": 0,
+          "q_unplanned": 1.0,
+          "q_total": 1.0,
+          "fallback_causes": {},
+          "delta_risky_commits": 0,
+          "delta_multi_deny_certs": 0,
+          "r1cs_reduction_vs_full": 1.0,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 38.3,
+            "120": 42.3,
+            "180": 48.3
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        },
+        "greedy_first": {
+          "safe_commits": 501,
+          "unsafe_rejected": 39,
+          "false_accepts": 0,
+          "fast_deltas": 496,
+          "q_unplanned": 0.01,
+          "q_total": 0.01,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 3,
+            "FALLBACK_NARROW_LOCKED_DENY": 1,
+            "FALLBACK_DELETE_LOCKED_DENY": 1
+          },
+          "delta_risky_commits": 225,
+          "delta_multi_deny_certs": 209,
+          "r1cs_reduction_vs_full": 44.28,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 43.0,
+            "120": 46.3,
+            "180": 49.7
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.112,
+            "120": 0.0857,
+            "180": 0.0247
+          }
+        },
+        "lock_reuse_first": {
+          "safe_commits": 501,
+          "unsafe_rejected": 39,
+          "false_accepts": 0,
+          "fast_deltas": 496,
+          "q_unplanned": 0.01,
+          "q_total": 0.01,
+          "fallback_causes": {
+            "FALLBACK_DELETE_LOCKED_DENY": 1,
+            "FALLBACK_NARROW_LOCKED_DENY": 2,
+            "FALLBACK_DEMOTE_LOCKED_DENY": 2
+          },
+          "delta_risky_commits": 225,
+          "delta_multi_deny_certs": 210,
+          "r1cs_reduction_vs_full": 44.65,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 43.0,
+            "120": 44.3,
+            "180": 49.7
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.111,
+            "120": 0.0441,
+            "180": 0.0273
+          }
+        },
+        "lock_reuse_compact60": {
+          "safe_commits": 501,
+          "unsafe_rejected": 39,
+          "false_accepts": 0,
+          "fast_deltas": 488,
+          "q_unplanned": 0.008,
+          "q_total": 0.0259,
+          "fallback_causes": {
+            "FALLBACK_DELETE_LOCKED_DENY": 1,
+            "FALLBACK_DEMOTE_LOCKED_DENY": 2,
+            "FALLBACK_NARROW_LOCKED_DENY": 1
+          },
+          "delta_risky_commits": 223,
+          "delta_multi_deny_certs": 208,
+          "r1cs_reduction_vs_full": 25.15,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 38.3,
+            "120": 42.3,
+            "180": 48.3
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        }
+      }
+    },
+    "churn_15pct": {
+      "deny_churn_prob": 0.15,
+      "N_tier": 256,
+      "modes": {
+        "always_full": {
+          "safe_commits": 502,
+          "unsafe_rejected": 38,
+          "false_accepts": 0,
+          "fast_deltas": 0,
+          "q_unplanned": 1.0,
+          "q_total": 1.0,
+          "fallback_causes": {},
+          "delta_risky_commits": 0,
+          "delta_multi_deny_certs": 0,
+          "r1cs_reduction_vs_full": 1.0,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 32.3,
+            "120": 38.3,
+            "180": 41.0
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        },
+        "greedy_first": {
+          "safe_commits": 502,
+          "unsafe_rejected": 38,
+          "false_accepts": 0,
+          "fast_deltas": 482,
+          "q_unplanned": 0.0398,
+          "q_total": 0.0398,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 15,
+            "FALLBACK_NARROW_LOCKED_DENY": 4,
+            "FALLBACK_DELETE_LOCKED_DENY": 1
+          },
+          "delta_risky_commits": 187,
+          "delta_multi_deny_certs": 150,
+          "r1cs_reduction_vs_full": 17.99,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 39.7,
+            "120": 44.0,
+            "180": 41.0
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.1821,
+            "120": 0.1065,
+            "180": 0.0
+          }
+        },
+        "lock_reuse_first": {
+          "safe_commits": 502,
+          "unsafe_rejected": 38,
+          "false_accepts": 0,
+          "fast_deltas": 483,
+          "q_unplanned": 0.0378,
+          "q_total": 0.0378,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 13,
+            "FALLBACK_NARROW_LOCKED_DENY": 3,
+            "FALLBACK_DELETE_LOCKED_DENY": 3
+          },
+          "delta_risky_commits": 187,
+          "delta_multi_deny_certs": 158,
+          "r1cs_reduction_vs_full": 18.53,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 39.3,
+            "120": 43.0,
+            "180": 41.0
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.1757,
+            "120": 0.0927,
+            "180": 0.0
+          }
+        },
+        "lock_reuse_compact60": {
+          "safe_commits": 502,
+          "unsafe_rejected": 38,
+          "false_accepts": 0,
+          "fast_deltas": 475,
+          "q_unplanned": 0.0359,
+          "q_total": 0.0538,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 12,
+            "FALLBACK_NARROW_LOCKED_DENY": 3,
+            "FALLBACK_DELETE_LOCKED_DENY": 3
+          },
+          "delta_risky_commits": 186,
+          "delta_multi_deny_certs": 153,
+          "r1cs_reduction_vs_full": 14.11,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 32.3,
+            "120": 38.3,
+            "180": 41.0
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        }
+      }
+    },
+    "churn_30pct": {
+      "deny_churn_prob": 0.3,
+      "N_tier": 256,
+      "modes": {
+        "always_full": {
+          "safe_commits": 491,
+          "unsafe_rejected": 49,
+          "false_accepts": 0,
+          "fast_deltas": 0,
+          "q_unplanned": 1.0,
+          "q_total": 1.0,
+          "fallback_causes": {},
+          "delta_risky_commits": 0,
+          "delta_multi_deny_certs": 0,
+          "r1cs_reduction_vs_full": 1.0,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 31.7,
+            "120": 35.3,
+            "180": 38.7
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        },
+        "greedy_first": {
+          "safe_commits": 491,
+          "unsafe_rejected": 49,
+          "false_accepts": 0,
+          "fast_deltas": 461,
+          "q_unplanned": 0.0611,
+          "q_total": 0.0611,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 16,
+            "FALLBACK_DELETE_LOCKED_DENY": 5,
+            "FALLBACK_NARROW_LOCKED_DENY": 9
+          },
+          "delta_risky_commits": 149,
+          "delta_multi_deny_certs": 124,
+          "r1cs_reduction_vs_full": 13.65,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 33.3,
+            "120": 37.0,
+            "180": 39.3
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.047,
+            "120": 0.0471,
+            "180": 0.018
+          }
+        },
+        "lock_reuse_first": {
+          "safe_commits": 491,
+          "unsafe_rejected": 49,
+          "false_accepts": 0,
+          "fast_deltas": 467,
+          "q_unplanned": 0.0489,
+          "q_total": 0.0489,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 11,
+            "FALLBACK_NARROW_LOCKED_DENY": 12,
+            "FALLBACK_DELETE_LOCKED_DENY": 1
+          },
+          "delta_risky_commits": 149,
+          "delta_multi_deny_certs": 126,
+          "r1cs_reduction_vs_full": 16.1,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 37.3,
+            "120": 35.7,
+            "180": 40.0
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.147,
+            "120": 0.009,
+            "180": 0.0356
+          }
+        },
+        "lock_reuse_compact60": {
+          "safe_commits": 491,
+          "unsafe_rejected": 49,
+          "false_accepts": 0,
+          "fast_deltas": 458,
+          "q_unplanned": 0.0489,
+          "q_total": 0.0672,
+          "fallback_causes": {
+            "FALLBACK_DEMOTE_LOCKED_DENY": 11,
+            "FALLBACK_NARROW_LOCKED_DENY": 12,
+            "FALLBACK_DELETE_LOCKED_DENY": 1
+          },
+          "delta_risky_commits": 147,
+          "delta_multi_deny_certs": 124,
+          "r1cs_reduction_vs_full": 12.28,
+          "locks_by_round": {
+            "0": 27.0,
+            "60": 31.7,
+            "120": 35.3,
+            "180": 38.7
+          },
+          "stale_ratio_by_round": {
+            "0": 0.0,
+            "60": 0.0,
+            "120": 0.0,
+            "180": 0.0
+          }
+        }
+      }
+    }
+  }
+}

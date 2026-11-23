@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "kind": "promote_priority",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "bypassed_js_router": true,
+      "recomputed_configuration_root": true,
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLight_314 line: 183\n"
+    },
+    {
+      "kind": "expand_allow_box",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "bypassed_js_router": true,
+      "recomputed_configuration_root": true,
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLight_314 line: 183\n"
+    },
+    {
+      "kind": "insert_new_risky_allow",
+      "circuit": "fw_delta_light_strong_N64_Q2_k4",
+      "bypassed_js_router": true,
+      "recomputed_configuration_root": true,
+      "method": "malicious_input",
+      "rejected": true,
+      "detail": "Error: Assert Failed. Error in template DeltaLight_314 line: 183\n"
+    }
+  ],
+  "complete": true
+}
