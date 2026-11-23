@@ -59,8 +59,8 @@ async function runCheckedProof(tag, scopeIdStr, name, mode, input, auth, density
   const t0 = performance.now();
   checkEnvelope({
     snapshot: signed, publicKey: auth.publicKey, expectedScope: scopeIdStr,
-    expectedPolicy: String(input.policy_hash), name,
-    whitelist: new Map([[name, mode]]), mode, input, anchor: auth.anchor,
+    expectedPolicy: auth.expectedPolicy, name,
+    whitelist: auth.whitelist, mode, input, anchor: auth.anchor,
   });
   const envelope_ms = performance.now() - t0;
   const res = await M.proveAndVerify(load(name), input, {
@@ -98,6 +98,8 @@ async function replaySuite({ suiteId, d, Q, b, K_cov, scopeId, policyBoxes10, in
   }
 
   const cfg_root_chain = states.map(s=>s.cfgTree.root.toString());
+  const expectedPolicy = E.policyHash(policyBoxes10).toString();
+  const whitelist = new Map(Object.keys(C.LAYOUTS).map(mode => [C.circuitFor(circuits, mode), mode]));
   const outArchs = {};
   for (const arch of archs) {
     const id = suiteId + '_' + arch;
@@ -117,11 +119,13 @@ async function replaySuite({ suiteId, d, Q, b, K_cov, scopeId, policyBoxes10, in
     const startMode = isLock ? 'ckpt_lookup' : 'pure_lookup';
     const startCircuit = isLock ? circuits.ckpt_full : circuits.pure_full;
 
+    const prepStarted = performance.now();
     const initBuilt = E.buildFullCircuitInput({
       d, Q, b, K_cov, scopeId, ver: 0, policyBoxes10,
       rules: states[0].rules, cfgTree: states[0].cfgTree, cfgSalts: states[0].cfgSalts,
       rng: auxRng, backend: startMode,
     });
+    const initialInputMs = performance.now() - prepStarted;
     assert(initBuilt.ok, `Bootstrap failed for ${suiteId}/${arch}: ${initBuilt.reason}`);
 
     const auxState = isLock
@@ -129,11 +133,13 @@ async function replaySuite({ suiteId, d, Q, b, K_cov, scopeId, policyBoxes10, in
       : { locks: null, auxTree: null, auxSalts: null };
 
     const keys = crypto.generateKeyPairSync('ed25519');
-    const auth = { privateKey: keys.privateKey, publicKey: keys.publicKey, anchor: null };
+    const auth = { privateKey: keys.privateKey, publicKey: keys.publicKey, expectedPolicy, whitelist, anchor: null };
 
     let bootstrap = null;
     if (!dry) {
       bootstrap = await runCheckedProof(`${suiteId}_${arch}_boot`, String(scopeId), startCircuit, startMode, initBuilt.input, auth);
+      bootstrap.input_construction_ms = initialInputMs;
+      // Historical bootstrap totals start after input construction.
       bootstrap.prep_ms = 0;
       bootstrap.total_ms = C.sumParts(bootstrap);
       bootstrap.new_cfg_root = cfg_root_chain[0];

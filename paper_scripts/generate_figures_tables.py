@@ -580,13 +580,13 @@ for workload, label, sum_label, data in paired_order:
     paired_ledger_plot.append((sum_label, b_vals + [boot_m, tot_m]))
 
 table("m7_paired_summary_table", "@{}llrrrr@{}",
-      ["负载（有效规则数）", "架构", "全量更新次数", "含初始中位 (s)", "对 Full-Pure（更新／含初始）", "对 Freeze（更新／含初始）"],
+      ["负载（有效规则数）", "架构", "全量更新次数", "含初始证明中位 (s)", "对 Full-Pure（更新／含初始证明）", "对 Freeze（更新／含初始证明）"],
       paired_summary_rows)
 table("m7_paired_table", "@{}llrrrrrr@{}",
-      ["负载", "架构", "三轮更新 (s)", "含初始中位 (s)", "对 Full-Pure 更新", "对 Full-Pure 含初始",
-       "对 Freeze 更新", "对 Freeze 含初始"], paired_rows)
+      ["负载", "架构", "三轮更新 (s)", "含初始证明中位 (s)", "对 Full-Pure 更新", "对 Full-Pure 含初始证明",
+       "对 Freeze 更新", "对 Freeze 含初始证明"], paired_rows)
 table("ledger_table", "@{}lrrrrrr@{}",
-      ["工作负载", "$F\\to L$", "$L\\to L$", "$C\\to C$", "$F\\to F$", "初始", "合计"],
+      ["工作负载", "$F\\to L$", "$L\\to L$", "$C\\to C$", "$F\\to F$", "初始证明", "合计"],
       paired_ledger_rows)
 
 # Figure 4 (rendered as Figure 2 in main text): 2x2 Batch V + Batch VI 3-round mean cost ledger
@@ -603,7 +603,7 @@ for ax, (title, values), ylim in zip(axes.flat, paired_ledger_plot, f4_lims):
             ax.text(xi, v + offset, f"+{v:.1f}", ha="center", va="bottom", fontsize=7.0, color="#1E293B")
         else:
             ax.text(xi, v - offset, f"{v:.1f}", ha="center", va="top", fontsize=7.0, color="#1E293B")
-    ax.set(xticks=range(6), xticklabels=[r"$F\to L$", r"$L\to L$", r"$C\to C$", r"$F\to F$", "初始", "合计"],
+    ax.set(xticks=range(6), xticklabels=[r"$F\to L$", r"$L\to L$", r"$C\to C$", r"$F\to F$", "初始证明", "合计"],
            ylabel="Lock 减 Freeze 耗时差（秒）", title=title, ylim=ylim)
     ax.grid(axis="y", alpha=0.20)
 save(fig, "fig4_ledger")

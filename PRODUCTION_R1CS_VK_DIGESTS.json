@@ -1,10 +1,10 @@
 {
   "package_id": "zk-acl-audit-artifact",
-  "version": "v1.0-anon",
+  "version": "v1.2.1",
   "compiler": "circom2 2.2.3 (--O2)",
   "backend": "Groth16 (BN254), snarkjs 0.7.5, circomlibjs 0.1.7, ffjavascript 0.2.63",
-  "circuit_count": 27,
-  "note": "All 27 verification_key.json files are bundled directly for cryptographic re-verification of all 1,521 proofs. Production .r1cs/.zkey/.ptau binaries (9+ GiB) are omitted from the lightweight review zip and anchored here via exact SHA-256 digests; they can be rebuilt from circom/circuits/ via circom/build_circuits.cjs.",
+  "circuit_count": 33,
+  "note": "33 verification keys for the 2,718 archived proofs. R1CS digests identify the optimized compiled circuits. The benchmark keys were exported from the initial Groth16 setup and have no circuit-specific phase-two contribution. Deployment soundness requires an independently verified ceremony for each circuit.",
   "circuits": [
     {
       "circuit": "fw_delta_cert_freeze_N256_Q2_k2_b2",
@@ -330,5 +330,7 @@
       "verification_key_sha256": "27146d99389de43a6a81bda984a13d67fda23032b1d65d6aa45308a72d41a3fd",
       "batch": "VI-N128"
     }
-  ]
+  ],
+  "key_usage": "research_benchmark_only",
+  "circuit_specific_phase2_contributions": 0
 }

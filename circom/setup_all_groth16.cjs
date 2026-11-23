@@ -1,5 +1,7 @@
 'use strict';
 
+if (require('./build_workspace.cjs').startBuild(__filename)) return;
+
 /**
  * Runs Groth16 setup + verificationkey export for all 7 already-compiled Checkpoint 3 circuits.
  * Uses existing pot17/power18 for circuits <= 2^18 constraints, and generates a local experimental
@@ -84,11 +86,13 @@ function main() {
     } else if (totalBound <= (1 << 18)) {
       ptau = PTAU_18;
     } else if (totalBound <= (1 << 19)) {
-      ensurePot19();
-      ptau = PTAU_19_FINAL;
+      ptau = process.env.ZKFW_PTAU19 || PTAU_19_FINAL;
+      if (process.env.ZKFW_PTAU19) fs.accessSync(ptau, fs.constants.R_OK);
+      else ensurePot19();
     } else if (totalBound <= (1 << 20)) {
-      ensurePot20();
-      ptau = PTAU_20_FINAL;
+      ptau = process.env.ZKFW_PTAU20 || PTAU_20_FINAL;
+      if (process.env.ZKFW_PTAU20) fs.accessSync(ptau, fs.constants.R_OK);
+      else ensurePot20();
     } else {
       throw new Error(`${name} exceeds the supported 2^20 ceremony bound (${totalBound})`);
     }

@@ -43,7 +43,7 @@ python verify_all.py
 ### 2. Full Cryptographic Re-Verification of All 2,718 Groth16 Proofs & Ed25519 Signatures (Node.js 24+)
 
 ```bash
-npm install
+npm install --omit=dev
 python verify_all.py --crypto
 ```
 
@@ -53,8 +53,21 @@ python verify_all.py --crypto
 python paper_scripts/generate_figures_tables.py --project .
 ```
 
-## Recompiling `.r1cs` / `.zkey` Binaries from Source (Optional)
+## Benchmark keys and timing
 
-Large compiled binaries (`.r1cs`, `.wasm`, `.zkey`, and research `pot17`–`pot20` `.ptau` files) are omitted to keep the repository lightweight (~20 MB) and are anchored by SHA-256 in `PRODUCTION_R1CS_VK_DIGESTS.json`. With `circom 2.2.3` (`--O2`) and `snarkjs 0.7.5`, circuits can be recompiled via `circom/build_circuits.cjs` and `circom/build_setup_n128.cjs`.
+Code revision 1.2.1 verifies the six original v1.2 experiment batches. All 33 benchmark verification keys were exported from the initial Groth16 setup with zero circuit-specific phase-two contributions. They are for reproducing research measurements. The soundness claim for deployment assumes a completed and independently verified ceremony for each circuit.
 
-See `README_REVIEW.md` for detailed archival provenance notes.
+For Batches V and VI, the inclusive time counts updates and the initial proof, including witness calculation, proving and verification. Construction of the initial circuit input (including the Lock tree) precedes that timer. Fresh paired benchmark runs record this preparation separately as `bootstrap.input_construction_ms`. Historical logs contain no measurement for that field. Signing, disk writes and asset loading are outside the reported timing.
+
+## Rebuilding circuits
+
+Install the pinned build dependencies with `npm install --include=dev`. The builds use circom2 0.2.23 (Circom 2.2.3), circomlib 2.0.5 and snarkjs 0.7.5. For example:
+
+```bash
+node circom/build_circuits.cjs --compile-only fw_delta_light_freeze_N64_Q2_k4
+node circom/build_setup_n128.cjs --compile-only fw_delta_light_freeze_N128_Q2_k4
+```
+
+Each command prints the path to a fresh rebuild workspace. The generated files are under its `circom/build/` or `circom/build_n128/` directory. Compare the new R1CS bytes to the digests in `PRODUCTION_R1CS_VK_DIGESTS.json`. For research setup, provide the appropriate Powers-of-Tau inputs and omit `--compile-only`; the original repository retains its archived keys. For the base builder's separate setup step, run the copy of `circom/setup_all_groth16.cjs` in the printed workspace after compilation.
+
+See `README_REVIEW.md` for archival provenance and verification instructions.

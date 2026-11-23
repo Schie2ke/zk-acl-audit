@@ -64,7 +64,7 @@
     },
     "circom/run_m7_paired_reversal.cjs": {
       "original_sha256": "b545611935add66284d011b278170a0e9ba9e71fb772838874c0ca0b8dedcfee",
-      "archive_sha256": "b545611935add66284d011b278170a0e9ba9e71fb772838874c0ca0b8dedcfee"
+      "archive_sha256": "6a2c516f8005a921fa96324cedb70bbaa38f0114379cc29ff9a4a0ea282c1207"
     },
     "circom/m7_adoption_validation/common.cjs": {
       "original_sha256": "2eacacfafa4f06aeb990cf40dc9c11849d471b9dc38e2cd2a2d6535cbe5acaa7",
@@ -105,7 +105,7 @@
   },
   "batch_v_verifier": {
     "original_sha256": "7cb5ed568241c1c43e87e06d96b751f184ddba78b2384d8f76701f275f4547e8",
-    "archive_sha256": "fbec78b222ca5e97f5e07f28c1cc240caa5966f2f01039ebb22d7f375b15e3e8"
+    "archive_sha256": "4cd770ae752ed38efc939df0fb1d66dc9afea6207e8c82592273f5ad74a37bff"
   },
   "paper_sources": {
     "circom/m4_results/microbenchmarks.json": {
@@ -316,6 +316,12 @@
     "proofs": 297,
     "trace_sha256": "2d1bb147d7e5486aae594c0032182c2a25192b282a2ba59988ec784f2e73584d",
     "verifier_sha256": "5f36d92bec52b70357a4a2f6a95d5665968778227cf6e236a6c99f7d6600fc5f",
-    "freeze_proj_verifier_sha256": "9c8b4dbb9bdae8b05c7c0812e2d5ce956b52a7b909f06b8222ab62388c85d448"
+    "freeze_proj_verifier_sha256": "9c8b4dbb9bdae8b05c7c0812e2d5ce956b52a7b909f06b8222ab62388c85d448",
+    "archive_verifier_sha256": "e9d2948985f0cbbf6ad59e511589de13d631d280ab54ea2e47811eba2086b421"
+  },
+  "public_code_revision": {
+    "version": "1.2.1",
+    "base_commit": "4fb5509252272d1aee8cd62822b1984babea86a4",
+    "description": "Updated public verification, build isolation and timing labels. Historical runs, proof files, verification keys and original source digests are retained."
   }
 }

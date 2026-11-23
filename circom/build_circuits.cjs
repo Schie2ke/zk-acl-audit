@@ -1,4 +1,6 @@
 'use strict';
+
+if (require('./build_workspace.cjs').startBuild(__filename)) return;
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
@@ -6,7 +8,6 @@ const { performance } = require('node:perf_hooks');
 
 const HERE = __dirname;
 const DEPS = process.env.ZKFW_NODE_MODULES || path.resolve(HERE, '../node_modules');
-const CIRCOMLIB_DIR = path.join(DEPS, 'circomlib', 'circuits');
 const SNARKJS_CLI = path.join(DEPS, 'snarkjs', 'build', 'cli.cjs');
 const { CircomRunner, bindings } = require(path.join(DEPS, 'circom2'));
 const CIRCOM_WASM = fs.readFileSync(path.join(DEPS, 'circom2', 'circom.wasm'));
@@ -64,8 +65,8 @@ async function compileCircuit(name, outDir) {
     throw new Error('Invalid circuit output directory');
   }
   process.chdir(HERE);
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(path.dirname(outDir), { recursive: true });
+  fs.mkdirSync(outDir);
   const t0 = performance.now();
   const runner = new CircomRunner({
     args: [

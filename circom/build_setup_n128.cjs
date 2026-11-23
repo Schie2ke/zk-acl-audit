@@ -1,4 +1,6 @@
 'use strict';
+
+if (require('./build_workspace.cjs').startBuild(__filename)) return;
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -13,8 +15,8 @@ const CIRCOM_WASM = fs.readFileSync(path.join(DEPS, 'circom2', 'circom.wasm'));
 
 const PTAU_17 = process.env.ZKFW_PTAU17 || path.resolve(HERE, 'build/pot17_research_final.ptau');
 const PTAU_18 = process.env.ZKFW_PTAU18 || path.resolve(HERE, 'build/power18.ptau');
-const PTAU_19 = path.join(HERE, 'build', 'pot19_research_final.ptau');
-const PTAU_20 = path.join(HERE, 'build', 'pot20_research_final.ptau');
+const PTAU_19 = process.env.ZKFW_PTAU19 || path.join(HERE, 'build', 'pot19_research_final.ptau');
+const PTAU_20 = process.env.ZKFW_PTAU20 || path.join(HERE, 'build', 'pot20_research_final.ptau');
 
 const CIRCUITS = [
   'fw_delta_light_freeze_N128_Q2_k4',
@@ -80,8 +82,8 @@ function zkeyDomain(zkeyPath) {
 
 async function compileCircuit(name, outDir) {
   process.chdir(HERE);
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(path.dirname(outDir), { recursive: true });
+  fs.mkdirSync(outDir);
   const t0 = performance.now();
   const runner = new CircomRunner({
     args: [
@@ -103,7 +105,7 @@ async function main() {
   const buildRoot = path.join(HERE, 'build_n128');
   fs.mkdirSync(buildRoot, { recursive: true });
   const manifestPath = path.join(buildRoot, 'build_manifest_n128.json');
-  const manifest = {
+  const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {
     node_version: process.version,
     circom_opt: '--O2',
     circom2_version: JSON.parse(fs.readFileSync(path.join(DEPS, 'circom2', 'package.json'), 'utf8')).version,
@@ -112,7 +114,12 @@ async function main() {
     circuits: {},
   };
 
-  for (const name of CIRCUITS) {
+  const args = process.argv.slice(2);
+  const compileOnly = args.includes('--compile-only');
+  const selected = args.filter(arg => arg !== '--compile-only');
+  const targets = selected.length ? selected : CIRCUITS;
+  for (const name of targets) {
+    if (!CIRCUITS.includes(name)) throw new Error('Unknown N=128 circuit: ' + name);
     const outDir = path.join(buildRoot, name);
     const r1csFile = path.join(outDir, `${name}.r1cs`);
     const wasmFile = path.join(outDir, `${name}_js`, `${name}.wasm`);
@@ -125,40 +132,36 @@ async function main() {
     const info = parseR1csInfo(infoRes.stdout);
     console.log(`  Compiled in ${(compileMs / 1000).toFixed(2)}s | constraints=${info.constraints}, wires=${info.wires}, pub=${info.public_inputs}`);
 
-    const totalBound = (info.constraints || 0) + (info.public_inputs || 0) + 16;
-    let ptau;
-    if (totalBound <= (1 << 17)) ptau = PTAU_17;
-    else if (totalBound <= (1 << 18)) ptau = PTAU_18;
-    else if (totalBound <= (1 << 19)) ptau = PTAU_19;
-    else if (totalBound <= (1 << 20)) ptau = PTAU_20;
-    else throw new Error(`${name} exceeds 2^20 bound (${totalBound})`);
-
-    console.log(`  Groth16 setup using ${path.basename(ptau)}...`);
-    const t0 = performance.now();
-    runSnark(`${name}:setup`, ['groth16', 'setup', r1csFile, ptau, zkeyFile]);
-    runSnark(`${name}:exportvk`, ['zkey', 'export', 'verificationkey', zkeyFile, vkFile]);
-    const setupMs = performance.now() - t0;
-    const dom = zkeyDomain(zkeyFile);
-
-    manifest.circuits[name] = {
-      name,
-      ...info,
-      domain: dom,
-      compile_ms: Math.round(compileMs),
-      setup_ms: Math.round(setupMs),
-      ptau_used: path.basename(ptau),
-      r1cs_bytes: fs.statSync(r1csFile).size,
-      r1cs_sha256: sha256File(r1csFile),
-      wasm_bytes: fs.statSync(wasmFile).size,
-      zkey_bytes: fs.statSync(zkeyFile).size,
-      vk_bytes: fs.statSync(vkFile).size,
-      vk_sha256: sha256File(vkFile),
-      setup_done: true,
+    const entry = {
+      name, ...info, compile_ms: Math.round(compileMs),
+      r1cs_bytes: fs.statSync(r1csFile).size, r1cs_sha256: sha256File(r1csFile),
+      wasm_bytes: fs.statSync(wasmFile).size, setup_done: false,
     };
+    if (!compileOnly) {
+      const totalBound = (info.constraints || 0) + (info.public_inputs || 0) + 16;
+      let ptau;
+      if (totalBound <= (1 << 17)) ptau = PTAU_17;
+      else if (totalBound <= (1 << 18)) ptau = PTAU_18;
+      else if (totalBound <= (1 << 19)) ptau = PTAU_19;
+      else if (totalBound <= (1 << 20)) ptau = PTAU_20;
+      else throw new Error(`${name} exceeds 2^20 bound (${totalBound})`);
+
+      console.log(`  Groth16 setup using ${path.basename(ptau)}...`);
+      const t0 = performance.now();
+      runSnark(`${name}:setup`, ['groth16', 'setup', r1csFile, ptau, zkeyFile]);
+      runSnark(`${name}:exportvk`, ['zkey', 'export', 'verificationkey', zkeyFile, vkFile]);
+      const setupMs = performance.now() - t0;
+      const dom = zkeyDomain(zkeyFile);
+      Object.assign(entry, {
+        domain: dom, setup_ms: Math.round(setupMs), ptau_used: path.basename(ptau),
+        zkey_bytes: fs.statSync(zkeyFile).size, vk_bytes: fs.statSync(vkFile).size,
+        vk_sha256: sha256File(vkFile), setup_done: true,
+      });
+    }
+    manifest.circuits[name] = entry;
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-    console.log(`  Done setup in ${(setupMs / 1000).toFixed(2)}s | domain=2^${Math.round(Math.log2(dom))}, zkey=${(manifest.circuits[name].zkey_bytes / 1e6).toFixed(2)} MB`);
   }
-  console.log('\nALL 6 N=128 CIRCUITS COMPILED AND SETUP COMPLETE!');
+  console.log('Saved build manifest to ' + manifestPath);
 }
 
 main().catch((err) => {

@@ -1,13 +1,13 @@
 {
   "package_id": "zk-acl-audit-artifact",
-  "version": "v1.2-anon",
+  "version": "v1.2.1",
   "entry_script": "verify_all.py",
-  "total_files": 3108,
-  "total_bytes": 19603309,
+  "total_files": 3110,
+  "total_bytes": 19605754,
   "files": {
     "ARCHIVE_PROVENANCE.json": {
-      "bytes": 19240,
-      "sha256": "26e583a98d6974a00451ce642a23518f8c6ddca894d26d177214bcfa1b71dde1"
+      "bytes": 19634,
+      "sha256": "1e3075fc77733e548ee0264b81c58a91b906efffe3f637aa65b6197c188046ed"
     },
     "BATCH5_PROTOCOL.md": {
       "bytes": 14291,
@@ -142,16 +142,16 @@
       "sha256": "5b526592ee814c1e6347d8d58f4ca2f2367f606bfbef9821243de620eae6c0ff"
     },
     "circom/build_circuits.cjs": {
-      "bytes": 6087,
-      "sha256": "f47836b9063e1de043cbd126a072896aae54fe84d55d62edfc1d98ab1b435094"
+      "bytes": 6076,
+      "sha256": "1ef40d3355a5f7aaa66c71d7f59761e3ba0975ef131461cefa83aa90cdc3fb48"
     },
     "circom/build_manifest.json": {
       "bytes": 12528,
       "sha256": "e059120de42028ff4a00b81206b8c8d709cb58ca223d1e46b9e72c85c846391b"
     },
     "circom/build_setup_n128.cjs": {
-      "bytes": 6440,
-      "sha256": "f954da4214809aa7e65b4a8b888f4eae5542a86880b70785a50d8c35d038973f"
+      "bytes": 6843,
+      "sha256": "6de709d31c8e260eab753970076fe2e61e8015add9ca68f049746bc899624982"
     },
     "circom/checkpoint3_groth16_report.json": {
       "bytes": 5482,
@@ -11938,12 +11938,12 @@
       "sha256": "890df390334f7e7b6f955e030e4fa9455cf3fafa852c4af417c31d50e9b39fd4"
     },
     "circom/run_m7_paired_reversal.cjs": {
-      "bytes": 17573,
-      "sha256": "b545611935add66284d011b278170a0e9ba9e71fb772838874c0ca0b8dedcfee"
+      "bytes": 17987,
+      "sha256": "6a2c516f8005a921fa96324cedb70bbaa38f0114379cc29ff9a4a0ea282c1207"
     },
     "circom/run_m8_n128_paired.cjs": {
-      "bytes": 20785,
-      "sha256": "5de771f0cdabb5e4f34a15c103846129f4561015996c28040f4b0dee4ebc57ca"
+      "bytes": 21162,
+      "sha256": "cdee9b9f8de4b02d030e85e5254d0d0926bb71d578cfe1c06f52aebcb22f8af1"
     },
     "circom/run_r1cs_negative_tests.cjs": {
       "bytes": 19299,
@@ -11954,8 +11954,8 @@
       "sha256": "4c2647e3bda949f0515a1835c2073c6b279c4edf111ed0971d83f77a16f157ca"
     },
     "circom/setup_all_groth16.cjs": {
-      "bytes": 4791,
-      "sha256": "c90c5c465a298a2d1d2f11746a271f9ed256462442e3ec3db482b6163a2ba6ce"
+      "bytes": 5075,
+      "sha256": "0d35ae434edad27b60b7b1fe29d73c19b3b8adbf9bc634ff7992e9cb10c44b1f"
     },
     "circom/summarize_m4.cjs": {
       "bytes": 7366,
@@ -11998,12 +11998,12 @@
       "sha256": "6f24e2b4c57babc0df5dce132052c9eb3f61d796642743c855de940d54c10823"
     },
     "circom/verify_m7_paired.cjs": {
-      "bytes": 9215,
-      "sha256": "fbec78b222ca5e97f5e07f28c1cc240caa5966f2f01039ebb22d7f375b15e3e8"
+      "bytes": 4613,
+      "sha256": "4cd770ae752ed38efc939df0fb1d66dc9afea6207e8c82592273f5ad74a37bff"
     },
     "circom/verify_m8_n128.cjs": {
-      "bytes": 7525,
-      "sha256": "5f36d92bec52b70357a4a2f6a95d5665968778227cf6e236a6c99f7d6600fc5f"
+      "bytes": 3880,
+      "sha256": "e9d2948985f0cbbf6ad59e511589de13d631d280ab54ea2e47811eba2086b421"
     },
     "exact_oracle.py": {
       "bytes": 4661,
@@ -12314,8 +12314,8 @@
       "sha256": "ec4ca11460ee2b39fb528085b8715aa1de7a34612de352d722f169ee109f2760"
     },
     "package.json": {
-      "bytes": 314,
-      "sha256": "fda04fdb47794c8d12d6a006b7960a38e8c50a0d843dd2e5825165edf9b397c3"
+      "bytes": 392,
+      "sha256": "fe462c482c7d6389c4d7b12a5440c0483341c541351e0188b4078662ee7b7966"
     },
     "paper_jisa/inputs/moj_pr_timeline.json": {
       "bytes": 548,
@@ -12326,16 +12326,16 @@
       "sha256": "bb9e501f843a483518417721846a76950b89271ff7afa897185b68dbdc18f995"
     },
     "paper_scripts/generate_figures_tables.py": {
-      "bytes": 37724,
-      "sha256": "a935f16e45fcbf0094b3adae14cb348fc24dd8fb76d043f4217eab8f38640e79"
+      "bytes": 37772,
+      "sha256": "087384f026e5d18ce8a16b8f2f96f9e97348cb81de02b2237964045432b8ed90"
     },
     "PRODUCTION_R1CS_VK_DIGESTS.json": {
-      "bytes": 16927,
-      "sha256": "89a2f43f6b98ef1aebe07c30c15bb8f4d7f20168109d5f45e42f60ba0dda1d47"
+      "bytes": 16999,
+      "sha256": "be6397ccbaa2221f024f5e562911fc54d89f62540c0c644b35e13b38315908f9"
     },
     "README_REVIEW.md": {
-      "bytes": 6343,
-      "sha256": "166fc61d2f75b605c14ea90ddacab05b8dd467808131959ba5fa6ce05a78de5b"
+      "bytes": 6580,
+      "sha256": "6851057ee0ebfbf51931215501053a2955f6bc03f06b64df3f16f787ba7be627"
     },
     "real_trace_pilot_v2/preregistered_protocol.json": {
       "bytes": 4657,
@@ -12430,12 +12430,20 @@
       "sha256": "857f9d03a8af00805ed8297f93384fd92ed176a50679edd496faeda27315a533"
     },
     "verify_all.py": {
-      "bytes": 16778,
-      "sha256": "871dd3211ff3a8726e47702c3ea74bca640a6baa8f4e6c4d4017995df2a77bf1"
+      "bytes": 17344,
+      "sha256": "23bb1304de1c400ad3067bd13306c80bcd6aa991c99fe9532268752a71aa606f"
     },
     "verify_freeze_proj.py": {
       "bytes": 6745,
       "sha256": "9c8b4dbb9bdae8b05c7c0812e2d5ce956b52a7b909f06b8222ab62388c85d448"
+    },
+    "circom/build_workspace.cjs": {
+      "bytes": 2453,
+      "sha256": "6902a57f3110a023823cc34dab72bbee3a0af3b6e76d16e1924c62798fa4bc20"
+    },
+    "circom/paired_evidence.cjs": {
+      "bytes": 5377,
+      "sha256": "7b09ff08b4e0aca2822948ba521003ff6bc0c0c9e90b84c412841e461a5e7569"
     }
   }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command anonymous review artifact verifier for zk-acl-audit-artifact (v1.2-anon).
+"""One-command anonymous review artifact verifier for zk-acl-audit-artifact (v1.2.1).
 
 Usage:
     python verify_all.py             # Offline integrity, anonymity, R1CS/VK digests & paper-number audit
@@ -41,7 +41,7 @@ def read_json(rel):
 def check_manifest_and_anonymity():
     manifest = read_json("ARTIFACT_MANIFEST.json")
     files = manifest["files"]
-    assert manifest["version"] == "v1.2-anon"
+    assert manifest["version"] == "v1.2.1"
     assert manifest["total_files"] == len(files)
     assert manifest["total_bytes"] == sum(meta["bytes"] for meta in files.values())
     repo_ignored = {".gitignore", ".gitattributes", "README.md", "LICENSE", "package-lock.json"}
@@ -71,6 +71,8 @@ def check_manifest_and_anonymity():
 def check_r1cs_and_vk_digests() -> int:
     dig = json.loads((ROOT / "PRODUCTION_R1CS_VK_DIGESTS.json").read_text(encoding="utf-8"))
     circuits = dig["circuits"]
+    assert dig["circuit_count"] == len(circuits)
+    assert dig["key_usage"] == "research_benchmark_only" and dig["circuit_specific_phase2_contributions"] == 0
     assert len(circuits) == 33, f"Expected 33 circuits, found {len(circuits)}"
     for c in circuits:
         vk_p = ROOT / c["verification_key_relpath"]
@@ -215,6 +217,9 @@ def check_batch_vi_and_freeze_proj(manifest):
     m8_manifest = read_json(m8_dir + "/manifest.json")
     m8_summary = read_json(m8_dir + "/m8_summary.json")
     m8_ver = read_json(m8_dir + "/verification.json")
+    receipt = read_json("ARCHIVE_PROVENANCE.json")["batch_vi_n128"]
+    assert manifest["files"]["circom/verify_m8_n128.cjs"]["sha256"] == receipt["archive_verifier_sha256"]
+    assert sha256_file(ROOT / "trace_N128_high_deny_churn.json") == m8_manifest["trace_sha256"] == receipt["trace_sha256"]
     assert m8_summary["complete"] and m8_ver["complete"]
     assert m8_manifest["N_tier"] == 128 and m8_manifest["K_cov"] == 28 and m8_manifest["expected_proofs"] == 297
     assert m8_ver["total_proofs_verified"] == m8_ver["total_snapshot_signatures_verified"] == 297
@@ -281,10 +286,12 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Verify zk-acl-audit-artifact (v1.2-anon).")
+    ap = argparse.ArgumentParser(description="Verify zk-acl-audit-artifact (v1.2.1).")
     ap.add_argument("--crypto", action="store_true", help="Run Node.js cryptographic verification of all 2,718 Groth16 proofs + Ed25519 signatures.")
     ap.add_argument("--node-modules", type=Path, default=None, help="Optional path to node_modules containing snarkjs and circomlibjs.")
     args = ap.parse_args()
+    if not __debug__:
+        ap.error("Artifact verification requires Python assertions. Run without optimization.")
 
     manifest = check_manifest_and_anonymity()
     check_r1cs_and_vk_digests()
