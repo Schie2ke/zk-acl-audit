@@ -1,0 +1,2878 @@
+{
+  "schema": "m10_hybrid_adaptive_fl/v1",
+  "theta_up": 2,
+  "w_cool": 12,
+  "total_verified_proofs": 376,
+  "anchor_security_tests": {
+    "lock_plus_light_freeze_retains_aux": true,
+    "lock_plus_cert_freeze_drops_aux": true,
+    "lock_light_after_cert_freeze_rejected": "LOCK_ANCHOR_MISMATCH"
+  },
+  "workloads": [
+    {
+      "workload": "moj_laa_N16",
+      "N": 16,
+      "update_steps": 2,
+      "projection_mode": "authorized_ipv4_tcp_udp_projection",
+      "u_v": 5,
+      "freeze_update_s": 3.1153132999999995,
+      "lock_update_s": 3.2979210999999995,
+      "hybrid_fl_update_s": 2.931494099999996,
+      "adaptive_fl_update_s": 2.877695599999992,
+      "freeze_inclusive_s": 5.735359499999999,
+      "lock_inclusive_s": 6.162447600000001,
+      "hybrid_fl_inclusive_s": 5.619336299999997,
+      "adaptive_fl_inclusive_s": 5.13263719999999,
+      "hybrid_vs_lock_update_speedup": 1.1249966697869198,
+      "hybrid_vs_freeze_update_speedup": 1.0627049530817763,
+      "adaptive_vs_freeze_update_speedup": 1.0825722150737584,
+      "adaptive_vs_lock_update_speedup": 1.146028475006185,
+      "adaptive_vs_freeze_inc_speedup": 1.1174293597061584,
+      "runs": {
+        "freeze": {
+          "arch": "freeze",
+          "init_s": 2.6200462,
+          "update_s": 3.1153132999999995,
+          "inclusive_s": 5.735359499999999,
+          "full_count": 0,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1573.8322000000003,
+              "proof_rel": "proofs/moj_laa_N16_freeze_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1541.481099999999,
+              "proof_rel": "proofs/moj_laa_N16_freeze_v02_light_freeze.json"
+            }
+          ]
+        },
+        "lock": {
+          "arch": "lock",
+          "init_s": 2.864526500000002,
+          "update_s": 3.2979210999999995,
+          "inclusive_s": 6.162447600000001,
+          "full_count": 0,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "strong": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N16_Q4_k4",
+              "step_ms": 1613.2571000000007,
+              "proof_rel": "proofs/moj_laa_N16_lock_v01_strong.json"
+            },
+            {
+              "ver": 2,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N16_Q4_k4",
+              "step_ms": 1684.6639999999989,
+              "proof_rel": "proofs/moj_laa_N16_lock_v02_strong.json"
+            }
+          ]
+        },
+        "hybrid_fl": {
+          "arch": "hybrid_fl",
+          "init_s": 2.687842200000001,
+          "update_s": 2.931494099999996,
+          "inclusive_s": 5.619336299999997,
+          "full_count": 0,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1422.1169999999984,
+              "proof_rel": "proofs/moj_laa_N16_hybrid_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1509.3770999999979,
+              "proof_rel": "proofs/moj_laa_N16_hybrid_fl_v02_light_freeze.json"
+            }
+          ]
+        },
+        "adaptive_fl": {
+          "arch": "adaptive_fl",
+          "init_s": 2.254941599999998,
+          "update_s": 2.877695599999992,
+          "inclusive_s": 5.13263719999999,
+          "full_count": 0,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1422.6007999999965,
+              "proof_rel": "proofs/moj_laa_N16_adaptive_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+              "step_ms": 1455.0947999999953,
+              "proof_rel": "proofs/moj_laa_N16_adaptive_fl_v02_light_freeze.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "workload": "synth_64",
+      "N": 64,
+      "update_steps": 34,
+      "projection_mode": "strict_fail_closed",
+      "u_v": 0,
+      "freeze_update_s": 101.39284920000017,
+      "lock_update_s": 127.59851200000007,
+      "hybrid_fl_update_s": 120.73042839999998,
+      "adaptive_fl_update_s": 110.88661970000004,
+      "freeze_inclusive_s": 110.03045580000017,
+      "lock_inclusive_s": 137.37071540000008,
+      "hybrid_fl_inclusive_s": 130.87458119999997,
+      "adaptive_fl_inclusive_s": 119.04076370000001,
+      "hybrid_vs_lock_update_speedup": 1.0568877597058215,
+      "hybrid_vs_freeze_update_speedup": 0.839828455375548,
+      "adaptive_vs_freeze_update_speedup": 0.9143830831376686,
+      "adaptive_vs_lock_update_speedup": 1.1507115316997982,
+      "adaptive_vs_freeze_inc_speedup": 0.9243090549829878,
+      "runs": {
+        "freeze": {
+          "arch": "freeze",
+          "init_s": 8.637606600000003,
+          "update_s": 101.39284920000017,
+          "inclusive_s": 110.03045580000017,
+          "full_count": 4,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 22,
+            "pure_lookup": 4,
+            "cert_freeze": 8
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1531.1831999999958,
+              "proof_rel": "proofs/synth_64_freeze_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1599.7667999999976,
+              "proof_rel": "proofs/synth_64_freeze_v02_light_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1489.3069000000032,
+              "proof_rel": "proofs/synth_64_freeze_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+              "step_ms": 8418.962800000008,
+              "proof_rel": "proofs/synth_64_freeze_v04_pure_lookup.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1570.5259000000078,
+              "proof_rel": "proofs/synth_64_freeze_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4247.542699999998,
+              "proof_rel": "proofs/synth_64_freeze_v06_cert_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1523.751200000006,
+              "proof_rel": "proofs/synth_64_freeze_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1615.2492999999959,
+              "proof_rel": "proofs/synth_64_freeze_v08_light_freeze.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4248.254099999991,
+              "proof_rel": "proofs/synth_64_freeze_v09_cert_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1502.8203000000067,
+              "proof_rel": "proofs/synth_64_freeze_v10_light_freeze.json"
+            },
+            {
+              "ver": 11,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4162.222900000001,
+              "proof_rel": "proofs/synth_64_freeze_v11_cert_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 3923.7344000000085,
+              "proof_rel": "proofs/synth_64_freeze_v12_cert_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1513.7262999999948,
+              "proof_rel": "proofs/synth_64_freeze_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1557.2000000000116,
+              "proof_rel": "proofs/synth_64_freeze_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4342.338900000017,
+              "proof_rel": "proofs/synth_64_freeze_v15_cert_freeze.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 3971.5353999999934,
+              "proof_rel": "proofs/synth_64_freeze_v16_cert_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1529.854800000001,
+              "proof_rel": "proofs/synth_64_freeze_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1598.9962999999989,
+              "proof_rel": "proofs/synth_64_freeze_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1530.6971000000049,
+              "proof_rel": "proofs/synth_64_freeze_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+              "step_ms": 8707.615300000005,
+              "proof_rel": "proofs/synth_64_freeze_v20_pure_lookup.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4100.833300000013,
+              "proof_rel": "proofs/synth_64_freeze_v21_cert_freeze.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1619.905300000013,
+              "proof_rel": "proofs/synth_64_freeze_v22_light_freeze.json"
+            },
+            {
+              "ver": 23,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1537.108500000002,
+              "proof_rel": "proofs/synth_64_freeze_v23_light_freeze.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1558.8914000000077,
+              "proof_rel": "proofs/synth_64_freeze_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4385.229800000001,
+              "proof_rel": "proofs/synth_64_freeze_v25_cert_freeze.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1550.130800000028,
+              "proof_rel": "proofs/synth_64_freeze_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1546.389200000005,
+              "proof_rel": "proofs/synth_64_freeze_v27_light_freeze.json"
+            },
+            {
+              "ver": 28,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1630.2802000000083,
+              "proof_rel": "proofs/synth_64_freeze_v28_light_freeze.json"
+            },
+            {
+              "ver": 29,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+              "step_ms": 8607.394700000004,
+              "proof_rel": "proofs/synth_64_freeze_v29_pure_lookup.json"
+            },
+            {
+              "ver": 30,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1497.738799999992,
+              "proof_rel": "proofs/synth_64_freeze_v30_light_freeze.json"
+            },
+            {
+              "ver": 31,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1513.7992000000086,
+              "proof_rel": "proofs/synth_64_freeze_v31_light_freeze.json"
+            },
+            {
+              "ver": 32,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+              "step_ms": 8251.22480000001,
+              "proof_rel": "proofs/synth_64_freeze_v32_pure_lookup.json"
+            },
+            {
+              "ver": 33,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1450.4427999999898,
+              "proof_rel": "proofs/synth_64_freeze_v33_light_freeze.json"
+            },
+            {
+              "ver": 34,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1558.195800000045,
+              "proof_rel": "proofs/synth_64_freeze_v34_light_freeze.json"
+            }
+          ]
+        },
+        "lock": {
+          "arch": "lock",
+          "init_s": 9.772203399999999,
+          "update_s": 127.59851200000007,
+          "inclusive_s": 137.37071540000008,
+          "full_count": 3,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "strong": 23,
+            "cert": 8,
+            "ckpt_lookup": 3
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1773.934799999959,
+              "proof_rel": "proofs/synth_64_lock_v01_strong.json"
+            },
+            {
+              "ver": 2,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1838.6154000000097,
+              "proof_rel": "proofs/synth_64_lock_v02_strong.json"
+            },
+            {
+              "ver": 3,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1807.6145000000251,
+              "proof_rel": "proofs/synth_64_lock_v03_strong.json"
+            },
+            {
+              "ver": 4,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1941.5347000000183,
+              "proof_rel": "proofs/synth_64_lock_v04_strong.json"
+            },
+            {
+              "ver": 5,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1834.9529000000039,
+              "proof_rel": "proofs/synth_64_lock_v05_strong.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6807.825499999977,
+              "proof_rel": "proofs/synth_64_lock_v06_cert.json"
+            },
+            {
+              "ver": 7,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1874.7328999999736,
+              "proof_rel": "proofs/synth_64_lock_v07_strong.json"
+            },
+            {
+              "ver": 8,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1858.535600000032,
+              "proof_rel": "proofs/synth_64_lock_v08_strong.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 7070.275699999998,
+              "proof_rel": "proofs/synth_64_lock_v09_cert.json"
+            },
+            {
+              "ver": 10,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1983.1900000000314,
+              "proof_rel": "proofs/synth_64_lock_v10_strong.json"
+            },
+            {
+              "ver": 11,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6788.404699999985,
+              "proof_rel": "proofs/synth_64_lock_v11_cert.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6577.201500000025,
+              "proof_rel": "proofs/synth_64_lock_v12_cert.json"
+            },
+            {
+              "ver": 13,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1791.8778999999922,
+              "proof_rel": "proofs/synth_64_lock_v13_strong.json"
+            },
+            {
+              "ver": 14,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1844.7617000000319,
+              "proof_rel": "proofs/synth_64_lock_v14_strong.json"
+            },
+            {
+              "ver": 15,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6790.024800000014,
+              "proof_rel": "proofs/synth_64_lock_v15_cert.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6385.783800000005,
+              "proof_rel": "proofs/synth_64_lock_v16_cert.json"
+            },
+            {
+              "ver": 17,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1838.1144000000204,
+              "proof_rel": "proofs/synth_64_lock_v17_strong.json"
+            },
+            {
+              "ver": 18,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1811.7699000000139,
+              "proof_rel": "proofs/synth_64_lock_v18_strong.json"
+            },
+            {
+              "ver": 19,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1853.664700000023,
+              "proof_rel": "proofs/synth_64_lock_v19_strong.json"
+            },
+            {
+              "ver": 20,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 9980.370199999976,
+              "proof_rel": "proofs/synth_64_lock_v20_ckpt_lookup.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6517.329099999974,
+              "proof_rel": "proofs/synth_64_lock_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1794.1107000000193,
+              "proof_rel": "proofs/synth_64_lock_v22_strong.json"
+            },
+            {
+              "ver": 23,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1949.937499999971,
+              "proof_rel": "proofs/synth_64_lock_v23_strong.json"
+            },
+            {
+              "ver": 24,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1816.1147000000055,
+              "proof_rel": "proofs/synth_64_lock_v24_strong.json"
+            },
+            {
+              "ver": 25,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6955.517500000016,
+              "proof_rel": "proofs/synth_64_lock_v25_cert.json"
+            },
+            {
+              "ver": 26,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1870.2215999999898,
+              "proof_rel": "proofs/synth_64_lock_v26_strong.json"
+            },
+            {
+              "ver": 27,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1792.2625000000116,
+              "proof_rel": "proofs/synth_64_lock_v27_strong.json"
+            },
+            {
+              "ver": 28,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1831.3266000000003,
+              "proof_rel": "proofs/synth_64_lock_v28_strong.json"
+            },
+            {
+              "ver": 29,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10433.392400000012,
+              "proof_rel": "proofs/synth_64_lock_v29_ckpt_lookup.json"
+            },
+            {
+              "ver": 30,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1984.6928999999946,
+              "proof_rel": "proofs/synth_64_lock_v30_strong.json"
+            },
+            {
+              "ver": 31,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1947.6699999999837,
+              "proof_rel": "proofs/synth_64_lock_v31_strong.json"
+            },
+            {
+              "ver": 32,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10589.885100000014,
+              "proof_rel": "proofs/synth_64_lock_v32_ckpt_lookup.json"
+            },
+            {
+              "ver": 33,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1814.9267999999574,
+              "proof_rel": "proofs/synth_64_lock_v33_strong.json"
+            },
+            {
+              "ver": 34,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1847.939000000013,
+              "proof_rel": "proofs/synth_64_lock_v34_strong.json"
+            }
+          ]
+        },
+        "hybrid_fl": {
+          "arch": "hybrid_fl",
+          "init_s": 10.144152799999981,
+          "update_s": 120.73042839999998,
+          "inclusive_s": 130.87458119999997,
+          "full_count": 3,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 22,
+            "strong": 1,
+            "cert": 8,
+            "ckpt_lookup": 3
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1593.7850999999791,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1605.5533000000287,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v02_light_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1578.7872999999672,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N64_Q2_k4",
+              "step_ms": 1812.023899999971,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v04_strong.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1529.4913999999408,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6821.455199999968,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v06_cert.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1470.2717000000412,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1528.846900000004,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v08_light_freeze.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6717.46649999998,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v09_cert.json"
+            },
+            {
+              "ver": 10,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1543.9753999999957,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v10_light_freeze.json"
+            },
+            {
+              "ver": 11,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 7059.440900000045,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v11_cert.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6735.300900000031,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v12_cert.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1504.3124999999418,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1596.5033000000403,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 7426.630299999961,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v15_cert.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6792.335800000001,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v16_cert.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1518.5284000000102,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1521.2025999999605,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1522.9623999999603,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10067.953899999964,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v20_ckpt_lookup.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6576.025699999998,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1503.4955999999656,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v22_light_freeze.json"
+            },
+            {
+              "ver": 23,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1569.15690000006,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v23_light_freeze.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1526.9558000000543,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6773.072700000077,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v25_cert.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1514.544899999979,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1562.209899999958,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v27_light_freeze.json"
+            },
+            {
+              "ver": 28,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1515.7491000000737,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v28_light_freeze.json"
+            },
+            {
+              "ver": 29,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10062.099800000025,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v29_ckpt_lookup.json"
+            },
+            {
+              "ver": 30,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1542.1813000000548,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v30_light_freeze.json"
+            },
+            {
+              "ver": 31,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1664.0284000000102,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v31_light_freeze.json"
+            },
+            {
+              "ver": 32,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 9941.792499999981,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v32_ckpt_lookup.json"
+            },
+            {
+              "ver": 33,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1492.1291999999667,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v33_light_freeze.json"
+            },
+            {
+              "ver": 34,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1540.1588999999803,
+              "proof_rel": "proofs/synth_64_hybrid_fl_v34_light_freeze.json"
+            }
+          ]
+        },
+        "adaptive_fl": {
+          "arch": "adaptive_fl",
+          "init_s": 8.15414399999997,
+          "update_s": 110.88661970000004,
+          "inclusive_s": 119.04076370000001,
+          "full_count": 4,
+          "upgrades": 1,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 22,
+            "pure_lookup": 1,
+            "cert_freeze": 6,
+            "ckpt_lookup": 3,
+            "cert": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1497.6399000000092,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1504.2175999999745,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v02_light_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1543.3996999999508,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N64_Q2_b2_K12",
+              "step_ms": 8139.068100000033,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v04_pure_lookup.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1490.9579999999842,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4241.300600000075,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v06_cert_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1530.411599999934,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1708.1288000000059,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v08_light_freeze.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4378.471799999999,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v09_cert_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1543.7954000000027,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v10_light_freeze.json"
+            },
+            {
+              "ver": 11,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4532.3445000000065,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v11_cert_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4131.503399999929,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v12_cert_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1462.6461000000127,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1503.0125000000116,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 4392.511599999969,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v15_cert_freeze.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N64_Q2_k2_b2",
+              "step_ms": 3920.1000999999233,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v16_cert_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1463.3330000000424,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1484.599899999972,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1577.691400000127,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10207.138600000006,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v20_ckpt_lookup.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6533.677800000121,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1486.5232999999425,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v22_light_freeze.json"
+            },
+            {
+              "ver": 23,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1610.946600000083,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v23_light_freeze.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1506.4646000000066,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N64_Q2_k2_b2",
+              "step_ms": 6884.529800000018,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v25_cert.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1495.2112999999663,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1561.9586999999592,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v27_light_freeze.json"
+            },
+            {
+              "ver": 28,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1496.1209999999264,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v28_light_freeze.json"
+            },
+            {
+              "ver": 29,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 10087.555699999968,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v29_ckpt_lookup.json"
+            },
+            {
+              "ver": 30,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1474.0986999999732,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v30_light_freeze.json"
+            },
+            {
+              "ver": 31,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1536.7554000000237,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v31_light_freeze.json"
+            },
+            {
+              "ver": 32,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N64_Q2_b2_K12",
+              "step_ms": 9935.215800000005,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v32_ckpt_lookup.json"
+            },
+            {
+              "ver": 33,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1486.8963000000804,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v33_light_freeze.json"
+            },
+            {
+              "ver": 34,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N64_Q2_k4",
+              "step_ms": 1538.3920999999973,
+              "proof_rel": "proofs/synth_64_adaptive_fl_v34_light_freeze.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "workload": "synth_128_k1",
+      "N": 128,
+      "update_steps": 32,
+      "projection_mode": "strict_fail_closed",
+      "u_v": 0,
+      "freeze_update_s": 235.36794020000087,
+      "lock_update_s": 153.44220490000035,
+      "hybrid_fl_update_s": 140.53425170000003,
+      "adaptive_fl_update_s": 165.8117770999989,
+      "freeze_inclusive_s": 249.12602670000098,
+      "lock_inclusive_s": 175.1529981000002,
+      "hybrid_fl_inclusive_s": 161.96240519999992,
+      "adaptive_fl_inclusive_s": 178.63182099999884,
+      "hybrid_vs_lock_update_speedup": 1.0918491616375137,
+      "hybrid_vs_freeze_update_speedup": 1.6748083641733358,
+      "adaptive_vs_freeze_update_speedup": 1.4194886775627136,
+      "adaptive_vs_lock_update_speedup": 0.9253999178083797,
+      "adaptive_vs_freeze_inc_speedup": 1.3946340876187038,
+      "runs": {
+        "freeze": {
+          "arch": "freeze",
+          "init_s": 13.758086500000092,
+          "update_s": 235.36794020000087,
+          "inclusive_s": 249.12602670000098,
+          "full_count": 14,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert_freeze": 5,
+            "pure_lookup": 14
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1565.76660000009,
+              "proof_rel": "proofs/synth_128_k1_freeze_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4513.7982000000775,
+              "proof_rel": "proofs/synth_128_k1_freeze_v02_cert_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13066.106900000013,
+              "proof_rel": "proofs/synth_128_k1_freeze_v03_pure_lookup.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1629.6196000002092,
+              "proof_rel": "proofs/synth_128_k1_freeze_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13156.658399999957,
+              "proof_rel": "proofs/synth_128_k1_freeze_v05_pure_lookup.json"
+            },
+            {
+              "ver": 6,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1611.2919000000693,
+              "proof_rel": "proofs/synth_128_k1_freeze_v06_light_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1667.3861000000034,
+              "proof_rel": "proofs/synth_128_k1_freeze_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13119.294599999906,
+              "proof_rel": "proofs/synth_128_k1_freeze_v08_pure_lookup.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4272.0569000002,
+              "proof_rel": "proofs/synth_128_k1_freeze_v09_cert_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13324.327300000004,
+              "proof_rel": "proofs/synth_128_k1_freeze_v10_pure_lookup.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1682.3125999999465,
+              "proof_rel": "proofs/synth_128_k1_freeze_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1757.8249000001233,
+              "proof_rel": "proofs/synth_128_k1_freeze_v12_light_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 14857.223100000178,
+              "proof_rel": "proofs/synth_128_k1_freeze_v13_pure_lookup.json"
+            },
+            {
+              "ver": 14,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13909.748000000021,
+              "proof_rel": "proofs/synth_128_k1_freeze_v14_pure_lookup.json"
+            },
+            {
+              "ver": 15,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13574.46620000014,
+              "proof_rel": "proofs/synth_128_k1_freeze_v15_pure_lookup.json"
+            },
+            {
+              "ver": 16,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1644.832100000116,
+              "proof_rel": "proofs/synth_128_k1_freeze_v16_light_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4740.1973,
+              "proof_rel": "proofs/synth_128_k1_freeze_v17_cert_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13534.795000000042,
+              "proof_rel": "proofs/synth_128_k1_freeze_v18_pure_lookup.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1641.9509000000544,
+              "proof_rel": "proofs/synth_128_k1_freeze_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13809.234000000055,
+              "proof_rel": "proofs/synth_128_k1_freeze_v20_pure_lookup.json"
+            },
+            {
+              "ver": 21,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1615.8153999999631,
+              "proof_rel": "proofs/synth_128_k1_freeze_v21_light_freeze.json"
+            },
+            {
+              "ver": 22,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4603.027400000021,
+              "proof_rel": "proofs/synth_128_k1_freeze_v22_cert_freeze.json"
+            },
+            {
+              "ver": 23,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13477.694099999848,
+              "proof_rel": "proofs/synth_128_k1_freeze_v23_pure_lookup.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1735.731699999771,
+              "proof_rel": "proofs/synth_128_k1_freeze_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13819.449299999862,
+              "proof_rel": "proofs/synth_128_k1_freeze_v25_pure_lookup.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1643.3147000001045,
+              "proof_rel": "proofs/synth_128_k1_freeze_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13905.995200000005,
+              "proof_rel": "proofs/synth_128_k1_freeze_v27_pure_lookup.json"
+            },
+            {
+              "ver": 28,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13689.475399999996,
+              "proof_rel": "proofs/synth_128_k1_freeze_v28_pure_lookup.json"
+            },
+            {
+              "ver": 29,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1719.7748000000138,
+              "proof_rel": "proofs/synth_128_k1_freeze_v29_light_freeze.json"
+            },
+            {
+              "ver": 30,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 14172.451000000117,
+              "proof_rel": "proofs/synth_128_k1_freeze_v30_pure_lookup.json"
+            },
+            {
+              "ver": 31,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4293.519799999893,
+              "proof_rel": "proofs/synth_128_k1_freeze_v31_cert_freeze.json"
+            },
+            {
+              "ver": 32,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1612.8008000000846,
+              "proof_rel": "proofs/synth_128_k1_freeze_v32_light_freeze.json"
+            }
+          ]
+        },
+        "lock": {
+          "arch": "lock",
+          "init_s": 21.71079319999984,
+          "update_s": 153.44220490000035,
+          "inclusive_s": 175.1529981000002,
+          "full_count": 2,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "strong": 25,
+            "cert": 5,
+            "ckpt_lookup": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2420.3765999999596,
+              "proof_rel": "proofs/synth_128_k1_lock_v01_strong.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9281.43459999992,
+              "proof_rel": "proofs/synth_128_k1_lock_v02_cert.json"
+            },
+            {
+              "ver": 3,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2508.9418000000296,
+              "proof_rel": "proofs/synth_128_k1_lock_v03_strong.json"
+            },
+            {
+              "ver": 4,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2521.3803999999072,
+              "proof_rel": "proofs/synth_128_k1_lock_v04_strong.json"
+            },
+            {
+              "ver": 5,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2577.3077000001213,
+              "proof_rel": "proofs/synth_128_k1_lock_v05_strong.json"
+            },
+            {
+              "ver": 6,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2560.298000000068,
+              "proof_rel": "proofs/synth_128_k1_lock_v06_strong.json"
+            },
+            {
+              "ver": 7,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2527.781600000104,
+              "proof_rel": "proofs/synth_128_k1_lock_v07_strong.json"
+            },
+            {
+              "ver": 8,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2571.6975000000093,
+              "proof_rel": "proofs/synth_128_k1_lock_v08_strong.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9200.623299999861,
+              "proof_rel": "proofs/synth_128_k1_lock_v09_cert.json"
+            },
+            {
+              "ver": 10,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2465.780800000066,
+              "proof_rel": "proofs/synth_128_k1_lock_v10_strong.json"
+            },
+            {
+              "ver": 11,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2548.0003999999026,
+              "proof_rel": "proofs/synth_128_k1_lock_v11_strong.json"
+            },
+            {
+              "ver": 12,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2624.913899999927,
+              "proof_rel": "proofs/synth_128_k1_lock_v12_strong.json"
+            },
+            {
+              "ver": 13,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2560.530700000236,
+              "proof_rel": "proofs/synth_128_k1_lock_v13_strong.json"
+            },
+            {
+              "ver": 14,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21803.418799999985,
+              "proof_rel": "proofs/synth_128_k1_lock_v14_ckpt_lookup.json"
+            },
+            {
+              "ver": 15,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2397.1408999999985,
+              "proof_rel": "proofs/synth_128_k1_lock_v15_strong.json"
+            },
+            {
+              "ver": 16,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2614.057700000005,
+              "proof_rel": "proofs/synth_128_k1_lock_v16_strong.json"
+            },
+            {
+              "ver": 17,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9128.674600000144,
+              "proof_rel": "proofs/synth_128_k1_lock_v17_cert.json"
+            },
+            {
+              "ver": 18,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2507.136300000013,
+              "proof_rel": "proofs/synth_128_k1_lock_v18_strong.json"
+            },
+            {
+              "ver": 19,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2516.420599999954,
+              "proof_rel": "proofs/synth_128_k1_lock_v19_strong.json"
+            },
+            {
+              "ver": 20,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2577.8801000000676,
+              "proof_rel": "proofs/synth_128_k1_lock_v20_strong.json"
+            },
+            {
+              "ver": 21,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2633.03190000006,
+              "proof_rel": "proofs/synth_128_k1_lock_v21_strong.json"
+            },
+            {
+              "ver": 22,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9461.126499999897,
+              "proof_rel": "proofs/synth_128_k1_lock_v22_cert.json"
+            },
+            {
+              "ver": 23,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2585.035699999891,
+              "proof_rel": "proofs/synth_128_k1_lock_v23_strong.json"
+            },
+            {
+              "ver": 24,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2584.336900000111,
+              "proof_rel": "proofs/synth_128_k1_lock_v24_strong.json"
+            },
+            {
+              "ver": 25,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2624.649699999951,
+              "proof_rel": "proofs/synth_128_k1_lock_v25_strong.json"
+            },
+            {
+              "ver": 26,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2592.6012000000337,
+              "proof_rel": "proofs/synth_128_k1_lock_v26_strong.json"
+            },
+            {
+              "ver": 27,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21825.365899999975,
+              "proof_rel": "proofs/synth_128_k1_lock_v27_ckpt_lookup.json"
+            },
+            {
+              "ver": 28,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2446.646400000085,
+              "proof_rel": "proofs/synth_128_k1_lock_v28_strong.json"
+            },
+            {
+              "ver": 29,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2537.0845999999437,
+              "proof_rel": "proofs/synth_128_k1_lock_v29_strong.json"
+            },
+            {
+              "ver": 30,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2560.8918999999296,
+              "proof_rel": "proofs/synth_128_k1_lock_v30_strong.json"
+            },
+            {
+              "ver": 31,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9206.530600000056,
+              "proof_rel": "proofs/synth_128_k1_lock_v31_cert.json"
+            },
+            {
+              "ver": 32,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2471.107300000149,
+              "proof_rel": "proofs/synth_128_k1_lock_v32_strong.json"
+            }
+          ]
+        },
+        "hybrid_fl": {
+          "arch": "hybrid_fl",
+          "init_s": 21.428153499999897,
+          "update_s": 140.53425170000003,
+          "inclusive_s": 161.96240519999992,
+          "full_count": 2,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert": 5,
+            "strong": 12,
+            "ckpt_lookup": 2
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1642.9576999999117,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9000.84420000005,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v02_cert.json"
+            },
+            {
+              "ver": 3,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2469.2156999999424,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v03_strong.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1729.9019000000553,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2614.6673999999184,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v05_strong.json"
+            },
+            {
+              "ver": 6,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1733.2986999999266,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v06_light_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1732.893600000185,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2718.933600000106,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v08_strong.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9189.735700000077,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v09_cert.json"
+            },
+            {
+              "ver": 10,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2535.723999999929,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v10_strong.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1787.4893000000156,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1704.329800000065,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v12_light_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2673.8435999999056,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v13_strong.json"
+            },
+            {
+              "ver": 14,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 20758.022200000123,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v14_ckpt_lookup.json"
+            },
+            {
+              "ver": 15,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2391.6354000001447,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v15_strong.json"
+            },
+            {
+              "ver": 16,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1827.5738999999594,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v16_light_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9020.947400000063,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v17_cert.json"
+            },
+            {
+              "ver": 18,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2396.686599999899,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v18_strong.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1869.108200000017,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2516.007999999798,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v20_strong.json"
+            },
+            {
+              "ver": 21,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1674.2712999999058,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v21_light_freeze.json"
+            },
+            {
+              "ver": 22,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9177.91569999978,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v22_cert.json"
+            },
+            {
+              "ver": 23,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2391.4470999999903,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v23_strong.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1675.3276999997906,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2676.2079999998678,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v25_strong.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1690.1275000004098,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 20839.869799999986,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v27_ckpt_lookup.json"
+            },
+            {
+              "ver": 28,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2385.3578000001144,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v28_strong.json"
+            },
+            {
+              "ver": 29,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1782.3390000001527,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v29_light_freeze.json"
+            },
+            {
+              "ver": 30,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2643.3594999997877,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v30_strong.json"
+            },
+            {
+              "ver": 31,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9598.856099999975,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v31_cert.json"
+            },
+            {
+              "ver": 32,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1685.3553000001702,
+              "proof_rel": "proofs/synth_128_k1_hybrid_fl_v32_light_freeze.json"
+            }
+          ]
+        },
+        "adaptive_fl": {
+          "arch": "adaptive_fl",
+          "init_s": 12.82004389999993,
+          "update_s": 165.8117770999989,
+          "inclusive_s": 178.63182099999884,
+          "full_count": 4,
+          "upgrades": 1,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert_freeze": 1,
+            "pure_lookup": 1,
+            "ckpt_lookup": 3,
+            "strong": 10,
+            "cert": 4
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1547.0807999998797,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4451.938099999912,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v02_cert_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 12784.062199999811,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v03_pure_lookup.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1616.4844999997877,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 20971.007800000254,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v05_ckpt_lookup.json"
+            },
+            {
+              "ver": 6,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1627.5141000000294,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v06_light_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1724.5006999995094,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2575.4168000000063,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v08_strong.json"
+            },
+            {
+              "ver": 9,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 8959.922299999977,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v09_cert.json"
+            },
+            {
+              "ver": 10,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2423.901099999668,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v10_strong.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1750.3268999997526,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1698.4746000000741,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v12_light_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2726.0503000000026,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v13_strong.json"
+            },
+            {
+              "ver": 14,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 20642.7705000001,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v14_ckpt_lookup.json"
+            },
+            {
+              "ver": 15,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2556.8636000002734,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v15_strong.json"
+            },
+            {
+              "ver": 16,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1907.9554000000935,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v16_light_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9153.318700000178,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v17_cert.json"
+            },
+            {
+              "ver": 18,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2498.593599999789,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v18_strong.json"
+            },
+            {
+              "ver": 19,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1884.8637999999337,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v19_light_freeze.json"
+            },
+            {
+              "ver": 20,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2730.8271999999415,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v20_strong.json"
+            },
+            {
+              "ver": 21,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1707.2693000000436,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v21_light_freeze.json"
+            },
+            {
+              "ver": 22,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9325.68700000015,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v22_cert.json"
+            },
+            {
+              "ver": 23,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2694.717599999858,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v23_strong.json"
+            },
+            {
+              "ver": 24,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1691.974400000181,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v24_light_freeze.json"
+            },
+            {
+              "ver": 25,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2759.567599999951,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v25_strong.json"
+            },
+            {
+              "ver": 26,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1818.6989999995567,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v26_light_freeze.json"
+            },
+            {
+              "ver": 27,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21554.947899999795,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v27_ckpt_lookup.json"
+            },
+            {
+              "ver": 28,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2417.9933000002056,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v28_strong.json"
+            },
+            {
+              "ver": 29,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1792.3577000002842,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v29_light_freeze.json"
+            },
+            {
+              "ver": 30,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2798.9942000000738,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v30_strong.json"
+            },
+            {
+              "ver": 31,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9325.982500000158,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v31_cert.json"
+            },
+            {
+              "ver": 32,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1691.713599999668,
+              "proof_rel": "proofs/synth_128_k1_adaptive_fl_v32_light_freeze.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "workload": "synth_128_k6",
+      "N": 128,
+      "update_steps": 22,
+      "projection_mode": "strict_fail_closed",
+      "u_v": 0,
+      "freeze_update_s": 97.25787389999954,
+      "lock_update_s": 163.70048879999993,
+      "hybrid_fl_update_s": 152.04658980000042,
+      "adaptive_fl_update_s": 110.97466359999939,
+      "freeze_inclusive_s": 110.45737159999949,
+      "lock_inclusive_s": 185.40945549999992,
+      "hybrid_fl_inclusive_s": 173.57440990000032,
+      "adaptive_fl_inclusive_s": 124.17467559999973,
+      "hybrid_vs_lock_update_speedup": 1.0766468949769203,
+      "hybrid_vs_freeze_update_speedup": 0.6396583706871094,
+      "adaptive_vs_freeze_update_speedup": 0.876397104933419,
+      "adaptive_vs_lock_update_speedup": 1.4751158822165678,
+      "adaptive_vs_freeze_inc_speedup": 0.8895321937929809,
+      "runs": {
+        "freeze": {
+          "arch": "freeze",
+          "init_s": 13.199497699999949,
+          "update_s": 97.25787389999954,
+          "inclusive_s": 110.45737159999949,
+          "full_count": 4,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert_freeze": 5,
+            "pure_lookup": 4
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1619.9226999999955,
+              "proof_rel": "proofs/synth_128_k6_freeze_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4605.7349000000395,
+              "proof_rel": "proofs/synth_128_k6_freeze_v02_cert_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1660.3915999999736,
+              "proof_rel": "proofs/synth_128_k6_freeze_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1694.494399999734,
+              "proof_rel": "proofs/synth_128_k6_freeze_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1744.659800000256,
+              "proof_rel": "proofs/synth_128_k6_freeze_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4681.789899999974,
+              "proof_rel": "proofs/synth_128_k6_freeze_v06_cert_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1598.0528000001796,
+              "proof_rel": "proofs/synth_128_k6_freeze_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13518.242100000149,
+              "proof_rel": "proofs/synth_128_k6_freeze_v08_pure_lookup.json"
+            },
+            {
+              "ver": 9,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1685.3656999999657,
+              "proof_rel": "proofs/synth_128_k6_freeze_v09_light_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 12994.028300000122,
+              "proof_rel": "proofs/synth_128_k6_freeze_v10_pure_lookup.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1894.3180999998003,
+              "proof_rel": "proofs/synth_128_k6_freeze_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4711.3898000000045,
+              "proof_rel": "proofs/synth_128_k6_freeze_v12_cert_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1608.7635000001173,
+              "proof_rel": "proofs/synth_128_k6_freeze_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1620.717500000028,
+              "proof_rel": "proofs/synth_128_k6_freeze_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13027.046499999939,
+              "proof_rel": "proofs/synth_128_k6_freeze_v15_pure_lookup.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4157.755299999844,
+              "proof_rel": "proofs/synth_128_k6_freeze_v16_cert_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1643.9475000000093,
+              "proof_rel": "proofs/synth_128_k6_freeze_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1697.9826999998186,
+              "proof_rel": "proofs/synth_128_k6_freeze_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13220.69989999989,
+              "proof_rel": "proofs/synth_128_k6_freeze_v19_pure_lookup.json"
+            },
+            {
+              "ver": 20,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1667.5437000000384,
+              "proof_rel": "proofs/synth_128_k6_freeze_v20_light_freeze.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4602.0748999998905,
+              "proof_rel": "proofs/synth_128_k6_freeze_v21_cert_freeze.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1602.9522999997716,
+              "proof_rel": "proofs/synth_128_k6_freeze_v22_light_freeze.json"
+            }
+          ]
+        },
+        "lock": {
+          "arch": "lock",
+          "init_s": 21.70896669999999,
+          "update_s": 163.70048879999993,
+          "inclusive_s": 185.40945549999992,
+          "full_count": 4,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "strong": 13,
+            "cert": 5,
+            "ckpt_lookup": 4
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2512.3824999998324,
+              "proof_rel": "proofs/synth_128_k6_lock_v01_strong.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9581.421700000297,
+              "proof_rel": "proofs/synth_128_k6_lock_v02_cert.json"
+            },
+            {
+              "ver": 3,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2492.468700000085,
+              "proof_rel": "proofs/synth_128_k6_lock_v03_strong.json"
+            },
+            {
+              "ver": 4,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2561.238599999808,
+              "proof_rel": "proofs/synth_128_k6_lock_v04_strong.json"
+            },
+            {
+              "ver": 5,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2564.211599999806,
+              "proof_rel": "proofs/synth_128_k6_lock_v05_strong.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9279.34859999991,
+              "proof_rel": "proofs/synth_128_k6_lock_v06_cert.json"
+            },
+            {
+              "ver": 7,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2417.4159999999683,
+              "proof_rel": "proofs/synth_128_k6_lock_v07_strong.json"
+            },
+            {
+              "ver": 8,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21240.366200000048,
+              "proof_rel": "proofs/synth_128_k6_lock_v08_ckpt_lookup.json"
+            },
+            {
+              "ver": 9,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2381.3354000002146,
+              "proof_rel": "proofs/synth_128_k6_lock_v09_strong.json"
+            },
+            {
+              "ver": 10,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21526.595799999777,
+              "proof_rel": "proofs/synth_128_k6_lock_v10_ckpt_lookup.json"
+            },
+            {
+              "ver": 11,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2438.1725999999326,
+              "proof_rel": "proofs/synth_128_k6_lock_v11_strong.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9193.99329999974,
+              "proof_rel": "proofs/synth_128_k6_lock_v12_cert.json"
+            },
+            {
+              "ver": 13,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2362.679199999897,
+              "proof_rel": "proofs/synth_128_k6_lock_v13_strong.json"
+            },
+            {
+              "ver": 14,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2392.3193999999203,
+              "proof_rel": "proofs/synth_128_k6_lock_v14_strong.json"
+            },
+            {
+              "ver": 15,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 20777.739300000016,
+              "proof_rel": "proofs/synth_128_k6_lock_v15_ckpt_lookup.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9125.468200000236,
+              "proof_rel": "proofs/synth_128_k6_lock_v16_cert.json"
+            },
+            {
+              "ver": 17,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2503.2007999999914,
+              "proof_rel": "proofs/synth_128_k6_lock_v17_strong.json"
+            },
+            {
+              "ver": 18,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2489.5742999999784,
+              "proof_rel": "proofs/synth_128_k6_lock_v18_strong.json"
+            },
+            {
+              "ver": 19,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21750.51360000018,
+              "proof_rel": "proofs/synth_128_k6_lock_v19_ckpt_lookup.json"
+            },
+            {
+              "ver": 20,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2477.1092999998946,
+              "proof_rel": "proofs/synth_128_k6_lock_v20_strong.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9163.436100000283,
+              "proof_rel": "proofs/synth_128_k6_lock_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "strong",
+              "circuit": "fw_delta_light_strong_N128_Q2_k4",
+              "step_ms": 2469.497600000119,
+              "proof_rel": "proofs/synth_128_k6_lock_v22_strong.json"
+            }
+          ]
+        },
+        "hybrid_fl": {
+          "arch": "hybrid_fl",
+          "init_s": 21.527820099999897,
+          "update_s": 152.04658980000042,
+          "inclusive_s": 173.57440990000032,
+          "full_count": 4,
+          "upgrades": 0,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert": 5,
+            "ckpt_lookup": 4
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1655.7593999998644,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9108.61810000008,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v02_cert.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1661.2713000001386,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1688.6020999997854,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1760.5216000000946,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9160.42730000033,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v06_cert.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1622.0232000001706,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21255.96989999991,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v08_ckpt_lookup.json"
+            },
+            {
+              "ver": 9,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1654.7352999998257,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v09_light_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21393.597499999916,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v10_ckpt_lookup.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1551.316300000064,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9122.869699999923,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v12_cert.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1621.8564999999944,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1711.652099999832,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21257.054599999916,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v15_ckpt_lookup.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 8892.9748000002,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v16_cert.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1639.3695000002626,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1690.9001999998,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 21604.17730000033,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v19_ckpt_lookup.json"
+            },
+            {
+              "ver": 20,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1609.2081000001635,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v20_light_freeze.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 8807.152299999958,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1576.5326999998651,
+              "proof_rel": "proofs/synth_128_k6_hybrid_fl_v22_light_freeze.json"
+            }
+          ]
+        },
+        "adaptive_fl": {
+          "arch": "adaptive_fl",
+          "init_s": 13.200012000000337,
+          "update_s": 110.97466359999939,
+          "inclusive_s": 124.17467559999973,
+          "full_count": 4,
+          "upgrades": 1,
+          "downgrades": 0,
+          "mode_counts": {
+            "light_freeze": 13,
+            "cert_freeze": 4,
+            "pure_lookup": 3,
+            "ckpt_lookup": 1,
+            "cert": 1
+          },
+          "steps": [
+            {
+              "ver": 1,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1577.5202000001445,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v01_light_freeze.json"
+            },
+            {
+              "ver": 2,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4542.339800000191,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v02_cert_freeze.json"
+            },
+            {
+              "ver": 3,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1555.3375000001397,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v03_light_freeze.json"
+            },
+            {
+              "ver": 4,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1730.505800000159,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v04_light_freeze.json"
+            },
+            {
+              "ver": 5,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1681.276099999668,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v05_light_freeze.json"
+            },
+            {
+              "ver": 6,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4493.251800000202,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v06_cert_freeze.json"
+            },
+            {
+              "ver": 7,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1610.8200000000652,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v07_light_freeze.json"
+            },
+            {
+              "ver": 8,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 12966.144899999723,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v08_pure_lookup.json"
+            },
+            {
+              "ver": 9,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1587.1589999997523,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v09_light_freeze.json"
+            },
+            {
+              "ver": 10,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13099.128999999957,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v10_pure_lookup.json"
+            },
+            {
+              "ver": 11,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1632.4790999998804,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v11_light_freeze.json"
+            },
+            {
+              "ver": 12,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4868.912099999841,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v12_cert_freeze.json"
+            },
+            {
+              "ver": 13,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1607.5833999998868,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v13_light_freeze.json"
+            },
+            {
+              "ver": 14,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1735.9250000000466,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v14_light_freeze.json"
+            },
+            {
+              "ver": 15,
+              "mode": "pure_lookup",
+              "circuit": "fw_full_pure_lookup_N128_Q2_b2_K28",
+              "step_ms": 13467.836399999913,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v15_pure_lookup.json"
+            },
+            {
+              "ver": 16,
+              "mode": "cert_freeze",
+              "circuit": "fw_delta_cert_freeze_N128_Q2_k2_b2",
+              "step_ms": 4457.5494000001345,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v16_cert_freeze.json"
+            },
+            {
+              "ver": 17,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1728.4539000000805,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v17_light_freeze.json"
+            },
+            {
+              "ver": 18,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1718.8628000000026,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v18_light_freeze.json"
+            },
+            {
+              "ver": 19,
+              "mode": "ckpt_lookup",
+              "circuit": "fw_full_ckpt_lookup_N128_Q2_b2_K28",
+              "step_ms": 22201.171399999876,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v19_ckpt_lookup.json"
+            },
+            {
+              "ver": 20,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1656.1538000002038,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v20_light_freeze.json"
+            },
+            {
+              "ver": 21,
+              "mode": "cert",
+              "circuit": "fw_delta_cert_N128_Q2_k2_b2",
+              "step_ms": 9431.366699999664,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v21_cert.json"
+            },
+            {
+              "ver": 22,
+              "mode": "light_freeze",
+              "circuit": "fw_delta_light_freeze_N128_Q2_k4",
+              "step_ms": 1624.8854999998584,
+              "proof_rel": "proofs/synth_128_k6_adaptive_fl_v22_light_freeze.json"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

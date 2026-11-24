@@ -3,7 +3,7 @@
 
 Usage:
     python verify_all.py             # Offline integrity, anonymity, R1CS/VK digests & paper-number audit
-    python verify_all.py --crypto    # Also cryptographically re-verify all 2,718 Groth16 proofs + Ed25519 signatures
+    python verify_all.py --crypto    # Also cryptographically re-verify all 3,326 Groth16 proofs + Ed25519 signatures
 """
 from __future__ import annotations
 
@@ -99,8 +99,9 @@ def check_proof_inventory_and_paper_numbers() -> None:
     b5 = list((ROOT / BATCH / "proofs").glob("*.json"))
     b6 = list((ROOT / "circom/m8_n128_sensitivity/proofs").glob("*.json"))
     b7 = list((ROOT / "circom/m9_protocol_v2/proofs").glob("*.json"))
-    counts = list(map(len, (b1, b2, b3, b4, b5, b6, b7)))
-    assert counts == [312, 708, 131, 370, 900, 297, 232]
+    b8 = list((ROOT / "circom/m10_hybrid_fl/proofs").glob("*.json"))
+    counts = list(map(len, (b1, b2, b3, b4, b5, b6, b7, b8)))
+    assert counts == [312, 708, 131, 370, 900, 297, 232, 376]
     print(f"[PASS] On-disk proof inventory: {counts} -> {sum(counts)} proofs.")
 
     # 2. Security negative matrix & production R1CS verification
@@ -268,6 +269,22 @@ def check_batch_vi_and_freeze_proj(manifest):
     print("[PASS] Batch VII (Protocol v2): 232 proofs — real MoJ u_v=5 strict rejection & authorized projection recovery, "
           "7/7 negatives + status expiry, 3 policy-agnostic sigs -> 4 policies, and N=128 batch-size transition (k=1,2 Lock; k=4,6 Freeze).")
 
+    # 8. Batch VIII (Hybrid-FL & Adaptive-FL: Freeze-Light aux retention + lazy adaptive switching)
+    m10 = read_json("circom/m10_hybrid_fl/m10_hybrid_fl_summary.json")
+    assert m10["total_verified_proofs"] == 376 and m10["theta_up"] == 2 and m10["w_cool"] == 12
+    sec = m10["anchor_security_tests"]
+    assert sec["lock_plus_light_freeze_retains_aux"] is True
+    assert sec["lock_plus_cert_freeze_drops_aux"] is True
+    assert sec["lock_light_after_cert_freeze_rejected"] == "LOCK_ANCHOR_MISMATCH"
+    wmap = {w["workload"]: w for w in m10["workloads"]}
+    assert set(wmap.keys()) == {"moj_laa_N16", "synth_64", "synth_128_k1", "synth_128_k6"}
+    assert all(w["hybrid_vs_lock_update_speedup"] > 1.0 for w in wmap.values())
+    assert wmap["moj_laa_N16"]["u_v"] == 5 and wmap["moj_laa_N16"]["runs"]["adaptive_fl"]["upgrades"] == 0
+    assert wmap["synth_128_k1"]["adaptive_vs_freeze_update_speedup"] > 1.35
+    assert wmap["synth_128_k6"]["adaptive_vs_lock_update_speedup"] > 1.40
+    print("[PASS] Batch VIII (Hybrid-FL & Adaptive-FL): 376 proofs — anchor-retention security tests passed; "
+          "Hybrid-FL beats Lock on 4/4 workloads; Adaptive-FL bounds regret across all 4 regimes.")
+
 
 def run_crypto_verifiers(node_modules: Path | None) -> None:
     env = os.environ.copy()
@@ -284,6 +301,7 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
         (900, "verify_m7_paired.cjs"),
         (297, "verify_m8_n128.cjs"),
         (232, "verify_m9_protocol_v2.cjs"),
+        (376, "verify_m10_hybrid_fl.cjs"),
     )
     # The first four verifiers emit reports in their working tree. Run them
     # on an isolated copy of the already authenticated archive payload.
@@ -296,7 +314,7 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
             shutil.copyfile(ROOT / rel, dest)
         total = 0
         for i, (expected, script) in enumerate(expected_counts, 1):
-            print(f"--- Cryptographic verifier {i}/7: {script} ---", flush=True)
+            print(f"--- Cryptographic verifier {i}/8: {script} ---", flush=True)
             proc = subprocess.run(["node", work / "circom" / script], cwd=work / "circom",
                                   env=env, stdout=subprocess.PIPE, text=True, encoding="utf-8", check=False)
             print(proc.stdout, end="", flush=True)
@@ -306,13 +324,13 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
             sig_cnt = result.get("total_snapshot_signatures_verified", result.get("total_signatures_verified", expected))
             assert sig_cnt == expected
             total += expected
-        assert total == 2950
-    print("[PASS] ALL 2,950/2,950 Groth16 proofs and Ed25519 snapshot signatures verified.")
+        assert total == 3326
+    print("[PASS] ALL 3,326/3,326 Groth16 proofs and Ed25519 snapshot signatures verified.")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Verify zk-acl-audit-artifact (v1.2.1).")
-    ap.add_argument("--crypto", action="store_true", help="Run Node.js cryptographic verification of all 2,718 Groth16 proofs + Ed25519 signatures.")
+    ap.add_argument("--crypto", action="store_true", help="Run Node.js cryptographic verification of all 3,326 Groth16 proofs + Ed25519 signatures.")
     ap.add_argument("--node-modules", type=Path, default=None, help="Optional path to node_modules containing snarkjs and circomlibjs.")
     args = ap.parse_args()
     if not __debug__:

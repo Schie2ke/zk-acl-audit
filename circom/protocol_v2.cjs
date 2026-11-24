@@ -246,6 +246,49 @@ function checkSignalsV2(mode, signals, input) {
   }
 }
 
+/**
+ * Advance verifier anchor state after checkEnvelopeV2 + checkSignalsV2 + Groth16 verify pass.
+ *
+ * Hybrid-FL Sound Anchor Rule (Theorem thm:hybrid-fl):
+ *   - Checkpoint/Lock + light_freeze  ==> RETAINS anchor.aux (Freeze-Light preserves J(C', S_Lock(C', L), P)!)
+ *   - Checkpoint/Lock + cert_freeze   ==> DROPS anchor.aux (downgrades to Pure/Freeze, since Freeze-Cert may cite unlocked DENYs)
+ *   - Checkpoint/Lock + light/strong  ==> RETAINS anchor.aux
+ *   - Checkpoint/Lock + cert          ==> UPDATES anchor.aux = new_aux_root
+ *   - pure_lookup                     ==> SETS Pure/Freeze anchor (no aux)
+ *   - ckpt_lookup                     ==> SETS Checkpoint/Lock anchor (aux = aux_root)
+ */
+function advanceAnchorV2(prevAnchor, mode, snapshot, input) {
+  const base = {
+    ver: String(snapshot.ver),
+    cfg: String(snapshot.cfg),
+    ts_unix_s: Number(snapshot.ts_unix_s),
+  };
+  if (mode === 'pure_lookup' || mode === 'cert_freeze') {
+    return base; // Pure/Freeze anchor (drops aux if downgrading from Lock)
+  }
+  if (mode === 'ckpt_lookup') {
+    const auxVal = Array.isArray(input.aux_root) ? input.aux_root[0] : input.aux_root;
+    assert(auxVal, 'ckpt_lookup missing aux_root');
+    return { ...base, aux: String(auxVal) };
+  }
+  if (mode === 'cert') {
+    assert(input.new_aux_root, 'cert missing new_aux_root');
+    return { ...base, aux: String(input.new_aux_root) };
+  }
+  if (mode === 'light' || mode === 'strong') {
+    assert(prevAnchor && prevAnchor.aux, `${mode} requires Lock anchor`);
+    return { ...base, aux: String(prevAnchor.aux) };
+  }
+  if (mode === 'light_freeze') {
+    // Hybrid-FL Route 1: if prevAnchor is Checkpoint/Lock, RETAIN prevAnchor.aux!
+    if (prevAnchor && prevAnchor.aux) {
+      return { ...base, aux: String(prevAnchor.aux) };
+    }
+    return base;
+  }
+  throw new Error(`UNKNOWN_MODE:${mode}`);
+}
+
 module.exports = {
   MASK_252,
   VALID_PROJECTION_MODES,
@@ -259,4 +302,5 @@ module.exports = {
   checkStatusFreshness,
   checkEnvelopeV2,
   checkSignalsV2,
+  advanceAnchorV2,
 };
