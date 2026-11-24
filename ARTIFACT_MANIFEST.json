@@ -2,8 +2,8 @@
   "package_id": "zk-acl-audit-artifact",
   "version": "v1.2.1",
   "entry_script": "verify_all.py",
-  "total_files": 3110,
-  "total_bytes": 19605754,
+  "total_files": 3348,
+  "total_bytes": 20206102,
   "files": {
     "ARCHIVE_PROVENANCE.json": {
       "bytes": 19634,
@@ -152,6 +152,10 @@
     "circom/build_setup_n128.cjs": {
       "bytes": 6843,
       "sha256": "6de709d31c8e260eab753970076fe2e61e8015add9ca68f049746bc899624982"
+    },
+    "circom/build_workspace.cjs": {
+      "bytes": 2453,
+      "sha256": "6902a57f3110a023823cc34dab72bbee3a0af3b6e76d16e1924c62798fa4bc20"
     },
     "circom/checkpoint3_groth16_report.json": {
       "bytes": 5482,
@@ -11877,6 +11881,954 @@
       "bytes": 2565,
       "sha256": "3c6bcdd880f80e096fb58a4f3d14b38849c94d0fdbf8f2c064a10a1d36cf8f2b"
     },
+    "circom/m9_protocol_v2/exp_a_liveness_and_negatives.json": {
+      "bytes": 3447,
+      "sha256": "450bae6b2b9ea6ffb858a056549487992742967b9d4d5d3d5b198345935006a0"
+    },
+    "circom/m9_protocol_v2/exp_b_multi_policy_retroactive.json": {
+      "bytes": 6972,
+      "sha256": "ea1c5dc2d4b879d5f22c289d0af52040c7aba6539aa4f4d7b8b421e028666f8e"
+    },
+    "circom/m9_protocol_v2/exp_c_batch_size_sensitivity.json": {
+      "bytes": 87256,
+      "sha256": "cdeca36913c51f2cf9911e32141af319ec50c14ef4ff6662488c03da800a3f07"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v0_freeze_full.json": {
+      "bytes": 1662,
+      "sha256": "4f7341223effcec79afcbc68110a1521361e37a08de7e212793831a8bfb2063e"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v0_lock_full.json": {
+      "bytes": 1739,
+      "sha256": "c21bac1765c0ca4733ca693be4dc5dc1f21078526f5096822cf3e4b5ee3f457e"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v2_freeze_full_recovery.json": {
+      "bytes": 1783,
+      "sha256": "c64b55b8cab1f405c9f508387db3b0b1ec23f88b188d942769ec467730c7a4ce"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v2_lock_full_recovery.json": {
+      "bytes": 1948,
+      "sha256": "51a06ea36e92eb38988be154afc9cedca7ef6f0e395b0dc93ac3fa6502c9a653"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v3_freeze_light_resumed.json": {
+      "bytes": 1864,
+      "sha256": "75ce9cf0684f699aabd1fc715791fbb66be84696e8739c4c4e670ba44c73a98b"
+    },
+    "circom/m9_protocol_v2/proofs/partA_v3_lock_light_resumed.json": {
+      "bytes": 2025,
+      "sha256": "33f7f8b8ef63321cd4f239fe9b5ccb751a13d655cbd434e7205623d986236612"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P1_rdp_3389_v0_full.json": {
+      "bytes": 1662,
+      "sha256": "4a61f7c4dc57fdfd603bf9d06883bb4a7684da3fb5144934f1bcb92d41c05242"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P1_rdp_3389_v1_light.json": {
+      "bytes": 1867,
+      "sha256": "aa8f09988260d1de6e4b7c8583f8b0004a15aefa0ecd62daf9dbe3d7f8d05d0e"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P1_rdp_3389_v2_light.json": {
+      "bytes": 1864,
+      "sha256": "482194d03c6d17687c6204f8235eb6bcd42bd5497a62371650d8ae43bf2943a5"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P2_ssh_22_v0_full.json": {
+      "bytes": 1664,
+      "sha256": "c24d2063caace226f678e8aa370a290fb36788459eb7eb8e72f59e5a990e8412"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P2_ssh_22_v1_light.json": {
+      "bytes": 1864,
+      "sha256": "2b06be7fb50d00cfdc4fb0fafd8a6fe8ff25f09734080802256471d012922cfe"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P2_ssh_22_v2_light.json": {
+      "bytes": 1866,
+      "sha256": "7f95336e2ee0344da9907b3175b365cacc3b99117c2fd567a61e33d967f52292"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P3_smb_445_v0_full.json": {
+      "bytes": 1667,
+      "sha256": "4164d9362e6d827dbb0952827cb498fe17f714b4c8c0daabad8ff1a99430757f"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P3_smb_445_v1_light.json": {
+      "bytes": 1867,
+      "sha256": "e3c90714e3b393fe4c2fe1fbcccb331324d24e65f01d4ab4d9065b7e90e2758e"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P3_smb_445_v2_light.json": {
+      "bytes": 1869,
+      "sha256": "8d8d021f7c033b18fdb15a20a054595914b63ab10ef7ea0cb3e4d36b10cfa985"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P4_retroactive_udp161_v0_full.json": {
+      "bytes": 1673,
+      "sha256": "cf74adc53dc6bf29f1879abc1620c0500cea7177ffae6b5ae1ce9fb4dbce7fcf"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P4_retroactive_udp161_v1_light.json": {
+      "bytes": 1875,
+      "sha256": "bea4c5a9a5af02c984205304b51e643561eaf28a8704367b6ec6ec1f21f47685"
+    },
+    "circom/m9_protocol_v2/proofs/partB_P4_retroactive_udp161_v2_light.json": {
+      "bytes": 1872,
+      "sha256": "b84d6c57ae12984009f76c4e5a86069884f2ba1edc59a649e3d140cf3ef9bab5"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v00_init.json": {
+      "bytes": 1674,
+      "sha256": "7911c7904a4f0fcdf4ce5fd4d7298ac5f859f233fb794d828c5986f96f7e06f4"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v01_light.json": {
+      "bytes": 1868,
+      "sha256": "94736b85863c957abb5ace745da12962573108adcc7bae4c07378e88c063bd25"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v02_cert.json": {
+      "bytes": 1867,
+      "sha256": "839ab4d59690571ccaad9bf4791b4fbcfb69b0b6bd851c99922c0b6eebb5a676"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v03_full.json": {
+      "bytes": 1784,
+      "sha256": "f17a62cd18ea5a9e97b39ff6003aacde71d8aff9366c5748a9f6cb122476d5e9"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v04_light.json": {
+      "bytes": 1870,
+      "sha256": "48dae162f3959e126d95e6f7d472c7a8c2646ff362eeaefcffc99f7edce34f4e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v05_full.json": {
+      "bytes": 1784,
+      "sha256": "a5362807d358d33f5b1a64bea3eff447b2d01ac87e209c26eca1db40d544b2ab"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v06_light.json": {
+      "bytes": 1870,
+      "sha256": "7e6f75373b92fc2b9c59691024924e243bb080d2406e67daea7162a904b818f6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v07_light.json": {
+      "bytes": 1872,
+      "sha256": "5547bdf638f1443b70839153b4e181926d7bc874cc471367cbdada1cda62b53f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v08_full.json": {
+      "bytes": 1786,
+      "sha256": "80bd4654d8805a872e7b7ae96811220c98403eda2e10d4119d3fa5df9d60010f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v09_cert.json": {
+      "bytes": 1871,
+      "sha256": "a67f9906092b99e6ef57972b6f95d06c66d4913e6fdbafcf2cc220bd282ce929"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v10_full.json": {
+      "bytes": 1786,
+      "sha256": "be2db769a6eafa006b1f3d58fc502d5400355f716cbc25f1ffcd3cbd56abeedd"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v11_light.json": {
+      "bytes": 1874,
+      "sha256": "7f9b6d80ff8910cec860377b88b45622b9a117029580af4048fb91f7c6a82618"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v12_light.json": {
+      "bytes": 1876,
+      "sha256": "7bc09121e2b1a79507d70c3b0fab4c124271a6b87448ff043237062a8615bd71"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v13_full.json": {
+      "bytes": 1792,
+      "sha256": "34ed48390e2a84779f0cb1cf1134ea09bf98419b03b267f0e776a3e023801374"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v14_full.json": {
+      "bytes": 1787,
+      "sha256": "c125045cc389b8257e437ac6de22320f89068d5a839b73a112b331aacbaaeeaa"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v15_full.json": {
+      "bytes": 1790,
+      "sha256": "7b6536deccd45da14c36c7b9f4dc82e261ae29d1fb5043c334d76ea151da9f78"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v16_light.json": {
+      "bytes": 1874,
+      "sha256": "34a9785cef18239513afc73bf89af211787f1a48a06fc50a5d561c84153443c9"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v17_cert.json": {
+      "bytes": 1870,
+      "sha256": "09e5738bfc2b45c83c11d681ef5c71a04d7623da457c6de2d76769e6a213f475"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v18_full.json": {
+      "bytes": 1791,
+      "sha256": "f3dc069ef3739039c2fbb2b340ddc639b59176bb6a416114245ae7f2ec1cd431"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v19_light.json": {
+      "bytes": 1872,
+      "sha256": "a2661b539aefa267a4859f8b1b4a5aef6b47fb801e66db136167601fc0aaae0f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v20_full.json": {
+      "bytes": 1787,
+      "sha256": "fa2461b32d200a304a78821d30dac72c21707fad7b04f57cbb672370e1d4842f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v21_light.json": {
+      "bytes": 1871,
+      "sha256": "0051a56959ce5d7ff0095821b87a5128f85c7ad88763f8fcf90a06286a70c23e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v22_cert.json": {
+      "bytes": 1876,
+      "sha256": "685e918c123e1af810facc704179c0325b95fdf1af0fd2248d66c48db3ea0a6c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v23_full.json": {
+      "bytes": 1789,
+      "sha256": "d650ddfdd576902c72baf26ec3addcb7aa80da5d480441f5696be93430343968"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v24_light.json": {
+      "bytes": 1873,
+      "sha256": "9011ad3f7573847504227e6226d785e619d3c742990b16ec5a682610ab928028"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v25_full.json": {
+      "bytes": 1794,
+      "sha256": "f81e33ca244a483651b77271174684509d2ac4b075c22d79384d5e22beab9a34"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v26_light.json": {
+      "bytes": 1872,
+      "sha256": "a244a5f25f09fe8f004fc4e50d2f73f15d10f441f637b7eb80b86c6cd2d9f05b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v27_full.json": {
+      "bytes": 1787,
+      "sha256": "1f3d0dac6a6ac86ded2a11220a08e175de20f75cb5c05d903ca34bca5b9902e5"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v28_full.json": {
+      "bytes": 1791,
+      "sha256": "5b07287f2f5040031cdd6e5629670fe3327443bba6682d9a228262d43e2a19df"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v29_light.json": {
+      "bytes": 1873,
+      "sha256": "1b0cc6e7f4e8a5ab355ff941a3df8bb354abc4bf0cedf9c7e2ac3044d3bc6d3b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v30_full.json": {
+      "bytes": 1792,
+      "sha256": "c931053e85699d574e0c34912ce73b1fb9a964ccabffc23603cd3e23bfa6c756"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v31_cert.json": {
+      "bytes": 1876,
+      "sha256": "99113ca841f0b4310f7f04dfa32ed58e5b4cd641b7126b220d2d2b0f54c292ca"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_freeze_v32_light.json": {
+      "bytes": 1874,
+      "sha256": "92a05d8b08687d9fa3bf478d1177ad4bc510a15316b00b5f3eada8235d8f4433"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v00_init.json": {
+      "bytes": 1752,
+      "sha256": "80a229d3cc2bad2f2bda5bd7e2905c3a419ec0a3eb5a2e8ef7ab26a7ab9a1b8d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v01_light.json": {
+      "bytes": 2028,
+      "sha256": "386feee23a74fa0e078522ca6d2f69a58c2595c228358e767dcf4d4b0b885dca"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v02_cert.json": {
+      "bytes": 2097,
+      "sha256": "7714db7092a6cb82e4170d111fb087a1eb66219b333368b8ba664c8e6058d80e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v03_light.json": {
+      "bytes": 2027,
+      "sha256": "738517067bd839fcc43b32a81de1217551098dbfe1c2004fcde64b7f84f2997d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v04_light.json": {
+      "bytes": 2027,
+      "sha256": "b2e65d48b40d8c7c3d040e9df0827ec8fdf5b1d9d778bdb8e3488de6f4fe2d4a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v05_light.json": {
+      "bytes": 2023,
+      "sha256": "7439b6c259f6dba077706c417f58f6d2a987c9f9a18051c67340ff0204fd8d38"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v06_light.json": {
+      "bytes": 2031,
+      "sha256": "3fc1b147e03fd6811f2c09e7fc5448eb463b65bc2194b4bf5cae1610f4dc2f82"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v07_light.json": {
+      "bytes": 2027,
+      "sha256": "7cdfeb248dc22d9cb428c204cd9b5cdd85fd0da49a70c8db9ac424a3e96f0b8b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v08_light.json": {
+      "bytes": 2027,
+      "sha256": "828d2c40ec31873eb683be956d008b54cd534b40a7aba89277d422867c45d434"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v09_cert.json": {
+      "bytes": 2098,
+      "sha256": "4f415101490eecaabd6d6e855fbef1497b03536c8c39e1a4b56a4496884cd9cd"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v10_light.json": {
+      "bytes": 2023,
+      "sha256": "54c7dd84a749e4c31c0bdfb7af313519175dffbb294637170746290560e09157"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v11_light.json": {
+      "bytes": 2028,
+      "sha256": "94f178ed05d1c781d9f4de6592dda02a55a9a47fb3c1c4951b798db379e6cd8f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v12_light.json": {
+      "bytes": 2032,
+      "sha256": "d404c1fcd81964c9b024732ace3240d74d88335f34d21b1828b798769ba58b5a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v13_light.json": {
+      "bytes": 2033,
+      "sha256": "d313aa679c1783286d26d1db3ed0f4aa10ed8da43e0b264b9e872448fe61865a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v14_full.json": {
+      "bytes": 1950,
+      "sha256": "3e58159ab33415378b80babf7544d88eef7d21f458a897deb0c0d0d125588ded"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v15_light.json": {
+      "bytes": 2029,
+      "sha256": "e8289ad0aaf33ddc4cb5a755f2c0fdafb781d8e23e640a974d3e24a0b4fd308a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v16_light.json": {
+      "bytes": 2033,
+      "sha256": "193e5946762c18f8898724abca4081d122375292f921c6a9cda3f058cc824a81"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v17_cert.json": {
+      "bytes": 2103,
+      "sha256": "85b1ea70555bcce81902fdc3cd5e319013fc02f095c8bf9a1577bf2f23a825d0"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v18_light.json": {
+      "bytes": 2033,
+      "sha256": "caf28578f5742931dfa5cbb29291765ed81ca70f18cdc8ac288c4c2306bae08d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v19_light.json": {
+      "bytes": 2032,
+      "sha256": "56e631300f835a9b600b414a6d2486ccca25e2ccf2b73a65ec5fa284ec87835d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v20_light.json": {
+      "bytes": 2030,
+      "sha256": "a5961dce3a7fbcb1979f76f7299c75b485662c4c91a3ee8c6828de29f8c62786"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v21_light.json": {
+      "bytes": 2032,
+      "sha256": "30da733be7e88038de3345d1edc5b44f222c5963b1db59c513942516e54f5422"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v22_cert.json": {
+      "bytes": 2104,
+      "sha256": "c231f35ecda4e11e5c398d2e6c47233a7bb848d917653a38f6b7a4f40fdbc01d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v23_light.json": {
+      "bytes": 2028,
+      "sha256": "edbf9876c9dc165e9aca2e48ffd234610e0f0ae1e766529b51c4c50a29435813"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v24_light.json": {
+      "bytes": 2028,
+      "sha256": "877239216fd038dd60bbc13d672c05370c2370dc7d3a6bc99b0d079bd302e492"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v25_light.json": {
+      "bytes": 2033,
+      "sha256": "1f41ed2de965a673f040baac4c701fcd6c4004e2a6ec8982a7d6257f34d0058e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v26_light.json": {
+      "bytes": 2028,
+      "sha256": "5b47fc1061fd001861c8f8f9cd48045d046e86264529f8314d40edb2fade8c3e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v27_full.json": {
+      "bytes": 1952,
+      "sha256": "f69cf890fe8fdd0bff208a2eb235a56643180b370be4763fe07f3fc341494d40"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v28_light.json": {
+      "bytes": 2029,
+      "sha256": "25c85b300a45ab460e62f06213ac942fdae2971eb3b0c64272e5882e9d5b766a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v29_light.json": {
+      "bytes": 2032,
+      "sha256": "72df7e339d175a94c989255adbda6f847e6962f992a3bcb3fa230e76f5e94daf"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v30_light.json": {
+      "bytes": 2038,
+      "sha256": "45f95a7352d8adf2f56219fbd67c9660959cc264313eccc55c648f0b6631af62"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v31_cert.json": {
+      "bytes": 2108,
+      "sha256": "013c2684169adfd9aada7a288559f1c7e3a48be7814a685b925e261383cb0f54"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k1_lock_v32_light.json": {
+      "bytes": 2030,
+      "sha256": "9f96327a07b9bc0ef2340ac6385d12758561dc1c8724d782c9c2c0e01da1b089"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v00_init.json": {
+      "bytes": 1672,
+      "sha256": "bd646aea95ddbc630195d8227fa0b48b87f568989bf7a542bd988ec96609bb1a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v01_light.json": {
+      "bytes": 1870,
+      "sha256": "2dab3f28f1b67d02ac2fd515f9f13f26a55d1354c3f119f62677887367a8affc"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v02_cert.json": {
+      "bytes": 1871,
+      "sha256": "fef0083dbc530cbd46c25d5c1fab5f34f1ecc68500ef7870ca50ef3352114b95"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v03_light.json": {
+      "bytes": 1865,
+      "sha256": "7634c07e8f3229db9a8891a2e710fd1da8da3d750d69da0c881711e4c8a74c08"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v04_full.json": {
+      "bytes": 1787,
+      "sha256": "dba9827f9089ae88d822b14d4b50d774d0e8d3fca5e7a1ccbf9a161c0dea86fa"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v05_light.json": {
+      "bytes": 1870,
+      "sha256": "2162ae4d41ecb5d2b6dbacdf974558447419f2f351643d660c47dffee10e072a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v06_light.json": {
+      "bytes": 1870,
+      "sha256": "42b3df6630f55669b726ae4b13f6c2b3b7a9781f0eafbd59c4b262aa3424d7fb"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v07_cert.json": {
+      "bytes": 1871,
+      "sha256": "d1bf439c36f8bd0e7d7d76183e3ec8922e71b618ea0d05e9743f27f882fdbff7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v08_full.json": {
+      "bytes": 1786,
+      "sha256": "ba83792b5063c9b23e9998e285d4db16b507905b8fea567d1e073b5f1cb1fcb0"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v09_light.json": {
+      "bytes": 1870,
+      "sha256": "c2202f4448c97c7aeb0a0cecdc19722ffe9cd3e1c963f3268d1683c19f7fcdee"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v10_light.json": {
+      "bytes": 1871,
+      "sha256": "324e1108d3ebf32011558686ff6584d5e883b1dec0cf68d624e8eaf21de0cb4a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v11_full.json": {
+      "bytes": 1789,
+      "sha256": "8fd1526fa6638b580dbced0cd7cd60621e31bf5c8efc15adf297178a34056956"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v12_full.json": {
+      "bytes": 1784,
+      "sha256": "517d75b70c9343a5d255bbd122a6bdd9aad4b096296802bc9e6af640d793a755"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v13_light.json": {
+      "bytes": 1874,
+      "sha256": "42be95bd0751c96b56d1c0b864acec36be6edbd2c89b08205594ea76c105a39f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v14_cert.json": {
+      "bytes": 1876,
+      "sha256": "38e68ea0bf11926f796215acf34c67cffa7e0760d23011cea6bc6339971ebcd4"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v15_full.json": {
+      "bytes": 1786,
+      "sha256": "e09bb31e571376c2917c900276825fe4357dd5e4903de9ccbcef18eb0d4fe46b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v16_light.json": {
+      "bytes": 1871,
+      "sha256": "dfbcecb816a513df560b49c539c69cc56c36cec6ba57ec42c9d66125cbff62e6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v17_light.json": {
+      "bytes": 1872,
+      "sha256": "7692ea7be43ee90699b734344c9351576990fdad143bca1cfe30ea60cd64398e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v18_cert.json": {
+      "bytes": 1878,
+      "sha256": "c0315c592fd2430c82fcd78af775bb001497d7853b078379bc493a30b1f2c004"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v19_full.json": {
+      "bytes": 1789,
+      "sha256": "657da3991099c88d0240d32b68dda95dda0172dd7c31b85ba951c025f12818b6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v20_light.json": {
+      "bytes": 1875,
+      "sha256": "d1823931e41cb19af3de3fdb0b28d7f0a504dba6784cc88be12c1b95afac3138"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v21_light.json": {
+      "bytes": 1871,
+      "sha256": "1de3fa5492907e40fdc55bd104fa9206702b793a4fae467d3dbcab1fba310519"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v22_full.json": {
+      "bytes": 1787,
+      "sha256": "760ac2934ddd2459ced5e2347444f5d27a94bca92d077d3403d3e52c0e53dfa1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v23_full.json": {
+      "bytes": 1790,
+      "sha256": "142d1f7dd73eb928b2ca774e012df77a51705201207f9940f81d28fe76b304e5"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v24_light.json": {
+      "bytes": 1872,
+      "sha256": "0ec486ec68d689a5b23900a71c0f6cec93a6fcd2465a469dd82e211fbf6f0535"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v25_cert.json": {
+      "bytes": 1873,
+      "sha256": "d571370cd1a22efa6888c42460c1fb305a0632aab56fd7270227d916aa8216c2"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_freeze_v26_light.json": {
+      "bytes": 1871,
+      "sha256": "750463d786c402adcb4cf18d8060ad7507933213f9ffebdeefb6b02d7523eb5b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v00_init.json": {
+      "bytes": 1751,
+      "sha256": "24e6dfcd3e1603e0278483794f8a7e81b640ea9253ab77ec3470de664cf004f7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v01_light.json": {
+      "bytes": 2030,
+      "sha256": "d9521f47de6ee3ec1566a4d8cde4bb790ff46ed5f69790c9f859000b27b9aef7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v02_cert.json": {
+      "bytes": 2095,
+      "sha256": "15576b9cd99ecab7a0b4a508bba2028e886d19e0163ca8941d4041f9db15a934"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v03_light.json": {
+      "bytes": 2022,
+      "sha256": "8ece80897a13e703c39d7d6e848c641a4c52aa02e0e48b1e096a06a13062055e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v04_light.json": {
+      "bytes": 2022,
+      "sha256": "ff063102f6274518af15b9d55c9b93d5a6db77a1d3e28a6530020aea9d25b096"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v05_light.json": {
+      "bytes": 2027,
+      "sha256": "83e55a7e42a367f349919b6b26129a47b0a567113d249ef6c40d7c07c637cb5b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v06_light.json": {
+      "bytes": 2023,
+      "sha256": "6b6e2eb0dcd5db2144b43729e470b05518b1c7c9d9694138fc1b0ad62bead3c1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v07_cert.json": {
+      "bytes": 2096,
+      "sha256": "937a7969fcf0bcb60b606aadf249bcfaf641818543eebb6a5e8996bf4521a6d1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v08_light.json": {
+      "bytes": 2029,
+      "sha256": "23a31e43c11a83d6155ebb4bebfdf1a9d39930ee33670f1e3bc8e4cab4c80f63"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v09_light.json": {
+      "bytes": 2029,
+      "sha256": "61475f1dac6b062edce74bb718ba306bb73023cd60a64a919734a5319de69153"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v10_light.json": {
+      "bytes": 2029,
+      "sha256": "a3700a0ac066a9bbd0c7174a3a24d3e670f3bbc8dcc072e381d653f3acbd7d40"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v11_full.json": {
+      "bytes": 1952,
+      "sha256": "8bbfb65cb6ff49a997ff43ea4bb5ecc3bd9e42de58f62c638821d037427bdb86"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v12_light.json": {
+      "bytes": 2029,
+      "sha256": "8071208accf2ae3967aabb718142e18f8ad51b59684e2afd36cbfd965dd3fb38"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v13_light.json": {
+      "bytes": 2029,
+      "sha256": "66672625d87cfa90de84b0411b100fc1a015084375709c0180f83826c46d5b69"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v14_cert.json": {
+      "bytes": 2102,
+      "sha256": "89dc92a2db2ec26f393f6fce2cc3d8d805876a4a1c5aa7beeb007c92d089fd3f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v15_light.json": {
+      "bytes": 2028,
+      "sha256": "a3bcfc4f819dc7698bb638e9d8d8b90dca4094e18c3a97dfe1bc5cd03732f9d8"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v16_light.json": {
+      "bytes": 2026,
+      "sha256": "50dc00541eec1992a68c5f6068103cfe94ffc13b4b1756922a24202c84f8755c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v17_light.json": {
+      "bytes": 2030,
+      "sha256": "fad825e236b09d08ffe808fe0985d6af3d65afc87cf77dd805346b9fb3b84d21"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v18_cert.json": {
+      "bytes": 2103,
+      "sha256": "9efe32837b4675b9fad782b1f760f4b87e18e12997d85933b1b90cc2b9b7cd24"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v19_light.json": {
+      "bytes": 2034,
+      "sha256": "e43758492ebd35cc665772ba0a973ec64b5fd5dcf45c3a8920ca5547a55e93d5"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v20_light.json": {
+      "bytes": 2029,
+      "sha256": "348fb1a0a072657f9ffb1f1997750ea814e51942f00994ca87bddb6509a25bb7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v21_light.json": {
+      "bytes": 2029,
+      "sha256": "e82fe6ac9de8ba5d23e4b56f91ae0d4d8446fb63dc96b71b6fb5bdb46c5057c8"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v22_full.json": {
+      "bytes": 1952,
+      "sha256": "a98beecf97b76bfea547edd6ef3f28ec2f74295c65d1db0f6e762573a2484957"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v23_light.json": {
+      "bytes": 2031,
+      "sha256": "ebf2e53c447ec52ef85e4acc641da45561fe4c2f74c6a39b99670e51c5d32732"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v24_light.json": {
+      "bytes": 2033,
+      "sha256": "5d3fdd50c6c6deac5a7e85672b6b0e964b195f75006f0b3506fb227d7952e9ed"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v25_cert.json": {
+      "bytes": 2099,
+      "sha256": "8a17eedcceb3875196f774dbf741a26848bcda6bb782fbab3af92ebc260daec4"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k2_lock_v26_light.json": {
+      "bytes": 2030,
+      "sha256": "1bf978301eb88a14fe713c08b5ce8553db8755572d5015b152b955a0170de27e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v00_init.json": {
+      "bytes": 1672,
+      "sha256": "e9e10125667c10f1f9568ffeeb3084119577a281fa53fc1411fb54bd8a530d11"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v01_light.json": {
+      "bytes": 1869,
+      "sha256": "a012ee016cf01b71cb09228662973bc1a09ecb5404de91be199035d18aecbc90"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v02_cert.json": {
+      "bytes": 1869,
+      "sha256": "82cf5ce52b71ccf738c8109e5f79707106410f2828c81723ec466728540dbb5c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v03_light.json": {
+      "bytes": 1866,
+      "sha256": "aecaf54d6831046eddfab6e09c5246228cd902725e58cd7fabfdbf3cafd67c83"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v04_light.json": {
+      "bytes": 1871,
+      "sha256": "9f75c6ead69033b3024771e7be03ece657968b708d0efb78bff2fff49a148214"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v05_light.json": {
+      "bytes": 1867,
+      "sha256": "54b1d90e38ac0aafa4f6114da7864ff46da14c3ad2a0c2ca779a6a4052ae3245"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v06_full.json": {
+      "bytes": 1782,
+      "sha256": "706c357e91617e9a361b500a8e7bf38529bd178023e5cffb4a53a657c2681741"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v07_cert.json": {
+      "bytes": 1863,
+      "sha256": "d7dec713549384a0f809b5f46d211ea44b44b0584ea948ebfbd6192669bad579"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v08_light.json": {
+      "bytes": 1868,
+      "sha256": "ac07f3267662c0c580e4f4b13bff0b450bd21683d7e2c6a81dcce34cdba76a19"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v09_light.json": {
+      "bytes": 1874,
+      "sha256": "3d1954aca86580611823ed2397f1df2b1d4714950175017d9012b63e79e5227b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v10_full.json": {
+      "bytes": 1788,
+      "sha256": "0fbbebb889670a008420faa79cdf23f773ef4d4061ed2a23425f95962a68fc3f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v11_light.json": {
+      "bytes": 1870,
+      "sha256": "a29e3a39a673dfbf12d9ebcb3fb4d6d9919ba79aab7bacac06f81704b063560b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v12_full.json": {
+      "bytes": 1787,
+      "sha256": "6fdfedba2160c009676d892badcea2c0052c4b653be44b82486baff1f74dc5c6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v13_cert.json": {
+      "bytes": 1873,
+      "sha256": "efb68efb167d6cd0ecc4e6a44f4b6946082447948abae8b93a7cdf988f691431"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v14_light.json": {
+      "bytes": 1877,
+      "sha256": "e7354c064a3af8368fdd745f7742a80fbe8dff1b7af60e3a2fc463aa298bb656"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v15_light.json": {
+      "bytes": 1874,
+      "sha256": "dde870666cf307ed9b0b3624ac51e7ee56f563113f41352fc4b8166dac90c2aa"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v16_cert.json": {
+      "bytes": 1875,
+      "sha256": "ae6acbf194d2d60d0c343a98104ed8aabd63534ec7e578fc9c919cacbb604d9c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v17_light.json": {
+      "bytes": 1875,
+      "sha256": "d48bf6ed136e6543632091093fd29f2fc39e3fc8299096e818ad8260e44cff46"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v18_full.json": {
+      "bytes": 1787,
+      "sha256": "6ed68e5097f108e97088b608cc02698c1eb64d692d0237ec2b7ebd5f8f67b40d"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v19_light.json": {
+      "bytes": 1872,
+      "sha256": "276bd74280fa4fc9d07287c4cd5abd4bdfc640c3ff8f9f2e622c6589446c9ec6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v20_full.json": {
+      "bytes": 1790,
+      "sha256": "0ba0cc90f32e523279cccbe5bf1958a51a610568e1cb43311bc6e4b776580d2f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v21_light.json": {
+      "bytes": 1873,
+      "sha256": "fd88e7648aeb9aca122dbb4074670984e883f580f34f6a8f0cd9af90a9b81113"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v22_cert.json": {
+      "bytes": 1874,
+      "sha256": "69e977f2a3928af7fbdab58753e7351cabcca7f003dc7b0ee0c5d161ba1ec32e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_freeze_v23_light.json": {
+      "bytes": 1876,
+      "sha256": "ea22db7ebbd8fcaeb97a95644a7395e4c65e7ed2327fe01e1462266a4f888e44"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v00_init.json": {
+      "bytes": 1751,
+      "sha256": "e7d70200cc306b7899e5db19673ee305da53f8ef32b77f211e79b6b772f2fe90"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v01_light.json": {
+      "bytes": 2033,
+      "sha256": "a8e9fce19394ed474676d73534a3e1290ebb7fcb58ec79b2de34aa54a49956de"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v02_cert.json": {
+      "bytes": 2099,
+      "sha256": "28efbf13922b5fb83eb0ba88ae295d64bfea844fa16401bebc760b2140ef53c9"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v03_light.json": {
+      "bytes": 2022,
+      "sha256": "b7559149494dba3e20c07852fabeb694ebb462c6d84e3bf5802d8fb5ee39dec2"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v04_light.json": {
+      "bytes": 2027,
+      "sha256": "bd2fb54c7751d01d86b4c15032ffd8e9ce2f4ad73d40d5fd45cfc3ad77357f8f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v05_light.json": {
+      "bytes": 2025,
+      "sha256": "bf8755e12251c6334e1e21137dc6163547ae9b6d46c0acb73940e06fda1b49fc"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v06_light.json": {
+      "bytes": 2024,
+      "sha256": "2e9ddf1ebcfbc007284130d4cb8e86ae3fd59bec304c3a88d4ca2267f7969ffa"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v07_cert.json": {
+      "bytes": 2089,
+      "sha256": "699414f92d6065d6aa75ac08c5ab6ad7dadabf9dd5c16e29342eae6ebd4e9715"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v08_light.json": {
+      "bytes": 2025,
+      "sha256": "83b27c7c37210ef0151907677788150cf4d99ec829ea783fbe60445c2586eea7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v09_light.json": {
+      "bytes": 2027,
+      "sha256": "ca2e05429a7592f6fe4d7c7fb63accdcf49695e3b1c7ea68687f4624b181d8ea"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v10_full.json": {
+      "bytes": 1948,
+      "sha256": "31a43a8ed1c9ea521269025afcf7b34f0a2c1e8e1a2f5abc712d327d5bae5adc"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v11_light.json": {
+      "bytes": 2028,
+      "sha256": "7d651c455649555c3a7f3a3b6f7345693448230448f460e310fac170b0911e29"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v12_light.json": {
+      "bytes": 2025,
+      "sha256": "4bffc222469225f34905a73c38ff4eea16f29e7f7100d8b0c5300fc0e6c0764e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v13_cert.json": {
+      "bytes": 2100,
+      "sha256": "44f994edd673cc9e610914ba4bfe8ef104ef5dec566ca06341811ebc6f604848"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v14_light.json": {
+      "bytes": 2033,
+      "sha256": "cc9c7711a40ebe2bdb6ac9e55c4e4cf835a96b61878c23657409e833a6fb2417"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v15_light.json": {
+      "bytes": 2033,
+      "sha256": "dc621deeb7f9831514e8a0fe9accdddb0b528a41e7ce28538ec548d21c7a14db"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v16_cert.json": {
+      "bytes": 2102,
+      "sha256": "91d70a54c3209f1d3c005ebee1ab8de1ba54d9026e6b6412682c3dd73994674e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v17_light.json": {
+      "bytes": 2030,
+      "sha256": "38c657b637bd7c612a1b5925de9e9c4540215be40e2503b668ed75301c351019"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v18_light.json": {
+      "bytes": 2030,
+      "sha256": "6ec6bdb2283203b710a771f54d630177fbb4774063dec1476dbb73d70ea72fe0"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v19_light.json": {
+      "bytes": 2030,
+      "sha256": "e7ea0edde99f305e3cdefbeb879b4cc90066aef292ac4be23fe3840c41ace529"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v20_full.json": {
+      "bytes": 1954,
+      "sha256": "4f0097997270451cec220a37bb075731249edd786f9a5c60fe664550abdb7f8a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v21_light.json": {
+      "bytes": 2028,
+      "sha256": "0c20326f22e916d2e3b76b171971fb2516b0e9e097f5d8d3555f1a3aff98772e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v22_cert.json": {
+      "bytes": 2101,
+      "sha256": "24e0c4c8441f8c9a2de80d59d6ffd7090b9aad8946e18dac1189514a915aff51"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k4_lock_v23_light.json": {
+      "bytes": 2030,
+      "sha256": "1265d819908463cafc6f8a3edf8050c075a28eb7fe8baa6df77518bfecaea0d7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v00_init.json": {
+      "bytes": 1670,
+      "sha256": "86b2f2c983a75c331ac60b60e426c591a3ecac670c34e2f26aa39fc12622d978"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v01_light.json": {
+      "bytes": 1869,
+      "sha256": "cc61b29aa319079e73172056d096ab57786d9286ef71f14a6367734c123d5dfa"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v02_cert.json": {
+      "bytes": 1867,
+      "sha256": "0a59204bed78768d9f998c135d06174285ff0680468bc9b91c1002d1cb5a83f7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v03_light.json": {
+      "bytes": 1869,
+      "sha256": "338d9f73bb1e4e7476a5ec041165d7e01a133d780e0c7b1aada87cc66b50a6e2"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v04_light.json": {
+      "bytes": 1869,
+      "sha256": "f6493566a1aeda24ec408af58044be64a47c5a8033d5134bdb42be0a6dbad99c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v05_light.json": {
+      "bytes": 1872,
+      "sha256": "31b16bb9d0a1fa2660aa9d132c99a6b749a6d9616045bd5b43113ba91f936390"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v06_cert.json": {
+      "bytes": 1874,
+      "sha256": "e3c2a05edaf5453680479b363cdd79303c0000da73966609587e0ef97ab2a77a"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v07_light.json": {
+      "bytes": 1868,
+      "sha256": "6c887a469dcd3d169570d1b3db2e76cb669a38f855c84f67667baf1bdb20f730"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v08_full.json": {
+      "bytes": 1783,
+      "sha256": "f35b32f4da95fe74af994be523c3f73d15753798ac6c7860de5f026a0a9057eb"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v09_light.json": {
+      "bytes": 1870,
+      "sha256": "ba1591097b9544d08bc863c9c5520e45e9fc97e8ab0014a4084bfc3e01e65669"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v10_full.json": {
+      "bytes": 1790,
+      "sha256": "56b314e74c3ef6cb440d020a3d7e0067051037d6fd985b664fe952b9f8d3c2d1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v11_light.json": {
+      "bytes": 1875,
+      "sha256": "a174661902055e8da51eac96b206aaff90a1fcd9005d07de4f0a56b80d087275"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v12_cert.json": {
+      "bytes": 1871,
+      "sha256": "0b415be9cfa84dfe10acc364f02f33a5747982cfaa55fb4a092adf93f26293b4"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v13_light.json": {
+      "bytes": 1870,
+      "sha256": "373e50648c6456b5c6cfc51d06e9176569a90f7ed4e43cdee9d8458a3b92a404"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v14_light.json": {
+      "bytes": 1876,
+      "sha256": "ac7415bfa07822d6fb383ee4d90e7be46ec8868a30ce31423f495c5708596239"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v15_full.json": {
+      "bytes": 1788,
+      "sha256": "b5cee2faaa4ca5a7854138eec27361a48cba95b557027f7d49341476bc0241d6"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v16_cert.json": {
+      "bytes": 1875,
+      "sha256": "9d98cbe49267bbe5fc07b50cbf491ccaf9481dfea509816d27c2c22f7220c3b0"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v17_light.json": {
+      "bytes": 1873,
+      "sha256": "05575ab7f37901b9d4ccb849a3f5f6fb5b14cc5391d8d2602184f88c23b97b5c"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v18_light.json": {
+      "bytes": 1870,
+      "sha256": "7c4b352bc64d69a4ffddaf580f462090f27ddc0e4154879403ff67b7b5596e22"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v19_full.json": {
+      "bytes": 1791,
+      "sha256": "8fed9c739038152bfe3cd27fc80df7c8a005a77ae5b2536b46a0b6cf0343f83b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v20_light.json": {
+      "bytes": 1876,
+      "sha256": "5551fc266bce854b322e1b4eff173389891f1cf97fc86a73fc259e462c5c90b5"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v21_cert.json": {
+      "bytes": 1878,
+      "sha256": "628bc5982cd78b21d2aa5b132a13729b71a743b74713a25a64e1a93d7659e7a8"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_freeze_v22_light.json": {
+      "bytes": 1877,
+      "sha256": "2465347d781f691ab773e54cdb25b4bc8ac7db875b67163bb09fb320b81bec60"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v00_init.json": {
+      "bytes": 1747,
+      "sha256": "3f3b448bcc80500bd09c940882298b4ccef1326c02af4d29c4d8ffa18b3de997"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v01_light.json": {
+      "bytes": 2028,
+      "sha256": "cd4940bce26e0e5b344f79aa408f86c1fee4f2190e5abcc5913f8a68a07e1d92"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v02_cert.json": {
+      "bytes": 2097,
+      "sha256": "ede1a17278ea0ad8334a335b5124893e10c28bf60062d6e139aaaaff34ca55b1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v03_light.json": {
+      "bytes": 2024,
+      "sha256": "94c4750d7fc5a5061c996844d9b0617a0383a973d9f96ec3b425bfd1df0d1c5f"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v04_light.json": {
+      "bytes": 2026,
+      "sha256": "0c4d1da76624a6cd8fc5f2ff1420e98aa64331e73909eba02557f17be47e73a7"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v05_light.json": {
+      "bytes": 2028,
+      "sha256": "82ad2b10d147bdb48aa257e2b958eefc7d5c371e9d0fff26333cbb51686117b1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v06_cert.json": {
+      "bytes": 2100,
+      "sha256": "f74515fae64d15fadca96e226ba53d695cde84d3a2035db7c2d178e75737c669"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v07_light.json": {
+      "bytes": 2027,
+      "sha256": "c1688a08210b39da66b9861585414f2d9b6991542f1c2022f19bfef245972d95"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v08_full.json": {
+      "bytes": 1946,
+      "sha256": "b119b040dd4dd3ff418912b5edf082ec84580b71198025a48111be0571c9c602"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v09_light.json": {
+      "bytes": 2024,
+      "sha256": "84cb2831f80ed53044bd490c001cc9321e1a484e1541f040ab40d9636a064b93"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v10_full.json": {
+      "bytes": 1954,
+      "sha256": "0936dd6d2ddfd5d30ff23a7374b548b1608b41feb8b20cf0295114e41fcfb386"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v11_light.json": {
+      "bytes": 2034,
+      "sha256": "ae18e1af91f7bf00dee9af7aa8195789604cd0d18d852f2ad86ed09ebc49de3b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v12_cert.json": {
+      "bytes": 2100,
+      "sha256": "fd4d00f27074e714cc4fdb301b0895f1b7e0630007ae4eafbd4f882099da7ce1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v13_light.json": {
+      "bytes": 2030,
+      "sha256": "8adc99b7883d016babca75bd040c6d9d72d113bf49a758fef931d1f62c47a88e"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v14_light.json": {
+      "bytes": 2029,
+      "sha256": "ef12b1977b94ae85082a35b1b580020c56dd67e7b68bdfde0a2990503e571513"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v15_full.json": {
+      "bytes": 1952,
+      "sha256": "6a83a97b9fee97972116ae9a5bf1ae09463cb9ff1515e17ebe176f77cf8f000b"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v16_cert.json": {
+      "bytes": 2106,
+      "sha256": "a6a1e438e748d5012db8da7b5a2a8a72b13e6f42d9c86b16590c4d097d826ed1"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v17_light.json": {
+      "bytes": 2028,
+      "sha256": "623315ba19144091bb0158f233607bbafe530c34e2fc748e715035785703a509"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v18_light.json": {
+      "bytes": 2033,
+      "sha256": "a6916f2e63ff78660b023f4c31fd1977a6281f12d406448606cc0a159b3b2914"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v19_full.json": {
+      "bytes": 1954,
+      "sha256": "dc06316a9c4a20b3dc94b80e531601892648f3c4c6d48e190002013f98ea68d8"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v20_light.json": {
+      "bytes": 2029,
+      "sha256": "1d25e7260d02e01debbe9b9363f708feff497d4e3191ba8f2b70a8647527aa95"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v21_cert.json": {
+      "bytes": 2107,
+      "sha256": "d70d88834b269b747aaf828626cb220afe6d8ac5c0bcf159a4a980f708cf38a4"
+    },
+    "circom/m9_protocol_v2/proofs/partC_k6_lock_v22_light.json": {
+      "bytes": 2029,
+      "sha256": "4df6275a9948e40274f8cd6cb319875d457262e6cf09aa4e2b56e006c1e7c416"
+    },
+    "circom/paired_evidence.cjs": {
+      "bytes": 5377,
+      "sha256": "7b09ff08b4e0aca2822948ba521003ff6bc0c0c9e90b84c412841e461a5e7569"
+    },
+    "circom/protocol_v2.cjs": {
+      "bytes": 8880,
+      "sha256": "b4d5103567ea3d09f0a162592655574d9ab00feb29f2cc597a104e476c1944f4"
+    },
     "circom/r1cs_negative_report.json": {
       "bytes": 3654,
       "sha256": "0e152c24f4bbfe02c02d775efb2836870bef3129480a50d7bf961cb442a768a6"
@@ -11945,6 +12897,10 @@
       "bytes": 21162,
       "sha256": "cdee9b9f8de4b02d030e85e5254d0d0926bb71d578cfe1c06f52aebcb22f8af1"
     },
+    "circom/run_m9_protocol_v2.cjs": {
+      "bytes": 40655,
+      "sha256": "ab5afc91288886f07b6e2e35d59ebae60c3fb930e5d860fb63626633c3166b11"
+    },
     "circom/run_r1cs_negative_tests.cjs": {
       "bytes": 19299,
       "sha256": "3d038bf6fe527b10259b8d8285991ed29b55a38ef3b96085c84162b5e883b2c8"
@@ -12004,6 +12960,10 @@
     "circom/verify_m8_n128.cjs": {
       "bytes": 3880,
       "sha256": "e9d2948985f0cbbf6ad59e511589de13d631d280ab54ea2e47811eba2086b421"
+    },
+    "circom/verify_m9_protocol_v2.cjs": {
+      "bytes": 5298,
+      "sha256": "23180dfea1a1b6d6b3e3ff3fd9268f81e93ad0d93705a02215fa187b37c47bbe"
     },
     "exact_oracle.py": {
       "bytes": 4661,
@@ -12430,20 +13390,12 @@
       "sha256": "857f9d03a8af00805ed8297f93384fd92ed176a50679edd496faeda27315a533"
     },
     "verify_all.py": {
-      "bytes": 17344,
-      "sha256": "23bb1304de1c400ad3067bd13306c80bcd6aa991c99fe9532268752a71aa606f"
+      "bytes": 19046,
+      "sha256": "16307c2db5dc916c2a9afb45846a5031516acba2bc9943a9076dd25add8e758c"
     },
     "verify_freeze_proj.py": {
       "bytes": 6745,
       "sha256": "9c8b4dbb9bdae8b05c7c0812e2d5ce956b52a7b909f06b8222ab62388c85d448"
-    },
-    "circom/build_workspace.cjs": {
-      "bytes": 2453,
-      "sha256": "6902a57f3110a023823cc34dab72bbee3a0af3b6e76d16e1924c62798fa4bc20"
-    },
-    "circom/paired_evidence.cjs": {
-      "bytes": 5377,
-      "sha256": "7b09ff08b4e0aca2822948ba521003ff6bc0c0c9e90b84c412841e461a5e7569"
     }
   }
 }

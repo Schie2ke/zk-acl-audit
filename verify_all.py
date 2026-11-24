@@ -98,8 +98,9 @@ def check_proof_inventory_and_paper_numbers() -> None:
     b4 = list((ROOT / "circom/m6_spectrum/proofs").glob("*.json"))
     b5 = list((ROOT / BATCH / "proofs").glob("*.json"))
     b6 = list((ROOT / "circom/m8_n128_sensitivity/proofs").glob("*.json"))
-    counts = list(map(len, (b1, b2, b3, b4, b5, b6)))
-    assert counts == [312, 708, 131, 370, 900, 297]
+    b7 = list((ROOT / "circom/m9_protocol_v2/proofs").glob("*.json"))
+    counts = list(map(len, (b1, b2, b3, b4, b5, b6, b7)))
+    assert counts == [312, 708, 131, 370, 900, 297, 232]
     print(f"[PASS] On-disk proof inventory: {counts} -> {sum(counts)} proofs.")
 
     # 2. Security negative matrix & production R1CS verification
@@ -245,6 +246,24 @@ def check_batch_vi_and_freeze_proj(manifest):
     print("[PASS] Batch VI (N=128): 9 runs, 297 proofs, 3 rounds 14 -> 2, residual < 1e-6 s; "
           "Freeze-Proj (4->3, 7->7, 14->14), 0/12 ALLOW overlap & MoJ 8-commit dedup verified.")
 
+    # 7. Batch VII (Protocol v2: liveness recovery, policy-agnostic multi-policy reuse, batch-size sensitivity)
+    m9a = read_json("circom/m9_protocol_v2/exp_a_liveness_and_negatives.json")
+    assert m9a["all_passed"] and m9a["stateless_prf_recomputation_verified"]
+    assert m9a["unsafe_pr6919_ver1_rejected"]["ok"] is False
+    assert m9a["legacy_v1_deadlock_reproduced"]["actual_error"] == "VERSION_DISCONTINUITY"
+    assert len(m9a["protocol_v2_recovery_proofs"]) == 6 and len(m9a["protocol_v2_negative_tests"]) == 6
+    m9b = read_json("circom/m9_protocol_v2/exp_b_multi_policy_retroactive.json")
+    assert m9b["exporter_signatures_issued"] == 3 and m9b["distinct_policies_audited"] == 4
+    assert m9b["total_verified_proofs"] == 12 and m9b["exporter_policy_agnostic"] and m9b["stateless_prf_verified"]
+    m9c = read_json("circom/m9_protocol_v2/exp_c_batch_size_sensitivity.json")
+    assert m9c["capacity_N"] == 128 and m9c["total_verified_proofs"] == 214
+    regimes = {r["batch_k"]: r for r in m9c["regimes"]}
+    assert regimes[1]["winner"] == "Lock" and regimes[2]["winner"] == "Lock"
+    assert regimes[4]["winner"] == "Freeze" and regimes[6]["winner"] == "Freeze"
+    assert regimes[6]["freeze_full_count"] == regimes[6]["lock_full_count"] == 4
+    print("[PASS] Batch VII (Protocol v2): 232 proofs — liveness recovery + 6/6 fail-closed negatives, "
+          "3 policy-agnostic sigs -> 4 heterogeneous/retroactive policies, and N=128 batch-size transition (k=1,2 Lock; k=4,6 Freeze).")
+
 
 def run_crypto_verifiers(node_modules: Path | None) -> None:
     env = os.environ.copy()
@@ -260,6 +279,7 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
         (131, "verify_m5b_evidence.cjs"), (370, "verify_m6_evidence.cjs"),
         (900, "verify_m7_paired.cjs"),
         (297, "verify_m8_n128.cjs"),
+        (232, "verify_m9_protocol_v2.cjs"),
     )
     # The first four verifiers emit reports in their working tree. Run them
     # on an isolated copy of the already authenticated archive payload.
@@ -272,17 +292,18 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
             shutil.copyfile(ROOT / rel, dest)
         total = 0
         for i, (expected, script) in enumerate(expected_counts, 1):
-            print(f"--- Cryptographic verifier {i}/6: {script} ---", flush=True)
+            print(f"--- Cryptographic verifier {i}/7: {script} ---", flush=True)
             proc = subprocess.run(["node", work / "circom" / script], cwd=work / "circom",
                                   env=env, stdout=subprocess.PIPE, text=True, encoding="utf-8", check=False)
             print(proc.stdout, end="", flush=True)
             assert proc.returncode == 0, f"Cryptographic verifier failed: {script} (exit {proc.returncode})"
             result = json.loads(proc.stdout.strip().splitlines()[-1])
             assert result["complete"] and result.get("total_proofs_verified", result.get("proofs")) == expected
-            assert result.get("total_snapshot_signatures_verified", expected) == expected
+            sig_cnt = result.get("total_snapshot_signatures_verified", result.get("total_signatures_verified", expected))
+            assert sig_cnt == expected
             total += expected
-        assert total == 2718
-    print("[PASS] ALL 2,718/2,718 Groth16 proofs and Ed25519 snapshot signatures verified.")
+        assert total == 2950
+    print("[PASS] ALL 2,950/2,950 Groth16 proofs and Ed25519 snapshot signatures verified.")
 
 
 def main() -> None:

@@ -1,6 +1,6 @@
 # Incremental Zero-Knowledge Compliance Auditing for Ordered Stateless ACLs
 
-This repository contains the complete Circom/Groth16 circuits, protocol verifiers, reference models, synthetic traces, public cloud configuration replay scripts, and 2,718 independently verified proof artifacts accompanying the paper:
+This repository contains the complete Circom/Groth16 circuits, Protocol v2 verifier (policy-agnostic snapshots, stateless PRF salts, fail-closed domain projection, and liveness-safe full re-anchoring), reference models, synthetic traces, public cloud configuration replay scripts, and **2,950** independently verified proof artifacts across Batches I–VII accompanying the paper:
 
 > **Incremental Zero-Knowledge Compliance Auditing of Ordered Stateless Access Control Lists**  
 > *(有序无状态访问控制列表的增量零知识合规审计)*
@@ -18,13 +18,14 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 
 | Path | Description |
 | :--- | :--- |
-| `verify_all.py` | Primary verification entry script (SHA-256 manifest, 33 circuit digests, 2,718 proofs, `Freeze-Proj`, and `--crypto` full verification) |
+| `verify_all.py` | Primary verification entry script (SHA-256 manifest, 33 circuit digests, 2,950 proofs across Batches I–VII, `Freeze-Proj`, and `--crypto` full verification) |
 | `verify_freeze_proj.py` | Deterministic counterfactual verifier for Policy-Projected Freeze (`Freeze-Proj`), `0/12` ALLOW-overlap audit, and UK MoJ 8-commit deduplication |
+| `circom/protocol_v2.cjs` | Protocol v2 implementation: policy-agnostic Ed25519 snapshot envelope (`ts`, fail-closed `unprojected_allow_count`), stateless HMAC-SHA256 PRF salt derivation, CSPRNG 252-bit salts, and liveness-safe `ver > anchor.ver` full re-anchoring |
 | `circom/circuits/` & `circom/circuits_n128/` | All 45 Circom 2.2.3 production circuit sources (39 base + 6 compact `N=128` wrappers) |
 | `circom/circomlib/` | Vendored `circomlib` templates |
 | `circom/build/` & `circom/m8_n128_sensitivity/vks/` | All 33 Groth16 `verification_key.json` files (anchored in `PRODUCTION_R1CS_VK_DIGESTS.json`) |
-| `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze` & `Lock`), R1CS negative tests, and 6 batch cryptographic verifiers |
-| `circom/m4_results/` ... `circom/m8_n128_sensitivity/` | Raw logs and all **2,718** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–VI |
+| `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze` & `Lock`), R1CS negative tests, and 7 batch cryptographic verifiers |
+| `circom/m4_results/` ... `circom/m9_protocol_v2/` | Raw logs and all **2,950** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–VII |
 | `moj_pilot/` | Scoped UK Ministry of Justice public AWS NACL offline replay scripts, filtering ledger (`76 -> 11`), and `b=0/1` proofs |
 | `real_trace_pilot_v2/` | Preregistered screening protocol, pinned commits, and exclusion ledger for 4 public infrastructure repositories (`0/4`) |
 | `models.py`, `exact_oracle.py`, `certificate.py`, `state_machine.py`, `trace_*.json` | Offline Python reference model, lock-management stress sweep, and synthetic traces (`N=64, 128, 256`) |

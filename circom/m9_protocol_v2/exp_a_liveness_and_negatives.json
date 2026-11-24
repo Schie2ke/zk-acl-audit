@@ -1,0 +1,110 @@
+{
+  "schema": "m9_partA_liveness_recovery/v1",
+  "scope": "laa-development/general-private/ingress",
+  "stateless_prf_recomputation_verified": true,
+  "unsafe_pr6919_ver1_rejected": {
+    "ok": false,
+    "reason": "NO_CERT_AT_DEPTH_B"
+  },
+  "legacy_v1_deadlock_reproduced": {
+    "case": "legacy_v1_deadlock_on_recovery_ver2",
+    "expected_error": "VERSION_DISCONTINUITY",
+    "actual_error": "VERSION_DISCONTINUITY",
+    "rejected": true
+  },
+  "protocol_v2_recovery_proofs": [
+    {
+      "proof_rel": "proofs/partA_v0_freeze_full.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "env_ms": 0.38589999999999236,
+      "prove_ms": 1309.1100999999999,
+      "verify_ms": 12.463700000000017,
+      "total_ms": 1321.9596999999999
+    },
+    {
+      "proof_rel": "proofs/partA_v0_lock_full.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "env_ms": 0.6720000000000255,
+      "prove_ms": 1479.5312,
+      "verify_ms": 16.934200000000146,
+      "total_ms": 1497.1374
+    },
+    {
+      "proof_rel": "proofs/partA_v2_freeze_full_recovery.json",
+      "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
+      "mode": "pure_lookup",
+      "env_ms": 0.3905000000004293,
+      "prove_ms": 1449.8025000000002,
+      "verify_ms": 19.36749999999938,
+      "total_ms": 1469.5605
+    },
+    {
+      "proof_rel": "proofs/partA_v2_lock_full_recovery.json",
+      "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
+      "mode": "ckpt_lookup",
+      "env_ms": 0.9333999999998923,
+      "prove_ms": 1817.0326999999997,
+      "verify_ms": 11.930299999999988,
+      "total_ms": 1829.8963999999996
+    },
+    {
+      "proof_rel": "proofs/partA_v3_freeze_light_resumed.json",
+      "circuit": "fw_delta_light_freeze_N16_Q4_k4",
+      "mode": "light_freeze",
+      "env_ms": 0.6741999999994732,
+      "prove_ms": 949.2313999999997,
+      "verify_ms": 14.529099999999744,
+      "total_ms": 964.4346999999989
+    },
+    {
+      "proof_rel": "proofs/partA_v3_lock_light_resumed.json",
+      "circuit": "fw_delta_light_strong_N16_Q4_k4",
+      "mode": "strong",
+      "env_ms": 1.7255999999997584,
+      "prove_ms": 1028.5719,
+      "verify_ms": 20.294799999999668,
+      "total_ms": 1050.5922999999993
+    }
+  ],
+  "protocol_v2_negative_tests": [
+    {
+      "case": "fail_closed_ipv6_unprojected_allow",
+      "expected_error": "UNPROJECTED_ALLOW_PRESENT",
+      "actual_error": "UNPROJECTED_ALLOW_PRESENT",
+      "rejected": true
+    },
+    {
+      "case": "withholding_stale_timestamp",
+      "expected_error": "STALE_SNAPSHOT_TIMESTAMP",
+      "actual_error": "STALE_SNAPSHOT_TIMESTAMP",
+      "rejected": true
+    },
+    {
+      "case": "timestamp_rollback_rejected",
+      "expected_error": "TIMESTAMP_ROLLBACK",
+      "actual_error": "TIMESTAMP_ROLLBACK",
+      "rejected": true
+    },
+    {
+      "case": "full_reanchor_replay_rejected",
+      "expected_error": "VERSION_ROLLBACK_OR_REPLAY",
+      "actual_error": "VERSION_ROLLBACK_OR_REPLAY",
+      "rejected": true
+    },
+    {
+      "case": "incremental_version_skip_rejected",
+      "expected_error": "INCREMENTAL_VERSION_DISCONTINUITY",
+      "actual_error": "INCREMENTAL_VERSION_DISCONTINUITY",
+      "rejected": true
+    },
+    {
+      "case": "cross_policy_substitution_rejected",
+      "expected_error": "POLICY_MISMATCH",
+      "actual_error": "POLICY_MISMATCH",
+      "rejected": true
+    }
+  ],
+  "all_passed": true
+}
