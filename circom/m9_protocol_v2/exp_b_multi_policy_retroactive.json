@@ -1,8 +1,10 @@
 {
-  "schema": "m9_partB_multi_policy_retroactive/v1",
+  "schema": "m9_partB_multi_policy_retroactive/v2",
   "scope": "laa-development/general-private/ingress",
+  "projection_mode": "authorized_ipv4_tcp_udp_projection",
+  "envelope_unprojected_allow_count": 5,
   "exporter_signatures_issued": 3,
-  "exporter_total_commit_and_sign_ms": 12.06460000000152,
+  "exporter_total_commit_and_sign_ms": 8.99539999999979,
   "distinct_policies_audited": 4,
   "total_verified_proofs": 12,
   "signature_amortization_factor": 4,
@@ -14,8 +16,8 @@
       "description": "Non-RFC1918 TCP 3389 (RDP, shadowed by rule 5000)",
       "retroactive": false,
       "policy_hash": "14883449471332817625537041500594839916920946794206188166815289911460015985874",
-      "init_ms": 1642.4931000000015,
-      "update_ms": 2051.0748000000003,
+      "init_ms": 1795.278099999996,
+      "update_ms": 2310.250600000003,
       "steps": [
         {
           "ver": 0,
@@ -24,10 +26,10 @@
           "proof_rel": "proofs/partB_P1_rdp_3389_v0_full.json",
           "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
           "mode": "pure_lookup",
-          "env_ms": 0.21110000000044238,
-          "prove_ms": 1622.508600000001,
-          "verify_ms": 19.773400000000038,
-          "total_ms": 1642.4931000000015
+          "env_ms": 0.23080000000118162,
+          "prove_ms": 1777.714399999997,
+          "verify_ms": 17.332899999997608,
+          "total_ms": 1795.278099999996
         },
         {
           "ver": 1,
@@ -35,10 +37,10 @@
           "proof_rel": "proofs/partB_P1_rdp_3389_v1_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.8099999999994907,
-          "prove_ms": 989.6183000000001,
-          "verify_ms": 14.783799999999246,
-          "total_ms": 1005.2120999999988
+          "env_ms": 1.049699999999575,
+          "prove_ms": 1139.346300000001,
+          "verify_ms": 18.031200000001263,
+          "total_ms": 1158.427200000002
         },
         {
           "ver": 2,
@@ -46,10 +48,10 @@
           "proof_rel": "proofs/partB_P1_rdp_3389_v2_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.9655000000002474,
-          "prove_ms": 1025.3901000000005,
-          "verify_ms": 19.50710000000072,
-          "total_ms": 1045.8627000000015
+          "env_ms": 1.0977999999995518,
+          "prove_ms": 1131.229900000002,
+          "verify_ms": 19.495699999999488,
+          "total_ms": 1151.8234000000011
         }
       ]
     },
@@ -58,8 +60,8 @@
       "description": "Non-RFC1918 TCP 22 (SSH, default-deny)",
       "retroactive": false,
       "policy_hash": "16716144054431070361676486493924747821208753347902498749444297463818123942725",
-      "init_ms": 1656.4183000000012,
-      "update_ms": 2045.3143000000018,
+      "init_ms": 1707.8496999999988,
+      "update_ms": 2160.5752000000066,
       "steps": [
         {
           "ver": 0,
@@ -68,10 +70,10 @@
           "proof_rel": "proofs/partB_P2_ssh_22_v0_full.json",
           "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
           "mode": "pure_lookup",
-          "env_ms": 0.8271000000004278,
-          "prove_ms": 1640.6733999999997,
-          "verify_ms": 14.91780000000108,
-          "total_ms": 1656.4183000000012
+          "env_ms": 0.8582999999998719,
+          "prove_ms": 1691.902299999998,
+          "verify_ms": 15.089100000001054,
+          "total_ms": 1707.8496999999988
         },
         {
           "ver": 1,
@@ -79,10 +81,10 @@
           "proof_rel": "proofs/partB_P2_ssh_22_v1_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.9628000000011525,
-          "prove_ms": 1000.3081999999995,
-          "verify_ms": 21.62169999999969,
-          "total_ms": 1022.8927000000003
+          "env_ms": 0.9709000000002561,
+          "prove_ms": 1089.1392000000014,
+          "verify_ms": 21.13770000000295,
+          "total_ms": 1111.2478000000046
         },
         {
           "ver": 2,
@@ -90,10 +92,10 @@
           "proof_rel": "proofs/partB_P2_ssh_22_v2_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.827000000001135,
-          "prove_ms": 1001.8718999999983,
-          "verify_ms": 19.722700000002078,
-          "total_ms": 1022.4216000000015
+          "env_ms": 0.77639999999883,
+          "prove_ms": 1027.4553000000014,
+          "verify_ms": 21.09570000000167,
+          "total_ms": 1049.327400000002
         }
       ]
     },
@@ -102,8 +104,8 @@
       "description": "Non-RFC1918 TCP 445 (SMB, default-deny)",
       "retroactive": false,
       "policy_hash": "15103675476434125883029833946944919531263710847413602781990792736722900812783",
-      "init_ms": 1699.7777999999998,
-      "update_ms": 2144.849299999998,
+      "init_ms": 1681.620799999997,
+      "update_ms": 2129.304100000001,
       "steps": [
         {
           "ver": 0,
@@ -112,10 +114,10 @@
           "proof_rel": "proofs/partB_P3_smb_445_v0_full.json",
           "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
           "mode": "pure_lookup",
-          "env_ms": 0.5182999999997264,
-          "prove_ms": 1680.2816999999995,
-          "verify_ms": 18.97780000000057,
-          "total_ms": 1699.7777999999998
+          "env_ms": 0.8964999999989232,
+          "prove_ms": 1666.3400999999976,
+          "verify_ms": 14.384200000000419,
+          "total_ms": 1681.620799999997
         },
         {
           "ver": 1,
@@ -123,10 +125,10 @@
           "proof_rel": "proofs/partB_P3_smb_445_v1_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.8505000000004657,
-          "prove_ms": 1115.6588999999985,
-          "verify_ms": 18.6221000000005,
-          "total_ms": 1135.1314999999995
+          "env_ms": 0.9294999999983702,
+          "prove_ms": 1072.3739000000023,
+          "verify_ms": 18.753500000002532,
+          "total_ms": 1092.0569000000032
         },
         {
           "ver": 2,
@@ -134,10 +136,10 @@
           "proof_rel": "proofs/partB_P3_smb_445_v2_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.8500999999996566,
-          "prove_ms": 990.3184000000001,
-          "verify_ms": 18.549299999998766,
-          "total_ms": 1009.7177999999985
+          "env_ms": 0.8836999999984982,
+          "prove_ms": 1020.178899999999,
+          "verify_ms": 16.1846000000005,
+          "total_ms": 1037.247199999998
         }
       ]
     },
@@ -146,8 +148,8 @@
       "description": "Retroactive ex-post CVE audit: Non-RFC1918 UDP 161 (SNMP)",
       "retroactive": true,
       "policy_hash": "241808254219616835589844945351574748408020640214329605480043350469237513901",
-      "init_ms": 1619.1601999999984,
-      "update_ms": 2030.7873,
+      "init_ms": 1734.4539000000004,
+      "update_ms": 2155.7955999999976,
       "steps": [
         {
           "ver": 0,
@@ -156,10 +158,10 @@
           "proof_rel": "proofs/partB_P4_retroactive_udp161_v0_full.json",
           "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
           "mode": "pure_lookup",
-          "env_ms": 0.7613000000019383,
-          "prove_ms": 1604.3783999999978,
-          "verify_ms": 14.02049999999872,
-          "total_ms": 1619.1601999999984
+          "env_ms": 0.9123000000035972,
+          "prove_ms": 1722.484199999999,
+          "verify_ms": 11.05739999999787,
+          "total_ms": 1734.4539000000004
         },
         {
           "ver": 1,
@@ -167,10 +169,10 @@
           "proof_rel": "proofs/partB_P4_retroactive_udp161_v1_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.8202000000019325,
-          "prove_ms": 944.5878000000012,
-          "verify_ms": 19.202900000000227,
-          "total_ms": 964.6109000000033
+          "env_ms": 0.9040999999997439,
+          "prove_ms": 1063.5967999999993,
+          "verify_ms": 15.792399999998452,
+          "total_ms": 1080.2932999999975
         },
         {
           "ver": 2,
@@ -178,10 +180,10 @@
           "proof_rel": "proofs/partB_P4_retroactive_udp161_v2_light.json",
           "circuit": "fw_delta_light_freeze_N16_Q4_k4",
           "mode": "light_freeze",
-          "env_ms": 0.8618999999998778,
-          "prove_ms": 1046.367299999998,
-          "verify_ms": 18.947199999998702,
-          "total_ms": 1066.1763999999966
+          "env_ms": 0.9951999999975669,
+          "prove_ms": 1060.5449000000008,
+          "verify_ms": 13.962200000001758,
+          "total_ms": 1075.5023
         }
       ]
     }

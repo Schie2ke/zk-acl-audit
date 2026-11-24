@@ -251,18 +251,22 @@ def check_batch_vi_and_freeze_proj(manifest):
     assert m9a["all_passed"] and m9a["stateless_prf_recomputation_verified"]
     assert m9a["unsafe_pr6919_ver1_rejected"]["ok"] is False
     assert m9a["legacy_v1_deadlock_reproduced"]["actual_error"] == "VERSION_DISCONTINUITY"
-    assert len(m9a["protocol_v2_recovery_proofs"]) == 6 and len(m9a["protocol_v2_negative_tests"]) == 6
+    assert len(m9a["protocol_v2_recovery_proofs"]) == 6 and len(m9a["protocol_v2_negative_tests"]) == 7
+    assert len(m9a["moj_uv_reconciliation_ledger"]) == 5
+    assert m9a["continuous_status_freshness_check"]["valid_at_5s"]["status"] == "VALID"
+    assert m9a["continuous_status_freshness_check"]["expired_at_3601s"]["status"] == "EXPIRED_UNKNOWN"
     m9b = read_json("circom/m9_protocol_v2/exp_b_multi_policy_retroactive.json")
     assert m9b["exporter_signatures_issued"] == 3 and m9b["distinct_policies_audited"] == 4
     assert m9b["total_verified_proofs"] == 12 and m9b["exporter_policy_agnostic"] and m9b["stateless_prf_verified"]
+    assert m9b["envelope_unprojected_allow_count"] == 5 and m9b["projection_mode"] == "authorized_ipv4_tcp_udp_projection"
     m9c = read_json("circom/m9_protocol_v2/exp_c_batch_size_sensitivity.json")
     assert m9c["capacity_N"] == 128 and m9c["total_verified_proofs"] == 214
     regimes = {r["batch_k"]: r for r in m9c["regimes"]}
     assert regimes[1]["winner"] == "Lock" and regimes[2]["winner"] == "Lock"
     assert regimes[4]["winner"] == "Freeze" and regimes[6]["winner"] == "Freeze"
     assert regimes[6]["freeze_full_count"] == regimes[6]["lock_full_count"] == 4
-    print("[PASS] Batch VII (Protocol v2): 232 proofs — liveness recovery + 6/6 fail-closed negatives, "
-          "3 policy-agnostic sigs -> 4 heterogeneous/retroactive policies, and N=128 batch-size transition (k=1,2 Lock; k=4,6 Freeze).")
+    print("[PASS] Batch VII (Protocol v2): 232 proofs — real MoJ u_v=5 strict rejection & authorized projection recovery, "
+          "7/7 negatives + status expiry, 3 policy-agnostic sigs -> 4 policies, and N=128 batch-size transition (k=1,2 Lock; k=4,6 Freeze).")
 
 
 def run_crypto_verifiers(node_modules: Path | None) -> None:

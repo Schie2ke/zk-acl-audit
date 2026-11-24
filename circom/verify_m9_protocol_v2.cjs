@@ -45,7 +45,14 @@ async function main() {
     const rec = JSON.parse(fs.readFileSync(path.join(PROOF_DIR, f), 'utf8'));
     assert.equal(rec.schema, 'zkfw_protocol_v2_proof/v1', f);
     assert.equal(rec.snapshot.schema, 'zkfw/snapshot/v2', f);
-    assert.equal(rec.snapshot.unprojected_allow_count, 0, `Fail-closed check failed in ${f}`);
+    const projMode = rec.projection_mode || 'strict_fail_closed';
+    if (projMode === 'strict_fail_closed') {
+      assert.equal(rec.snapshot.unprojected_allow_count, 0, `Strict fail-closed check failed in ${f}`);
+    } else if (projMode === 'authorized_ipv4_tcp_udp_projection') {
+      assert.equal(rec.snapshot.unprojected_allow_count, 5, `Expected honest MoJ u_v=5 in ${f}`);
+    } else {
+      throw new Error(`Unknown projection_mode ${projMode} in ${f}`);
+    }
     assert(!('policy' in rec.snapshot), `Exporter snapshot must be policy-agnostic in ${f}`);
 
     // 1. Re-verify Ed25519 policy-agnostic v2 snapshot signature

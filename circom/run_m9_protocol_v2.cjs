@@ -76,15 +76,25 @@ function makeNonRfc1918Policy(portLow, portHigh, protoMask) {
   ].map(E.box9to10);
 }
 
+function countProtocolAllAllows(rawRules) {
+  // In AWS NACL Terraform source (data.tf), protocol="-1" (all protocols: TCP/UDP/ICMP/GRE/ESP)
+  // projects to box[8] === 3 (TCP|UDP) with full ports [0, 65535].
+  const prios = rawRules
+    .filter((r) => r.action === 'ALLOW' && r.box[8] === 3 && r.box[6] === 0 && r.box[7] === 65535)
+    .map((r) => r.prio);
+  return { count: prios.length, rule_prios: prios };
+}
+
 async function proveVerifyAndSave({
   proofId, baseDir, circuitName, mode, input, snapshot, exporterPubKey,
   exporterPubPem, expectedScope, expectedPolicy, whitelist, anchor, nowUnixS, maxAgeS,
+  projectionMode = 'strict_fail_closed',
 }) {
   const art = loadCircuit(baseDir, circuitName);
   const tEnv0 = performance.now();
   P2.checkEnvelopeV2({
     snapshot, publicKey: exporterPubKey, expectedScope, expectedPolicy,
-    name: circuitName, whitelist, mode, input, anchor, nowUnixS, maxAgeS,
+    name: circuitName, whitelist, mode, input, anchor, nowUnixS, maxAgeS, projectionMode,
   });
   const envMs = performance.now() - tEnv0;
 
@@ -105,6 +115,7 @@ async function proveVerifyAndSave({
     circuit: circuitName,
     circuit_dir: path.basename(baseDir),
     mode,
+    projection_mode: projectionMode,
     scope: String(expectedScope),
     policy_hash: String(expectedPolicy),
     snapshot: {
@@ -184,32 +195,36 @@ async function runPartA() {
 
   const t0 = 1714563000; // 2024-05-01T11:30:00Z
   const seqRaw = [
-    { ver: 0, label: 'dcc438def_safe_init', rules: r0, ts: t0 },
-    { ver: 1, label: 'pr6919_c45212d8d_unsafe_allow3389', rules: r1, ts: t0 + 60 },
-    { ver: 2, label: '6dffdb7a4_safe_recovery', rules: r2, ts: t0 + 1127 },
-    { ver: 3, label: 'cda4c21fb_safe_incremental', rules: r3, ts: t0 + 1800 },
+    { ver: 0, label: 'dcc438def_safe_init', sha: tr.init_snapshot.sha, rawRules: tr.init_snapshot.rules, rules: r0, ts: t0 },
+    { ver: 1, label: 'pr6919_c45212d8d_unsafe_allow3389', sha: 'c45212d8d_pr6919', rawRules: r1Raw, rules: r1, ts: t0 + 60 },
+    { ver: 2, label: '6dffdb7a4_safe_recovery', sha: tr.steps[0].sha, rawRules: tr.steps[0].rules, rules: r2, ts: t0 + 1127 },
+    { ver: 3, label: 'cda4c21fb_safe_incremental', sha: tr.steps[1].sha, rawRules: tr.steps[1].rules, rules: r3, ts: t0 + 1800 },
   ];
 
-  // Policy-agnostic Exporter derives stateless PRF salts and signs ALL 4 snapshots (including ver=1!)
+  // Policy-agnostic Exporter derives PRF salts and signs ALL 4 snapshots with HONEST source u_v
+  // (counting the 5 real AWS NACL protocol=-1 ALLOW rules: 1000, 2010, 4000, 4100, 4200)!
   const states = [];
   let prevSt = null;
   for (const item of seqRaw) {
+    const uvInfo = countProtocolAllAllows(item.rawRules);
+    assert.equal(uvInfo.count, 5, `Expected 5 protocol=-1 ALLOW rules in MoJ ${item.label}, got ${uvInfo.count}`);
     const st = P2.buildStateWithPrf(d, scopeId, item.ver, item.rules, masterPrfKey, prevSt);
     // Verify stateless restart reproduces identical R_cfg with zero per-slot secret DB
     const recomputed = P2.statelessRecomputeRoot(d, scopeId, item.rules, st.modVers, masterPrfKey);
     assert.equal(recomputed.toString(), st.cfgTree.root.toString(), 'Stateless PRF root mismatch');
     const snap = P2.signSnapshotV2(keys.privateKey, {
       scope: scopeId, ver: item.ver, cfg: st.cfgTree.root.toString(),
-      ts_unix_s: item.ts, unprojected_allow_count: 0,
+      ts_unix_s: item.ts, unprojected_allow_count: uvInfo.count,
     });
-    const entry = { ...item, ...st, snapshot: snap };
+    const entry = { ...item, ...st, uvInfo, snapshot: snap };
     states.push(entry);
     prevSt = entry;
   }
 
   const proofs = [];
+  const PROJ_MODE = 'authorized_ipv4_tcp_udp_projection';
 
-  // 1. Bootstrap ver=0 (Freeze uses FULL-PURE; Lock uses FULL-CKPT)
+  // 1. Bootstrap ver=0 (Freeze uses FULL-PURE; Lock uses FULL-CKPT) under pre-registered projection mode
   const f0 = E.buildFullCircuitInput({
     d, Q, b: 0, K_cov: 4, scopeId, ver: 0, policyBoxes10,
     rules: states[0].rules, cfgTree: states[0].cfgTree, cfgSalts: states[0].cfgSalts,
@@ -221,7 +236,7 @@ async function runPartA() {
     mode: 'pure_lookup', input: f0.input, snapshot: states[0].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: null,
-    nowUnixS: states[0].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[0].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA0Freeze);
   let anchorFreeze = { ver: '0', cfg: states[0].cfgTree.root.toString(), ts_unix_s: states[0].ts };
@@ -237,7 +252,7 @@ async function runPartA() {
     mode: 'ckpt_lookup', input: l0.input, snapshot: states[0].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: null,
-    nowUnixS: states[0].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[0].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA0Lock);
   let anchorLock = {
@@ -276,7 +291,7 @@ async function runPartA() {
     mode: 'pure_lookup', input: f2.input, snapshot: states[2].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: anchorFreeze,
-    nowUnixS: states[2].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[2].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA2Freeze);
   anchorFreeze = { ver: '2', cfg: states[2].cfgTree.root.toString(), ts_unix_s: states[2].ts };
@@ -292,7 +307,7 @@ async function runPartA() {
     mode: 'ckpt_lookup', input: l2.input, snapshot: states[2].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: anchorLock,
-    nowUnixS: states[2].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[2].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA2Lock);
   anchorLock = {
@@ -312,7 +327,7 @@ async function runPartA() {
     mode: 'light_freeze', input: f3.input, snapshot: states[3].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: anchorFreeze,
-    nowUnixS: states[3].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[3].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA3Freeze);
 
@@ -329,14 +344,23 @@ async function runPartA() {
     mode: 'strong', input: l3.input, snapshot: states[3].snapshot,
     exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
     expectedScope: scopeId, expectedPolicy: policyHashStr, whitelist, anchor: anchorLock,
-    nowUnixS: states[3].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[3].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   });
   proofs.push(pA3Lock);
 
-  // 5. Six Negative Protocol v2 Security Tests
+  // 5. Seven Negative & Expiry Protocol v2 Security Tests
   const negatives = [];
 
-  // Neg 1: Fail-Closed unprojected IPv6 ALLOW (::/0 ALLOW TCP 3389 -> unprojected_allow_count = 1)
+  // Neg 1: REAL UK MoJ protocol=-1 ALLOW (u_v = 5 from rules 1000,2010,4000,4100,4200) under default strict_fail_closed -> REJECTED!
+  negatives.push(expectThrows(() => P2.checkEnvelopeV2({
+    snapshot: states[0].snapshot, publicKey: keys.publicKey,
+    expectedScope: scopeId, expectedPolicy: policyHashStr,
+    name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
+    input: f0.input, anchor: null, nowUnixS: states[0].ts + 5, maxAgeS: 3600,
+    projectionMode: 'strict_fail_closed',
+  }), 'UNPROJECTED_ALLOW_PRESENT', 'real_moj_protocol_all_uv5_rejected_in_strict_mode'));
+
+  // Neg 2: Synthetic IPv6 unprojected ALLOW (u_v = 1) under strict_fail_closed -> REJECTED!
   const snapIpv6Drop = P2.signSnapshotV2(keys.privateKey, {
     scope: scopeId, ver: 4, cfg: states[3].cfgTree.root.toString(),
     ts_unix_s: states[3].ts + 10, unprojected_allow_count: 1,
@@ -347,71 +371,88 @@ async function runPartA() {
     name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
     input: { ...f2.input, ver: '4', cfg_root: states[3].cfgTree.root.toString() },
     anchor: anchorFreeze, nowUnixS: states[3].ts + 15, maxAgeS: 3600,
+    projectionMode: 'strict_fail_closed',
   }), 'UNPROJECTED_ALLOW_PRESENT', 'fail_closed_ipv6_unprojected_allow'));
 
-  // Neg 2: Stale / withheld timestamp
+  // Neg 3: Stale / withheld timestamp at acceptance time
   negatives.push(expectThrows(() => P2.checkEnvelopeV2({
     snapshot: states[2].snapshot, publicKey: keys.publicKey,
     expectedScope: scopeId, expectedPolicy: policyHashStr,
     name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
     input: f2.input, anchor: { ver: '0', cfg: states[0].cfgTree.root.toString(), ts_unix_s: states[0].ts },
-    nowUnixS: states[2].ts + 7200, maxAgeS: 3600,
+    nowUnixS: states[2].ts + 7200, maxAgeS: 3600, projectionMode: PROJ_MODE,
   }), 'STALE_SNAPSHOT_TIMESTAMP', 'withholding_stale_timestamp'));
 
-  // Neg 3: Timestamp rollback
+  // Neg 4: Timestamp rollback
   const snapTsBack = P2.signSnapshotV2(keys.privateKey, {
     scope: scopeId, ver: 4, cfg: states[3].cfgTree.root.toString(),
-    ts_unix_s: states[2].ts - 10, unprojected_allow_count: 0,
+    ts_unix_s: states[2].ts - 10, unprojected_allow_count: 5,
   });
   negatives.push(expectThrows(() => P2.checkEnvelopeV2({
     snapshot: snapTsBack, publicKey: keys.publicKey,
     expectedScope: scopeId, expectedPolicy: policyHashStr,
     name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
     input: { ...f2.input, ver: '4', cfg_root: states[3].cfgTree.root.toString() },
-    anchor: anchorFreeze, nowUnixS: states[2].ts + 10, maxAgeS: 3600,
+    anchor: anchorFreeze, nowUnixS: states[2].ts + 10, maxAgeS: 3600, projectionMode: PROJ_MODE,
   }), 'TIMESTAMP_ROLLBACK', 'timestamp_rollback_rejected'));
 
-  // Neg 4: Version rollback / replay on FULL re-anchoring
+  // Neg 5: Version rollback / replay on FULL re-anchoring
   negatives.push(expectThrows(() => P2.checkEnvelopeV2({
     snapshot: states[2].snapshot, publicKey: keys.publicKey,
     expectedScope: scopeId, expectedPolicy: policyHashStr,
     name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
-    input: f2.input, anchor: anchorFreeze, // anchorFreeze.ver == 2 == snapshot.ver
-    nowUnixS: states[2].ts + 5, maxAgeS: 3600,
+    input: f2.input, anchor: anchorFreeze,
+    nowUnixS: states[2].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   }), 'VERSION_ROLLBACK_OR_REPLAY', 'full_reanchor_replay_rejected'));
 
-  // Neg 5: Incremental skip across rejected ver=1 (attempting Light v0 -> v2 directly)
+  // Neg 6: Incremental skip across rejected ver=1 (attempting Light v0 -> v2 directly)
   negatives.push(expectThrows(() => P2.checkEnvelopeV2({
     snapshot: states[2].snapshot, publicKey: keys.publicKey,
     expectedScope: scopeId, expectedPolicy: policyHashStr,
     name: N16_CIRCUITS.light_freeze, whitelist, mode: 'light_freeze',
     input: { ...f3.input, prev_ver: '0', new_ver: '2', prev_cfg_root: states[0].cfgTree.root.toString(), new_cfg_root: states[2].cfgTree.root.toString() },
     anchor: { ver: '0', cfg: states[0].cfgTree.root.toString(), ts_unix_s: states[0].ts },
-    nowUnixS: states[2].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[2].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   }), 'INCREMENTAL_VERSION_DISCONTINUITY', 'incremental_version_skip_rejected'));
 
-  // Neg 6: Cross-policy substitution under policy-agnostic Exporter signature
+  // Neg 7: Cross-policy substitution under policy-agnostic Exporter signature
   const sshPolicyHash = E.policyHash(makeNonRfc1918Policy(22, 22, 1)).toString();
   negatives.push(expectThrows(() => P2.checkEnvelopeV2({
     snapshot: states[2].snapshot, publicKey: keys.publicKey,
-    expectedScope: scopeId, expectedPolicy: sshPolicyHash, // verifier expects SSH, proof is for RDP
+    expectedScope: scopeId, expectedPolicy: sshPolicyHash,
     name: N16_CIRCUITS.pure_full, whitelist, mode: 'pure_lookup',
     input: f2.input, anchor: { ver: '0', cfg: states[0].cfgTree.root.toString(), ts_unix_s: states[0].ts },
-    nowUnixS: states[2].ts + 5, maxAgeS: 3600,
+    nowUnixS: states[2].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
   }), 'POLICY_MISMATCH', 'cross_policy_substitution_rejected'));
 
+  // 6. Continuous status expiry check on read/use (RFC 9334): detects silent withholding!
+  const freshnessValid = P2.checkStatusFreshness(anchorFreeze, states[2].ts + 5, 3600);
+  const freshnessExpired = P2.checkStatusFreshness(anchorFreeze, states[2].ts + 3601, 3600);
+  assert.equal(freshnessValid.status, 'VALID');
+  assert.equal(freshnessExpired.status, 'EXPIRED_UNKNOWN');
+
+  const mojUvLedger = [
+    { snapshot: 'dcc438def (ver=0)', source_protocol_all_allows: states[0].uvInfo.count, rule_prios: states[0].uvInfo.rule_prios, envelope_u_v: states[0].snapshot.unprojected_allow_count, registered_audit_mode: 'strict_fail_closed', decision: 'REJECTED (UNPROJECTED_ALLOW_PRESENT)' },
+    { snapshot: 'dcc438def (ver=0)', source_protocol_all_allows: states[0].uvInfo.count, rule_prios: states[0].uvInfo.rule_prios, envelope_u_v: states[0].snapshot.unprojected_allow_count, registered_audit_mode: PROJ_MODE, decision: 'ACCEPTED (FULL init)' },
+    { snapshot: 'c45212d8d (ver=1, PR#6919)', source_protocol_all_allows: states[1].uvInfo.count, rule_prios: states[1].uvInfo.rule_prios, envelope_u_v: states[1].snapshot.unprojected_allow_count, registered_audit_mode: PROJ_MODE, decision: 'REJECTED (UNSAFE / NO_CERT)' },
+    { snapshot: '6dffdb7a4 (ver=2)', source_protocol_all_allows: states[2].uvInfo.count, rule_prios: states[2].uvInfo.rule_prios, envelope_u_v: states[2].snapshot.unprojected_allow_count, registered_audit_mode: PROJ_MODE, decision: 'ACCEPTED (FULL recovery, ver 2 > 0)' },
+    { snapshot: 'cda4c21fb (ver=3)', source_protocol_all_allows: states[3].uvInfo.count, rule_prios: states[3].uvInfo.rule_prios, envelope_u_v: states[3].snapshot.unprojected_allow_count, registered_audit_mode: PROJ_MODE, decision: 'ACCEPTED (LIGHT resumed, ver 2 -> 3)' },
+  ];
+
   const summary = {
-    schema: 'm9_partA_liveness_recovery/v1',
+    schema: 'm9_partA_liveness_recovery/v2',
     scope: 'laa-development/general-private/ingress',
     stateless_prf_recomputation_verified: true,
+    moj_uv_reconciliation_ledger: mojUvLedger,
     unsafe_pr6919_ver1_rejected: { ok: f1Unsafe.ok, reason: f1Unsafe.reason },
     legacy_v1_deadlock_reproduced: legacyDeadlockRepro,
+    continuous_status_freshness_check: { valid_at_5s: freshnessValid, expired_at_3601s: freshnessExpired },
     protocol_v2_recovery_proofs: proofs,
     protocol_v2_negative_tests: negatives,
     all_passed: true,
   };
   fs.writeFileSync(path.join(OUT, 'exp_a_liveness_and_negatives.json'), JSON.stringify(summary, null, 2) + '\n');
-  console.log(`[PASS] Part A: 6 recovery/resumed proofs + legacy v1 deadlock repro + ${negatives.length}/6 negative rejections verified.`);
+  console.log(`[PASS] Part A: 6 recovery/resumed proofs (real u_v=5 under authorized projection) + real u_v=5 strict rejection + ${negatives.length}/7 negatives + status expiry verified.`);
   return summary;
 }
 
@@ -422,6 +463,7 @@ async function runPartB() {
   const d = 4;
   const Q = 4;
   const scopeId = 201;
+  const PROJ_MODE = 'authorized_ipv4_tcp_udp_projection';
 
   const keys = crypto.generateKeyPairSync('ed25519');
   const pubPem = keys.publicKey.export({ type: 'spki', format: 'pem' }).toString();
@@ -434,27 +476,29 @@ async function runPartB() {
   ]);
 
   const rawSnaps = [
-    { ver: 0, sha: tr.init_snapshot.sha, rules: tr.init_snapshot.rules.map(E.parseRuleObj), ts: 1714564000 },
-    { ver: 1, sha: tr.steps[0].sha, rules: tr.steps[0].rules.map(E.parseRuleObj), ts: 1714564600 },
-    { ver: 2, sha: tr.steps[1].sha, rules: tr.steps[1].rules.map(E.parseRuleObj), ts: 1714565200 },
+    { ver: 0, sha: tr.init_snapshot.sha, rawRules: tr.init_snapshot.rules, rules: tr.init_snapshot.rules.map(E.parseRuleObj), ts: 1714564000 },
+    { ver: 1, sha: tr.steps[0].sha, rawRules: tr.steps[0].rules, rules: tr.steps[0].rules.map(E.parseRuleObj), ts: 1714564600 },
+    { ver: 2, sha: tr.steps[1].sha, rawRules: tr.steps[1].rules, rules: tr.steps[1].rules.map(E.parseRuleObj), ts: 1714565200 },
   ];
 
-  // Exporter runs ONCE per snapshot with ZERO knowledge of any policy!
+  // Exporter runs ONCE per snapshot with ZERO knowledge of any policy and HONEST real u_v = 5!
   const snapshots = [];
   let prevSt = null;
   let exporterSignTotalMs = 0;
   for (const item of rawSnaps) {
+    const uvInfo = countProtocolAllAllows(item.rawRules);
+    assert.equal(uvInfo.count, 5);
     const t0 = performance.now();
     const st = P2.buildStateWithPrf(d, scopeId, item.ver, item.rules, masterPrfKey, prevSt);
     const snap = P2.signSnapshotV2(keys.privateKey, {
       scope: scopeId, ver: item.ver, cfg: st.cfgTree.root.toString(),
-      ts_unix_s: item.ts, unprojected_allow_count: 0,
+      ts_unix_s: item.ts, unprojected_allow_count: uvInfo.count,
     });
     const signMs = performance.now() - t0;
     exporterSignTotalMs += signMs;
     const recomputed = P2.statelessRecomputeRoot(d, scopeId, item.rules, st.modVers, masterPrfKey);
     assert.equal(recomputed.toString(), st.cfgTree.root.toString());
-    const entry = { ...item, ...st, snapshot: snap, exporter_ms: signMs };
+    const entry = { ...item, ...st, uvInfo, snapshot: snap, exporter_ms: signMs };
     snapshots.push(entry);
     prevSt = entry;
   }
@@ -486,7 +530,7 @@ async function runPartB() {
       mode: 'pure_lookup', input: b0.input, snapshot: snapshots[0].snapshot,
       exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
       expectedScope: scopeId, expectedPolicy: pHash, whitelist, anchor: null,
-      nowUnixS: pol.retroactive ? undefined : snapshots[0].ts + 5, maxAgeS: 3600,
+      nowUnixS: pol.retroactive ? undefined : snapshots[0].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
     });
     stepsOut.push({ ver: 0, sha: snapshots[0].sha, risky_count: b0.riskyCount, ...res0 });
     totalProofs++;
@@ -505,7 +549,7 @@ async function runPartB() {
         mode: 'light_freeze', input: bv.input, snapshot: snapshots[v].snapshot,
         exporterPubKey: keys.publicKey, exporterPubPem: pubPem,
         expectedScope: scopeId, expectedPolicy: pHash, whitelist, anchor,
-        nowUnixS: pol.retroactive ? undefined : snapshots[v].ts + 5, maxAgeS: 3600,
+        nowUnixS: pol.retroactive ? undefined : snapshots[v].ts + 5, maxAgeS: 3600, projectionMode: PROJ_MODE,
       });
       stepsOut.push({ ver: v, sha: snapshots[v].sha, ...resv });
       totalProofs++;
@@ -524,8 +568,10 @@ async function runPartB() {
   }
 
   const summary = {
-    schema: 'm9_partB_multi_policy_retroactive/v1',
+    schema: 'm9_partB_multi_policy_retroactive/v2',
     scope: 'laa-development/general-private/ingress',
+    projection_mode: PROJ_MODE,
+    envelope_unprojected_allow_count: 5,
     exporter_signatures_issued: snapshots.length,
     exporter_total_commit_and_sign_ms: exporterSignTotalMs,
     distinct_policies_audited: policies.length,

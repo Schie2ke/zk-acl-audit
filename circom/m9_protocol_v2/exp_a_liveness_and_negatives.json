@@ -1,7 +1,79 @@
 {
-  "schema": "m9_partA_liveness_recovery/v1",
+  "schema": "m9_partA_liveness_recovery/v2",
   "scope": "laa-development/general-private/ingress",
   "stateless_prf_recomputation_verified": true,
+  "moj_uv_reconciliation_ledger": [
+    {
+      "snapshot": "dcc438def (ver=0)",
+      "source_protocol_all_allows": 5,
+      "rule_prios": [
+        1000,
+        2010,
+        4000,
+        4100,
+        4200
+      ],
+      "envelope_u_v": 5,
+      "registered_audit_mode": "strict_fail_closed",
+      "decision": "REJECTED (UNPROJECTED_ALLOW_PRESENT)"
+    },
+    {
+      "snapshot": "dcc438def (ver=0)",
+      "source_protocol_all_allows": 5,
+      "rule_prios": [
+        1000,
+        2010,
+        4000,
+        4100,
+        4200
+      ],
+      "envelope_u_v": 5,
+      "registered_audit_mode": "authorized_ipv4_tcp_udp_projection",
+      "decision": "ACCEPTED (FULL init)"
+    },
+    {
+      "snapshot": "c45212d8d (ver=1, PR#6919)",
+      "source_protocol_all_allows": 5,
+      "rule_prios": [
+        1000,
+        2010,
+        4000,
+        4100,
+        4200
+      ],
+      "envelope_u_v": 5,
+      "registered_audit_mode": "authorized_ipv4_tcp_udp_projection",
+      "decision": "REJECTED (UNSAFE / NO_CERT)"
+    },
+    {
+      "snapshot": "6dffdb7a4 (ver=2)",
+      "source_protocol_all_allows": 5,
+      "rule_prios": [
+        1000,
+        2010,
+        4000,
+        4100,
+        4200
+      ],
+      "envelope_u_v": 5,
+      "registered_audit_mode": "authorized_ipv4_tcp_udp_projection",
+      "decision": "ACCEPTED (FULL recovery, ver 2 > 0)"
+    },
+    {
+      "snapshot": "cda4c21fb (ver=3)",
+      "source_protocol_all_allows": 5,
+      "rule_prios": [
+        1000,
+        2010,
+        4000,
+        4100,
+        4200
+      ],
+      "envelope_u_v": 5,
+      "registered_audit_mode": "authorized_ipv4_tcp_udp_projection",
+      "decision": "ACCEPTED (LIGHT resumed, ver 2 -> 3)"
+    }
+  ],
   "unsafe_pr6919_ver1_rejected": {
     "ok": false,
     "reason": "NO_CERT_AT_DEPTH_B"
@@ -12,63 +84,81 @@
     "actual_error": "VERSION_DISCONTINUITY",
     "rejected": true
   },
+  "continuous_status_freshness_check": {
+    "valid_at_5s": {
+      "status": "VALID",
+      "age_s": 5,
+      "max_age_s": 3600
+    },
+    "expired_at_3601s": {
+      "status": "EXPIRED_UNKNOWN",
+      "age_s": 3601,
+      "max_age_s": 3600
+    }
+  },
   "protocol_v2_recovery_proofs": [
     {
       "proof_rel": "proofs/partA_v0_freeze_full.json",
       "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
       "mode": "pure_lookup",
-      "env_ms": 0.38589999999999236,
-      "prove_ms": 1309.1100999999999,
-      "verify_ms": 12.463700000000017,
-      "total_ms": 1321.9596999999999
+      "env_ms": 0.44329999999899883,
+      "prove_ms": 1571.5559999999987,
+      "verify_ms": 15.036200000000463,
+      "total_ms": 1587.0354999999981
     },
     {
       "proof_rel": "proofs/partA_v0_lock_full.json",
       "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
       "mode": "ckpt_lookup",
-      "env_ms": 0.6720000000000255,
-      "prove_ms": 1479.5312,
-      "verify_ms": 16.934200000000146,
-      "total_ms": 1497.1374
+      "env_ms": 1.879000000000815,
+      "prove_ms": 1726.1832000000013,
+      "verify_ms": 16.64940000000024,
+      "total_ms": 1744.7116000000024
     },
     {
       "proof_rel": "proofs/partA_v2_freeze_full_recovery.json",
       "circuit": "fw_full_pure_lookup_N16_Q4_b0_K4",
       "mode": "pure_lookup",
-      "env_ms": 0.3905000000004293,
-      "prove_ms": 1449.8025000000002,
-      "verify_ms": 19.36749999999938,
-      "total_ms": 1469.5605
+      "env_ms": 0.5292000000008557,
+      "prove_ms": 1487.1391999999978,
+      "verify_ms": 13.613600000000588,
+      "total_ms": 1501.2819999999992
     },
     {
       "proof_rel": "proofs/partA_v2_lock_full_recovery.json",
       "circuit": "fw_full_ckpt_lookup_N16_Q4_b0_K4",
       "mode": "ckpt_lookup",
-      "env_ms": 0.9333999999998923,
-      "prove_ms": 1817.0326999999997,
-      "verify_ms": 11.930299999999988,
-      "total_ms": 1829.8963999999996
+      "env_ms": 0.7285000000010768,
+      "prove_ms": 1805.0109000000011,
+      "verify_ms": 15.729299999999057,
+      "total_ms": 1821.4687000000013
     },
     {
       "proof_rel": "proofs/partA_v3_freeze_light_resumed.json",
       "circuit": "fw_delta_light_freeze_N16_Q4_k4",
       "mode": "light_freeze",
-      "env_ms": 0.6741999999994732,
-      "prove_ms": 949.2313999999997,
-      "verify_ms": 14.529099999999744,
-      "total_ms": 964.4346999999989
+      "env_ms": 0.8997999999992317,
+      "prove_ms": 949.9697000000015,
+      "verify_ms": 10.160299999999552,
+      "total_ms": 961.0298000000003
     },
     {
       "proof_rel": "proofs/partA_v3_lock_light_resumed.json",
       "circuit": "fw_delta_light_strong_N16_Q4_k4",
       "mode": "strong",
-      "env_ms": 1.7255999999997584,
-      "prove_ms": 1028.5719,
-      "verify_ms": 20.294799999999668,
-      "total_ms": 1050.5922999999993
+      "env_ms": 0.778599999997823,
+      "prove_ms": 990.3431999999993,
+      "verify_ms": 13.501599999999598,
+      "total_ms": 1004.6233999999968
     }
   ],
   "protocol_v2_negative_tests": [
+    {
+      "case": "real_moj_protocol_all_uv5_rejected_in_strict_mode",
+      "expected_error": "UNPROJECTED_ALLOW_PRESENT",
+      "actual_error": "UNPROJECTED_ALLOW_PRESENT",
+      "rejected": true
+    },
     {
       "case": "fail_closed_ipv6_unprojected_allow",
       "expected_error": "UNPROJECTED_ALLOW_PRESENT",

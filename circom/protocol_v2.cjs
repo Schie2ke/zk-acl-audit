@@ -128,6 +128,26 @@ function signSnapshotV2(privateKey, { scope, ver, cfg, ts_unix_s, unprojected_al
   return { ...payload, signature };
 }
 
+const VALID_PROJECTION_MODES = new Set([
+  'strict_fail_closed',
+  'authorized_ipv4_tcp_udp_projection',
+]);
+
+/**
+ * Evaluate continuous compliance status freshness at query/use time (RFC 9334):
+ * returns VALID iff nowUnixS - anchor.ts_unix_s <= maxAgeS, else EXPIRED_UNKNOWN
+ * (anchor is retained locally for subsequent recovery).
+ */
+function checkStatusFreshness(anchor, nowUnixS, maxAgeS = 3600) {
+  if (!anchor || !Number.isInteger(anchor.ts_unix_s)) {
+    return { status: 'UNINITIALIZED', age_s: null, max_age_s: maxAgeS };
+  }
+  const age = Number(nowUnixS) - Number(anchor.ts_unix_s);
+  if (age < 0) return { status: 'CLOCK_SKEW', age_s: age, max_age_s: maxAgeS };
+  if (age > maxAgeS) return { status: 'EXPIRED_UNKNOWN', age_s: age, max_age_s: maxAgeS };
+  return { status: 'VALID', age_s: age, max_age_s: maxAgeS };
+}
+
 function checkEnvelopeV2({
   snapshot,
   publicKey,
@@ -140,8 +160,12 @@ function checkEnvelopeV2({
   anchor,
   nowUnixS,
   maxAgeS = 3600,
+  projectionMode = 'strict_fail_closed',
   allowUnprojected = false,
 }) {
+  if (!VALID_PROJECTION_MODES.has(projectionMode)) {
+    throw new Error(`INVALID_PROJECTION_MODE:${projectionMode}`);
+  }
   if (whitelist.get(name) !== mode) throw new Error('CIRCUIT_ID_NOT_ALLOWED');
   const sigBuf = Buffer.isBuffer(snapshot.signature)
     ? snapshot.signature
@@ -150,11 +174,13 @@ function checkEnvelopeV2({
     throw new Error('INVALID_CP_SIGNATURE');
   }
 
-  // Fail-Closed domain projection check (blocks silent IPv6 / ICMP / non-TCP-UDP ALLOW drops)
+  // Fail-Closed domain projection check (blocks silent IPv6 / ICMP / protocol=-1 ALLOW drops
+  // unless verifier explicitly pre-registers authorized_ipv4_tcp_udp_projection mode)
   if (!Number.isInteger(snapshot.unprojected_allow_count) || snapshot.unprojected_allow_count < 0) {
     throw new Error('INVALID_UNPROJECTED_ALLOW_COUNT');
   }
-  if (!allowUnprojected && snapshot.unprojected_allow_count !== 0) {
+  const permitUnprojected = allowUnprojected || projectionMode === 'authorized_ipv4_tcp_udp_projection';
+  if (!permitUnprojected && snapshot.unprojected_allow_count !== 0) {
     throw new Error('UNPROJECTED_ALLOW_PRESENT');
   }
 
@@ -222,6 +248,7 @@ function checkSignalsV2(mode, signals, input) {
 
 module.exports = {
   MASK_252,
+  VALID_PROJECTION_MODES,
   derivePrfSalt252,
   csprngSalt252,
   makeCsprng252,
@@ -229,6 +256,7 @@ module.exports = {
   statelessRecomputeRoot,
   snapshotMessageV2,
   signSnapshotV2,
+  checkStatusFreshness,
   checkEnvelopeV2,
   checkSignalsV2,
 };
