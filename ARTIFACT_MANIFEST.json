@@ -1,11 +1,11 @@
 {
   "version": "v1.2.1",
-  "total_files": 3727,
-  "total_bytes": 21177840,
+  "total_files": 3804,
+  "total_bytes": 21829407,
   "files": {
     "ARCHIVE_PROVENANCE.json": {
-      "bytes": 19634,
-      "sha256": "1e3075fc77733e548ee0264b81c58a91b906efffe3f637aa65b6197c188046ed"
+      "bytes": 20147,
+      "sha256": "6a4f4653516d1b332fe12f3a83d25e87b4f48cc53f5b1a2cdc9edf22a75dcb36"
     },
     "BATCH5_PROTOCOL.md": {
       "bytes": 14291,
@@ -2094,6 +2094,310 @@
     "circom/m10_hybrid_fl/proofs/synth_64_lock_v34_strong.json": {
       "bytes": 2283,
       "sha256": "baab436f44950fe9a206b9bda449a68653d6dab3523cd34a5a48d2224ac96fe0"
+    },
+    "circom/m11_overlap/build_overlap_trace.py": {
+      "bytes": 5557,
+      "sha256": "a9c777e47449b4e7cdc8814fc97ce1f4c22c4b6fde514f4a513a1f8d76a80ac1"
+    },
+    "circom/m11_overlap/check_production_r1cs.cjs": {
+      "bytes": 7337,
+      "sha256": "9ebad59ce59441994c62fdb383fa54ccd236cda6b9499a992af5368aa13a5099"
+    },
+    "circom/m11_overlap/negative/malicious_input.json": {
+      "bytes": 2843,
+      "sha256": "c1b24e72dacba7880159609fb595c92531db38976409f92e294069eccff81a7a"
+    },
+    "circom/m11_overlap/negative/positive_input.json": {
+      "bytes": 1555,
+      "sha256": "6bb83908a8c0c30d277a176c4474a9d1c4e8efa6adace30b68332143295a3aff"
+    },
+    "circom/m11_overlap/negative/production_r1cs_check.json": {
+      "bytes": 547,
+      "sha256": "ff3ccac399eed80508834f7ccc9a56557bc7f46d241a804c923cb0ff0f3dccfb"
+    },
+    "circom/m11_overlap/overlap_experiment_summary.json": {
+      "bytes": 1733,
+      "sha256": "9f6509df8a9eb8a242dcbaeb6c397542f43bbb20e45dc994c938143174a943eb"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v00.json": {
+      "bytes": 1759,
+      "sha256": "697c4b919433b1fefaabf3f3e5cf6fe941511f923927f7d843281fefb457c77b"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v01.json": {
+      "bytes": 1954,
+      "sha256": "55c4faeda134a3983c30f66ea4e9287fbff46152f463cbc3663afcfca378225e"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v02.json": {
+      "bytes": 1873,
+      "sha256": "1909ed9ceed08bef592659495697d29f598e823fa4438440e3e344053fb9de6f"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v03.json": {
+      "bytes": 1962,
+      "sha256": "0740a34b555daee14bad4c8ceafd1b046dc69393d972c5143f4cbdc9660821ef"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v04.json": {
+      "bytes": 1876,
+      "sha256": "56fedd65e65906c15a7bbca4b2477f4118f0403ce005d4e841704afc1ee1600b"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v05.json": {
+      "bytes": 1958,
+      "sha256": "6f9fe32a60d2142e38c9b2e3af21bda664765a66dd9a4b41ffd6b9e160906c58"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v06.json": {
+      "bytes": 1879,
+      "sha256": "9ae54fbe666db4914250f101a3c07f20e5f40d6799d59ed91f8c2c6e9d016c76"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v07.json": {
+      "bytes": 1958,
+      "sha256": "730016f8118bde1bb8f3b7a799ada6de15d215319164182ccf07f0e3a10a5044"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v08.json": {
+      "bytes": 1958,
+      "sha256": "7c3c1d275f20d40f2a15395c4fbf6891319c39945859882a65613c70d4216d75"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v09.json": {
+      "bytes": 1879,
+      "sha256": "f1a77f2be269d1290b44f25cff5897002d75726ee1046f8396f5e387e3fe3eec"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v10.json": {
+      "bytes": 1969,
+      "sha256": "1236f8a2750ec6d5d5b1264bbb14945d8b07c4ce59af76e5d44aa364ae88de18"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v11.json": {
+      "bytes": 1960,
+      "sha256": "4980980f50a1cfc5470b596ff1bd3fcf7f7438c9d697707960697c92ea1c4658"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v12.json": {
+      "bytes": 1880,
+      "sha256": "47fd037f2e6994a154f806dcf2988e105b66a01514db87da9d57e7d2c2a05df3"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v13.json": {
+      "bytes": 1969,
+      "sha256": "b778200d7d23729991c5b4511e2787193a6270d8230c901588ad3ec20c221251"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v14.json": {
+      "bytes": 1882,
+      "sha256": "dc9d054f0543a7f8af40ee3c81722ff2a15790c34b2a1303dd9b1afcffae42c0"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v15.json": {
+      "bytes": 1881,
+      "sha256": "e612d93ef0dd0e7842894d62eb001709a8dab637bc93ad6f518a2f1f2999a9f2"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v16.json": {
+      "bytes": 1965,
+      "sha256": "cae9dc567cdfd689872db5e64dc99275c64388886b3f2579fc06048bb2a0603e"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v17.json": {
+      "bytes": 1966,
+      "sha256": "7d66e9cc72ebfdf469da87f9dc86cb87425b48eb18f1b6c97a5e5410b4ac365b"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v18.json": {
+      "bytes": 1883,
+      "sha256": "30de26aab1c1232a0b9c9061ab707efb8f129c77e0b13b1bd7296accfb1d3b66"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v19.json": {
+      "bytes": 1968,
+      "sha256": "407eb231927fc8b1de77fbeeb4331173d6be2c1786ef1c4fc0a5f9c51068205a"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v20.json": {
+      "bytes": 1882,
+      "sha256": "ede1daaac35f23054c271074163a2d35aa2d7d8153810055c79804984bf54817"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v21.json": {
+      "bytes": 1968,
+      "sha256": "2e16ca08914284b6f2eb14785b7a57de453bd76a7230db916c71a2372982fd5a"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v22.json": {
+      "bytes": 1881,
+      "sha256": "e4a8031ccc8d34b11b02982ce2b5e9823a1342e7eed1a33b61bc2f3b6eb57b13"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v23.json": {
+      "bytes": 1962,
+      "sha256": "efd3fa938cc3bb7a2f41519b73a4805356a24060efa33633be48d8eb8d6dad5b"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v24.json": {
+      "bytes": 1968,
+      "sha256": "3b4e58fe85f13f8625cb195e1c005d4f3f5f33540966cf0ff341fe51a190ddd7"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v25.json": {
+      "bytes": 1877,
+      "sha256": "64e34ff5a6f01c7700c3384431c92ab53488d256cb8f6f2ccd0e421670f530ce"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v26.json": {
+      "bytes": 1963,
+      "sha256": "f3bd1d61c248890282a26e83bec271d19944f80ba672cc16146d730e89f6f494"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v27.json": {
+      "bytes": 1878,
+      "sha256": "144a228f0c1335491e31e99fb730074305b574fe2724b2d570960e000fb320f8"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v28.json": {
+      "bytes": 1877,
+      "sha256": "3d9f97af9ce003e9f616adc3202e63392e1cad577a75852bba4bad841cab4599"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v29.json": {
+      "bytes": 1961,
+      "sha256": "0529a3a83fa29dcdc438c167fc8cb47cf233f26c7c008039898b7c0704b355c1"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v30.json": {
+      "bytes": 1961,
+      "sha256": "209964403f3853ea08152f805a7bdf778b9b0784ae7a8fd07f3d2078f828ccf4"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v31.json": {
+      "bytes": 1879,
+      "sha256": "1f5c44d1b62fb4b3deac2bc907ac52632834d8adec7f602e2dfe53403ec2aaf3"
+    },
+    "circom/m11_overlap/proofs/overlap_freeze_v32.json": {
+      "bytes": 1960,
+      "sha256": "6fe9549e1c14e5f681f0e96c28950c1998576a0cce06818029f73fccecd1f889"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v00.json": {
+      "bytes": 1922,
+      "sha256": "e600b82e3159dbf8696eeddd3ce085e124cd6b11cf8dc130bad1d70414aedca6"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v01.json": {
+      "bytes": 2197,
+      "sha256": "1b4e1a5cc4cd2ee0f3832be7c66f49673f9c0c006bf16548ab2eeefb260917a2"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v02.json": {
+      "bytes": 2193,
+      "sha256": "583ac80770cad0624cc3ff0d9d1b99fa385cb5866bc72f1dea943fa2331407f4"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v03.json": {
+      "bytes": 2270,
+      "sha256": "ee4db0757bab4a9386175142da83d5424db0e92166026d25b9e431e68a9e4975"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v04.json": {
+      "bytes": 2198,
+      "sha256": "a39553f2c0fa5f9b8cbd0d0d2809d31bd4c8314c142bf556c788bf6b4224c77e"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v05.json": {
+      "bytes": 2202,
+      "sha256": "96b3ae0808c9d687ba0d01894f468240b227fd8fd991dd143f4689a8dbab41fc"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v06.json": {
+      "bytes": 2203,
+      "sha256": "50ea21e13de1b933e9364cb6dc5eb47ca7a02ca423b7165b97b0c52dbd051a33"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v07.json": {
+      "bytes": 2197,
+      "sha256": "d1b080f9eac62b81fbf55933d5593abe825f762fbb0e9ee8ee022089ad811f9b"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v08.json": {
+      "bytes": 2194,
+      "sha256": "01dbf650772b6c1312b6b7a46d2d1e6d691697775249beaebc47cb30f1eab177"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v09.json": {
+      "bytes": 2205,
+      "sha256": "7672a66d4db06882af9cfb15248b9111f96efb3bfca03a76032eacc2abb12813"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v10.json": {
+      "bytes": 2279,
+      "sha256": "19bc93bb700b1063be6c21b0ded03a833ec5a2666e7f2b1de1258fe2daba616c"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v11.json": {
+      "bytes": 2201,
+      "sha256": "8c4e99e878bc358ada29db7048011bc99d212977c65a004260a38eaaaf0de1ce"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v12.json": {
+      "bytes": 2203,
+      "sha256": "cb7781ed22889d7bb09c78b8d09493f7118ad8731b6dc03e3a30bf17ebc8534f"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v13.json": {
+      "bytes": 2207,
+      "sha256": "e178a3e28cece9c318b5dcf099583edc2a699532c914874bee1fbb81889bcc20"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v14.json": {
+      "bytes": 2129,
+      "sha256": "d488d81fed22cf3ce89741db7fc2cedeeb18dc41654d6f60d03d079425a66f2f"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v15.json": {
+      "bytes": 2209,
+      "sha256": "b580674ac04921048b47a0f18c5f4159b5b6cfbd4322d9755a9f74033b50aebf"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v16.json": {
+      "bytes": 2204,
+      "sha256": "fc37ecd30a757003dd823fee07708ba6259cb48e9e589612a28ceaa2f1c6e64f"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v17.json": {
+      "bytes": 2279,
+      "sha256": "182d937597c327760e66199f1fe3de6ee10fff1f698707314b0998eb3fbc3095"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v18.json": {
+      "bytes": 2206,
+      "sha256": "9b2efd74da6ec8198941f7378b8262b070ca128d1506250b68bdaecc3c34624f"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v19.json": {
+      "bytes": 2211,
+      "sha256": "d213116b36ab0f0d6efd070aef33b3a532eb525e360f1ada6601cf623be3c5c5"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v20.json": {
+      "bytes": 2212,
+      "sha256": "f48bcb01ef37d9cf15ab183557bf06fa3deae1a6bad83db3ea97d8578864c671"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v21.json": {
+      "bytes": 2214,
+      "sha256": "b3ee445db6ab578402b5c696efb648523c2674e3048ee7b330767679006c7745"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v22.json": {
+      "bytes": 2209,
+      "sha256": "a943010f383933c129d31c448b968f5be5fe000980769f0bca4aa054dcae2b98"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v23.json": {
+      "bytes": 2284,
+      "sha256": "d3347112a6c50e80d69a19fd7f76c2105e0ed9773a9f1d8cc7d9872aed553a24"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v24.json": {
+      "bytes": 2202,
+      "sha256": "f0c03098b89657fa0215b897938feb363a3e4500d40dec20a5dc213fa21aa742"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v25.json": {
+      "bytes": 2206,
+      "sha256": "006a5294cc7fed74abb9360a6f82aac02e25f557efc4ffcabeef5ab7b4eefe02"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v26.json": {
+      "bytes": 2205,
+      "sha256": "43d879a324067bfae6964f6607587cf3330ccbf020a11d1793b2d4463cf94ebd"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v27.json": {
+      "bytes": 2127,
+      "sha256": "e6cf941df08f4968b91f9fe2a2c29ec2f695c4e7577a2ed2fe2c1971935ca09e"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v28.json": {
+      "bytes": 2200,
+      "sha256": "f11c8118fc22b56c0847e45bc1eafa5e72c633da59e8c2286cb2fe8fe0f33969"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v29.json": {
+      "bytes": 2204,
+      "sha256": "46a62736f3786b63004752f926b1b340b132f49d6eac492f95c5e03016ab3e75"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v30.json": {
+      "bytes": 2276,
+      "sha256": "215700017a698c1f028a44d5399f901ab69620fa884e75687d379525f5786aa6"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v31.json": {
+      "bytes": 2205,
+      "sha256": "62edf085d607b06852615da8a4acdbea6357f9de9a3f4372188de1925af21087"
+    },
+    "circom/m11_overlap/proofs/overlap_lock_v32.json": {
+      "bytes": 2203,
+      "sha256": "950d584064ce53e97564f5b15f3ba4a9c5dbbc2ee8d8790ad5cef47ff0c46b37"
+    },
+    "circom/m11_overlap/PROVENANCE.json": {
+      "bytes": 14164,
+      "sha256": "cdaebfcc1ac369fe07c9a498c2dac2fcbfddc9f48b3abfc926c581e890e0f39a"
+    },
+    "circom/m11_overlap/replay_summary.json": {
+      "bytes": 1729,
+      "sha256": "60367d2d95bf28fb66cce164b11f8590f835f9ae1a583e8ac117dca505db4a5b"
+    },
+    "circom/m11_overlap/run_overlap_groth16.cjs": {
+      "bytes": 18302,
+      "sha256": "302be7b2683cf76cbe6e2e1f41a1f3fc2e67e527649df86f4ec0a8a52c84c9a3"
+    },
+    "circom/m11_overlap/trace_N128_overlap_redundant_deny.json": {
+      "bytes": 453125,
+      "sha256": "3bfbdbe5e4b5df30647ab01a5ac0ef146eb54c8019c378b3da66c3790e7f1ab1"
     },
     "circom/M4_REPRODUCTION.md": {
       "bytes": 3662,
@@ -14447,6 +14751,10 @@
       "bytes": 4362,
       "sha256": "4ef77b65565ac918f562369774f8843a91239cbd5647864566640e73eaee7e73"
     },
+    "circom/verify_m11_overlap.cjs": {
+      "bytes": 3585,
+      "sha256": "db1ff9d717506dc66efbf2e0ab069d5e45d240a6da59240400edced00ace6809"
+    },
     "circom/verify_m4_evidence.cjs": {
       "bytes": 2514,
       "sha256": "2117b874f5138a18631ef6f103785c94cb4163f2fba719aa885666583dedbbde"
@@ -14808,8 +15116,8 @@
       "sha256": "be6397ccbaa2221f024f5e562911fc54d89f62540c0c644b35e13b38315908f9"
     },
     "README_REVIEW.md": {
-      "bytes": 6580,
-      "sha256": "6851057ee0ebfbf51931215501053a2955f6bc03f06b64df3f16f787ba7be627"
+      "bytes": 7124,
+      "sha256": "963d744a8a0dbf9b1e309890a4ec969f90bfd58358d0eff7733c89f9b8c7f417"
     },
     "real_trace_pilot_v2/preregistered_protocol.json": {
       "bytes": 4657,
@@ -14904,8 +15212,8 @@
       "sha256": "857f9d03a8af00805ed8297f93384fd92ed176a50679edd496faeda27315a533"
     },
     "verify_all.py": {
-      "bytes": 20767,
-      "sha256": "e3b91009f1ca0f11a7d323fc4b788347b43e0dd3ef9584a868bc0cf92e80860d"
+      "bytes": 24748,
+      "sha256": "78f84697327a834714bb4af215379083f224ca043e53ef494a737da72078af24"
     },
     "verify_freeze_proj.py": {
       "bytes": 6745,

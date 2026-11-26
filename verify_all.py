@@ -2,8 +2,8 @@
 """One-command anonymous review artifact verifier for zk-acl-audit-artifact (v1.2.1).
 
 Usage:
-    python verify_all.py             # Offline integrity, anonymity, R1CS/VK digests & paper-number audit
-    python verify_all.py --crypto    # Also cryptographically re-verify all 3,326 Groth16 proofs + Ed25519 signatures
+    python verify_all.py             # Integrity, metrics and every proof/signature
+    python verify_all.py --offline   # Integrity and deterministic metrics only
 """
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def check_r1cs_and_vk_digests() -> int:
 
 
 def check_proof_inventory_and_paper_numbers() -> None:
-    # 1. Exact proof file counts across all six batches
+    # 1. Exact proof file counts across all nine batches
     b1 = list((ROOT / "circom/m4_results/proofs").glob("*.json"))
     b2 = list((ROOT / "circom/m5_validation_20261122/proofs").rglob("*.json"))
     b3_dirs = [
@@ -100,8 +100,9 @@ def check_proof_inventory_and_paper_numbers() -> None:
     b6 = list((ROOT / "circom/m8_n128_sensitivity/proofs").glob("*.json"))
     b7 = list((ROOT / "circom/m9_protocol_v2/proofs").glob("*.json"))
     b8 = list((ROOT / "circom/m10_hybrid_fl/proofs").glob("*.json"))
-    counts = list(map(len, (b1, b2, b3, b4, b5, b6, b7, b8)))
-    assert counts == [312, 708, 131, 370, 900, 297, 232, 376]
+    b9 = list((ROOT / "circom/m11_overlap/proofs").glob("*.json"))
+    counts = list(map(len, (b1, b2, b3, b4, b5, b6, b7, b8, b9)))
+    assert counts == [312, 708, 131, 370, 900, 297, 232, 376, 66]
     print(f"[PASS] On-disk proof inventory: {counts} -> {sum(counts)} proofs.")
 
     # 2. Security negative matrix & production R1CS verification
@@ -286,6 +287,58 @@ def check_batch_vi_and_freeze_proj(manifest):
           "Hybrid-FL beats Lock on 4/4 workloads; Adaptive-FL bounds regret across all 4 regimes.")
 
 
+def check_overlap_batch() -> None:
+    from models import Box5D, Policy, Rule
+    from exact_oracle import exact_safe_box_subtract
+
+    base = "circom/m11_overlap/"
+    trace = read_json(base + "trace_N128_overlap_redundant_deny.json")
+    boxes = tuple(Box5D(*box) for box in trace["forbidden_boxes"])
+    policy = Policy(name=trace["policy_name"], forbidden_boxes=boxes)
+    risk_counts = []
+    for rules in [trace["init_rules"], *(step["rules"] for step in trace["steps"])]:
+        parsed = [Rule(prio=r["prio"], action=r["action"], box=Box5D(*r["box"])) for r in rules]
+        assert exact_safe_box_subtract(parsed, policy)[0] is True
+        risk_counts.append(sum(
+            not rule.box.intersect(box).is_empty()
+            for rule in parsed if rule.action == "ALLOW" for box in boxes))
+    assert len(trace["steps"]) == 32 and risk_counts[0] == 18 and max(risk_counts) == 23
+    for slot in trace["redundant_deny_slots"]:
+        deny = trace["init_rules"][slot]
+        assert any(
+            not Box5D(*deny["box"]).intersect(Box5D(*trace["init_rules"][allow]["box"])).intersect(box).is_empty()
+            for allow in trace["overlapping_allow_slots"] for box in boxes)
+    bad = trace["negative_counterexample"]["unsafe_rules"]
+    parsed_bad = [Rule(prio=r["prio"], action=r["action"], box=Box5D(*r["box"])) for r in bad]
+    assert exact_safe_box_subtract(parsed_bad, policy)[0] is False
+    original = read_json(base + "overlap_experiment_summary.json")
+    replay = read_json(base + "replay_summary.json")
+    for row in (original, replay):
+        assert row["dry_run"] is False
+        assert row["init_risky_count"] == 18 and row["max_risky_count"] == 23
+        assert row["load_bearing_denys_locked"] and row["redundant_denys_unlocked"]
+        assert (row["freeze"]["full_fallbacks"], row["lock"]["full_fallbacks"]) == (14, 2)
+        assert row["freeze"]["mode_counts"] == {"light_freeze": 13, "pure_lookup": 14, "cert_freeze": 5}
+        assert row["lock"]["mode_counts"] == {"strong": 25, "cert": 5, "ckpt_lookup": 2}
+        negative = row["negative_load_bearing_deletion"]
+        assert negative["slot_109_lock_bit"] == 1 and negative["exact_oracle_safe"] is False
+        assert negative["lock_light_ok"] is negative["full_ckpt_ok"] is negative["full_pure_ok"] is False
+        assert negative["raw_circom_r1cs_rejected"] is True
+        assert negative["anchor_retained_ver"] == "4"
+    assert original["freeze"]["update_s"] == 203.95 and original["lock"]["update_s"] == 102.71
+    assert original["freeze"]["total_with_init_s"] == 217.29
+    assert original["lock"]["total_with_init_s"] == 119.33
+    formal = read_json(base + "negative/production_r1cs_check.json")
+    assert formal["complete"] and formal["unmapped_wires"] == 0
+    assert formal["positive_control_satisfied"] is True
+    assert formal["malicious_witness_satisfied"] is False
+    assert formal["production_r1cs_sha256"] == next(
+        c["production_r1cs_sha256"] for c in read_json("PRODUCTION_R1CS_VK_DIGESTS.json")["circuits"]
+        if c["circuit"] == formal["circuit"])
+    print("[PASS] Batch IX: 66 proofs, overlap 12/12, 14 -> 2 fallbacks, historical paired timings; "
+          "front-end, full-path and original production R1CS deletion rejection.")
+
+
 def run_crypto_verifiers(node_modules: Path | None) -> None:
     env = os.environ.copy()
     configured = node_modules or env.get("ZKFW_NODE_MODULES") or ROOT / "node_modules"
@@ -302,6 +355,7 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
         (297, "verify_m8_n128.cjs"),
         (232, "verify_m9_protocol_v2.cjs"),
         (376, "verify_m10_hybrid_fl.cjs"),
+        (66, "verify_m11_overlap.cjs"),
     )
     # The first four verifiers emit reports in their working tree. Run them
     # on an isolated copy of the already authenticated archive payload.
@@ -314,7 +368,7 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
             shutil.copyfile(ROOT / rel, dest)
         total = 0
         for i, (expected, script) in enumerate(expected_counts, 1):
-            print(f"--- Cryptographic verifier {i}/8: {script} ---", flush=True)
+            print(f"--- Cryptographic verifier {i}/9: {script} ---", flush=True)
             proc = subprocess.run(["node", work / "circom" / script], cwd=work / "circom",
                                   env=env, stdout=subprocess.PIPE, text=True, encoding="utf-8", check=False)
             print(proc.stdout, end="", flush=True)
@@ -324,15 +378,18 @@ def run_crypto_verifiers(node_modules: Path | None) -> None:
             sig_cnt = result.get("total_snapshot_signatures_verified", result.get("total_signatures_verified", expected))
             assert sig_cnt == expected
             total += expected
-        assert total == 3326
-    print("[PASS] ALL 3,326/3,326 Groth16 proofs and Ed25519 snapshot signatures verified.")
+        assert total == 3392
+    print("[PASS] ALL 3,392/3,392 Groth16 proofs and Ed25519 snapshot signatures verified.")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Verify zk-acl-audit-artifact (v1.2.1).")
-    ap.add_argument("--crypto", action="store_true", help="Run Node.js cryptographic verification of all 3,326 Groth16 proofs + Ed25519 signatures.")
+    ap.add_argument("--crypto", action="store_true", help="Run Node.js cryptographic verification of all 3,392 Groth16 proofs + Ed25519 signatures.")
     ap.add_argument("--node-modules", type=Path, default=None, help="Optional path to node_modules containing snarkjs and circomlibjs.")
+    ap.add_argument("--offline", action="store_true", help="Skip cryptographic proof/signature verification.")
     args = ap.parse_args()
+    if args.crypto and args.offline:
+        ap.error("--crypto and --offline are mutually exclusive.")
     if not __debug__:
         ap.error("Artifact verification requires Python assertions. Run without optimization.")
 
@@ -341,7 +398,8 @@ def main() -> None:
     check_proof_inventory_and_paper_numbers()
     check_batch_v(manifest)
     check_batch_vi_and_freeze_proj(manifest)
-    if args.crypto:
+    check_overlap_batch()
+    if not args.offline:
         run_crypto_verifiers(args.node_modules)
     print("\nALL ARTIFACT VERIFICATION CHECKS PASSED!")
 

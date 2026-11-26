@@ -323,5 +323,11 @@
     "version": "1.2.1",
     "base_commit": "4fb5509252272d1aee8cd62822b1984babea86a4",
     "description": "Updated public verification, build isolation and timing labels. Historical runs, proof files, verification keys and original source digests are retained."
+  },
+  "batch_ix_overlap": {
+    "proofs": 66,
+    "receipt": "circom/m11_overlap/PROVENANCE.json",
+    "original_timings_retained": true,
+    "signed_envelopes_regenerated": true
   }
 }

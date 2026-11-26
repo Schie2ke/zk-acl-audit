@@ -1,6 +1,6 @@
 # Incremental Zero-Knowledge Compliance Auditing for Ordered Stateless ACLs
 
-This repository contains the complete Circom/Groth16 circuits, Protocol v2 verifier (policy-agnostic snapshots, stateless PRF salts, fail-closed/authorized-projection domain guard, liveness-safe full re-anchoring, and `Hybrid-FL` / `Adaptive-FL` anchor retention), reference models, synthetic traces, public cloud configuration replay scripts, and **3,326** independently verified proof artifacts across Batches I–VIII accompanying the paper:
+This repository contains the complete Circom/Groth16 circuits, Protocol v2 verifier (policy-agnostic snapshots, stateless PRF salts, fail-closed/authorized-projection domain guard, liveness-safe full re-anchoring, and `Hybrid-FL` / `Adaptive-FL` anchor retention), reference models, synthetic traces, public cloud configuration replay scripts, and **3,392** independently verified proof artifacts across Batches I–IX accompanying the paper:
 
 > **Incremental Zero-Knowledge Compliance Auditing of Ordered Stateless Access Control Lists**  
 > *(有序无状态访问控制列表的增量零知识合规审计)*
@@ -19,14 +19,14 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 
 | Path | Description |
 | :--- | :--- |
-| `verify_all.py` | Primary verification entry script (SHA-256 manifest, 33 circuit digests, 3,326 proofs across Batches I–VIII, `Freeze-Proj`, and `--crypto` full verification) |
+| `verify_all.py` | Primary verification entry script (SHA-256 manifest, 33 circuit digests, 3,392 proofs across Batches I–IX, `Freeze-Proj`, and default cryptographic verification) |
 | `verify_freeze_proj.py` | Deterministic counterfactual verifier for Policy-Projected Freeze (`Freeze-Proj`), `0/12` ALLOW-overlap audit, and UK MoJ 8-commit deduplication |
 | `circom/protocol_v2.cjs` | Protocol v2 implementation: policy-agnostic Ed25519 snapshot envelope (`ts`, fail-closed/authorized-projection `unprojected_allow_count`), stateless HMAC-SHA256 PRF salt derivation, CSPRNG 252-bit salts, liveness-safe `ver > anchor.ver` full re-anchoring, and `advanceAnchorV2` (`Hybrid-FL` aux retention) |
 | `circom/circuits/` & `circom/circuits_n128/` | All 45 Circom 2.2.3 production circuit sources (39 base + 6 compact `N=128` wrappers) |
 | `circom/circomlib/` | Vendored `circomlib` templates |
 | `circom/build/` & `circom/m8_n128_sensitivity/vks/` | All 33 Groth16 `verification_key.json` files (anchored in `PRODUCTION_R1CS_VK_DIGESTS.json`) |
-| `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze`, `Lock`, `Hybrid-FL`, `Adaptive-FL`), R1CS negative tests, and 8 batch cryptographic verifiers |
-| `circom/m4_results/` ... `circom/m10_hybrid_fl/` | Raw logs and all **3,326** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–VIII |
+| `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze`, `Lock`, `Hybrid-FL`, `Adaptive-FL`), R1CS negative tests, and 9 batch cryptographic verifiers |
+| `circom/m4_results/` ... `circom/m11_overlap/` | Raw logs and all **3,392** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–IX |
 | `moj_pilot/` | Scoped UK Ministry of Justice public AWS NACL offline replay scripts, filtering ledger (`76 -> 11`), and `b=0/1` proofs |
 | `real_trace_pilot_v2/` | Preregistered screening protocol, pinned commits, and exclusion ledger for 4 public infrastructure repositories (`0/4`) |
 | `models.py`, `exact_oracle.py`, `certificate.py`, `state_machine.py`, `trace_*.json` | Offline Python reference model, lock-management stress sweep, and synthetic traces (`N=64, 128, 256`) |
@@ -36,18 +36,34 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 
 Always run manifest and cryptographic checks **before** regenerating figures/tables (so newly generated files in `paper_scripts/generated/` do not trigger `verify_all.py`'s strict unlisted-file check):
 
-### 1. Offline Integrity, Metric Reconciliation & Counterfactual Audit (Python 3, ~2 s)
+### 1. Verify the archived results
 
-```bash
-python verify_all.py
-```
-
-### 2. Full Cryptographic Re-Verification of All 3,326 Groth16 Proofs & Ed25519 Signatures (Node.js 24+)
+Install the pinned runtime dependencies and run the default entry point. It checks
+the SHA-256 manifest, circuit digests, deterministic metrics, all 3,392 Groth16
+proofs and their Ed25519 snapshot signatures.
 
 ```bash
 npm install --omit=dev
-python verify_all.py --crypto
+python verify_all.py
 ```
+
+The optional --offline flag checks integrity and deterministic metrics without
+running cryptographic verification. The existing --crypto flag also remains
+accepted.
+
+### 2. Rebuild circuits and regenerate proofs
+
+Follow the isolated build commands below, provide the corresponding Powers-of-Tau
+parameters and generate circuit-specific proving keys. The archive verifier uses
+stored proofs and verification keys. Recompilation and proof generation are
+separate operations.
+
+For the overlap batch, set ZKFW_BUILD_N128 to the rebuilt compact circuit
+directory and ZKFW_OVERLAP_OUT to a fresh output directory containing the
+archived overlap trace, then run node circom/m11_overlap/run_overlap_groth16.cjs.
+The archived historical timings are in overlap_experiment_summary.json.
+replay_summary.json records the new archival run, whose proofs retain their
+complete signed envelopes. See circom/m11_overlap/PROVENANCE.json.
 
 ### 3. Deterministic Table & Figure Regeneration (Optional, Python 3 + matplotlib)
 
@@ -57,7 +73,7 @@ python paper_scripts/generate_figures_tables.py --project .
 
 ## Benchmark keys and timing
 
-Code revision 1.2.1 verifies the six original v1.2 experiment batches. All 33 benchmark verification keys were exported from the initial Groth16 setup with zero circuit-specific phase-two contributions. They are for reproducing research measurements. The soundness claim for deployment assumes a completed and independently verified ceremony for each circuit.
+This revision verifies nine experiment batches. All 33 benchmark verification keys were exported from the initial Groth16 setup with zero circuit-specific phase-two contributions. They are for reproducing research measurements. The soundness claim for deployment assumes a completed and independently verified ceremony for each circuit.
 
 For Batches V and VI, the inclusive time counts updates and the initial proof, including witness calculation, proving and verification. Construction of the initial circuit input (including the Lock tree) precedes that timer. Fresh paired benchmark runs record this preparation separately as `bootstrap.input_construction_ms`. Historical logs contain no measurement for that field. Signing, disk writes and asset loading are outside the reported timing.
 

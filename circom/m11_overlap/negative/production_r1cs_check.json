@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "circuit": "fw_delta_light_strong_N128_Q2_k4",
+  "unmapped_wires": 0,
+  "mapped_wires": 33243,
+  "formal_wires": 33243,
+  "positive_control_satisfied": true,
+  "malicious_witness_satisfied": false,
+  "production_r1cs_sha256": "4e87b37ddea02c2b73f056d662c96043bf51e6769e12d05a894296da95916a7c",
+  "diagnostic_only_omitted_checks": [
+    "new DENY action",
+    "nondecreasing coverage priority",
+    "box containment"
+  ],
+  "method": "O0 diagnostic witness mapped by exact signal name to the unchanged O2 production R1CS"
+}

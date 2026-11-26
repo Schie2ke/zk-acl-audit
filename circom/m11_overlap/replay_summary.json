@@ -1,0 +1,74 @@
+{
+  "dry_run": false,
+  "workload": "N128_overlap_redundant_deny",
+  "init_risky_count": 18,
+  "max_risky_count": 23,
+  "load_bearing_denys_locked": true,
+  "redundant_denys_unlocked": true,
+  "freeze": {
+    "init_s": 10.56,
+    "update_s": 160.2,
+    "total_with_init_s": 170.76,
+    "full_fallbacks": 14,
+    "mode_counts": {
+      "light_freeze": 13,
+      "pure_lookup": 14,
+      "cert_freeze": 5
+    },
+    "unlocked_step_modes": [
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup",
+      "pure_lookup"
+    ]
+  },
+  "lock": {
+    "init_s": 14.84,
+    "update_s": 85.9,
+    "total_with_init_s": 100.74,
+    "full_fallbacks": 2,
+    "mode_counts": {
+      "strong": 25,
+      "cert": 5,
+      "ckpt_lookup": 2
+    },
+    "unlocked_step_modes": [
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong",
+      "strong"
+    ]
+  },
+  "lock_vs_freeze_speedup_update": 1.86,
+  "lock_vs_freeze_speedup_with_init": 1.7,
+  "negative_load_bearing_deletion": {
+    "deleted_slot": 109,
+    "slot_109_lock_bit": 1,
+    "exact_oracle_safe": false,
+    "lock_light_ok": false,
+    "lock_light_reason": "LOCKED_DENY_ACTION",
+    "full_ckpt_ok": false,
+    "full_ckpt_reason": "NO_CERT_AT_DEPTH_B",
+    "full_pure_ok": false,
+    "full_pure_reason": "NO_CERT_AT_DEPTH_B",
+    "raw_circom_r1cs_rejected": true,
+    "raw_circom_error": "Error: Assert Failed. Error in template DeltaLight_314 line: 148\n",
+    "anchor_retained_ver": "4"
+  }
+}

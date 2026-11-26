@@ -7,14 +7,14 @@ The repository includes the evidence from the v1.2-anon archive accompanying the
 
 | Path | Contents |
 | :--- | :--- |
-| `verify_all.py` | **Primary entry script**: checks SHA-256 manifest, host-path checks, 33 production R1CS/VK digests, 2,718-proof inventory, paper-number reconciliation, and (with `--crypto`) full Groth16 + Ed25519 cryptographic re-verification |
+| `verify_all.py` | **Primary entry script**: checks SHA-256 manifest, host-path checks, 33 production R1CS/VK digests, 3,392-proof inventory, paper-number reconciliation, and default full Groth16 + Ed25519 cryptographic re-verification |
 | `ARTIFACT_MANIFEST.json` | Complete SHA-256 manifest of all bundled files |
 | `PRODUCTION_R1CS_VK_DIGESTS.json` | Exact SHA-256 digests and constraint metadata for all 33 production `--O2` `.r1cs` binaries and `verification_key.json` files |
 | `package.json` | Exact Node.js dependencies (`snarkjs 0.7.5`, `circomlibjs 0.1.7`, `ffjavascript 0.2.63`) |
 | `circom/circuits/` | All 39 Circom 2.2.3 circuit source files (`fw_common.circom`, Full-Pure/Ckpt lookup & Merkle, Light/Cert Lock & Freeze) |
 | `circom/circomlib/` | Vendored `circomlib` templates (`comparators.circom`, `poseidon.circom`, `bitify.circom`, `gates.circom`, etc.) |
 | `circom/build/<circuit>/verification_key.json` | 27 original Groth16 verification keys (93.7 KiB; 6 additional N=128 VKs are in `circom/m8_n128_sensitivity/vks/`) for standalone cryptographic verification |
-| `circom/*.cjs`, `circom/*.py` | Protocol verifier, witness generator, Freeze/Lock engines, negative R1CS tests, and 6 batch cryptographic verifier scripts (`verify_m4_evidence.cjs`, `verify_m5_validation.cjs`, `verify_m5b_evidence.cjs`, `verify_m6_evidence.cjs`, `verify_m7_paired.cjs`, `verify_m8_n128.cjs`) |
+| `circom/*.cjs`, `circom/*.py` | Protocol verifier, witness generator, Freeze/Lock engines, negative R1CS tests, and 9 batch cryptographic verifier scripts (`verify_m4_evidence.cjs`, `verify_m5_validation.cjs`, `verify_m5b_evidence.cjs`, `verify_m6_evidence.cjs`, `verify_m7_paired.cjs`, `verify_m8_n128.cjs`, `verify_m9_protocol_v2.cjs`, `verify_m10_hybrid_fl.cjs`, `verify_m11_overlap.cjs`) |
 | `circom/m4_results/` | Batch I raw logs, microbenchmarks & 312 on-disk Groth16 proofs |
 | `circom/m5_validation_20261122/` | Batch II 3-round paired replay logs, manifest & 708 on-disk Groth16 proofs |
 | `circom/m5b_supplements/` | Batch III inheritance ablation, N=256 K=12 bridge, 23-case negative matrix, production `--O2` R1CS malicious-assignment check & proofs |
@@ -27,27 +27,30 @@ The repository includes the evidence from the v1.2-anon archive accompanying the
 | `circom/m8_n128_sensitivity/` | Batch VI (N=128 compact-capacity sensitivity): 9 paired runs, 297 signed proofs, and 6 VKs |
 | `circom/circuits_n128/` | 6 Circom wrappers instantiating the exact production templates at d=7 (N=128) |
 | `verify_freeze_proj.py` | Deterministic counterfactual verifier for Policy-Projected Freeze (Freeze-Proj), ALLOW-overlap, and MoJ commit dedup |
+| `circom/m9_protocol_v2/` | Batch VII, 232 proofs for recovery, policy reuse and batch-size sensitivity |
+| `circom/m10_hybrid_fl/` | Batch VIII, 376 proofs for Hybrid-FL and Adaptive-FL |
+| `circom/m11_overlap/` | Batch IX, 66 signed proofs, overlap trace, historical timings and original production R1CS rejection test |
 | `paper_scripts/` | Deterministic table/figure generator (`generate_figures_tables.py`) and 50-file source SHA-256 receipt (`data_receipt.json`) |
 
-## 2. Quick Verification (Offline, Python 3 Standard Library Only, ~2 seconds)
+## 2. Optional Offline Integrity and Metric Checks
 
 ```bash
-python verify_all.py
+python verify_all.py --offline
 ```
 
 Checks:
 1. SHA-256 integrity of every bundled file against `ARTIFACT_MANIFEST.json`, plus zero host-path / identity leaks.
 2. Live SHA-256 verification of all 33 bundled `verification_key.json` files and anchoring of all 33 production `--O2` `.r1cs` digests.
-3. Reconciliation of all 2,718 on-disk proof files (`312 + 708 + 131 + 370 + 900 + 297`), 23-entry negative matrix, 2/2 valid + 4/4 malicious production `--O2` R1CS checks, Batch IV `14 -> 2` full-fallback reduction, and UK MoJ `76 -> 11` funnel.
+3. Reconciliation of all 3,392 on-disk proof files (`312 + 708 + 131 + 370 + 900 + 297 + 232 + 376 + 66`), 23-entry negative matrix, 2/2 valid + 4/4 malicious production `--O2` R1CS checks, Batch IV `14 -> 2` full-fallback reduction, and UK MoJ `76 -> 11` funnel.
 
-## 3. Full Cryptographic Re-Verification of All 2,718 Proofs (Node.js 24+)
+## 3. Full Cryptographic Re-Verification of All 3,392 Proofs (Node.js 24+)
 
 ```bash
 npm install --omit=dev
-python verify_all.py --crypto
+python verify_all.py
 ```
 
-This runs all six independent Node.js verifiers (`verify_m4_evidence.cjs`, `verify_m5_validation.cjs`, `verify_m5b_evidence.cjs`, `verify_m6_evidence.cjs`, `verify_m7_paired.cjs`, `verify_m8_n128.cjs`) against the 33 bundled `verification_key.json` files, cryptographically verifying every single Groth16 proof, Ed25519 snapshot signature, anchor chain, paired configuration root, and source SHA-256 digest across all 2,718 proofs.
+This runs all nine independent Node.js verifiers (`verify_m4_evidence.cjs`, `verify_m5_validation.cjs`, `verify_m5b_evidence.cjs`, `verify_m6_evidence.cjs`, `verify_m7_paired.cjs`, `verify_m8_n128.cjs`, `verify_m9_protocol_v2.cjs`, `verify_m10_hybrid_fl.cjs`, `verify_m11_overlap.cjs`) against the 33 bundled `verification_key.json` files, cryptographically verifying every single Groth16 proof, Ed25519 snapshot signature, anchor chain, paired configuration root, and source SHA-256 digest across all 3,392 proofs.
 
 The independent Batch V and VI verifiers reconstruct each configuration root and the policy hash from the public trace, and bind the mode to its registered circuit. Each benchmark run pins its bootstrap Ed25519 public key for all subsequent steps. The archive identifies these benchmark keys. A deployed verifier must provision the exporter's public key independently. These checks validate 900 and 297 saved proofs respectively. Batch V additionally checks its original build-host receipt.
 
