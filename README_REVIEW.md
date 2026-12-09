@@ -46,7 +46,7 @@ Checks:
 ## 3. Full Cryptographic Re-Verification of All 3,392 Proofs (Node.js 24+)
 
 ```bash
-npm install --omit=dev
+npm ci --omit=dev
 python verify_all.py
 ```
 

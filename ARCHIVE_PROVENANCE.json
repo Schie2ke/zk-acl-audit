@@ -64,7 +64,7 @@
     },
     "circom/run_m7_paired_reversal.cjs": {
       "original_sha256": "b545611935add66284d011b278170a0e9ba9e71fb772838874c0ca0b8dedcfee",
-      "archive_sha256": "6a2c516f8005a921fa96324cedb70bbaa38f0114379cc29ff9a4a0ea282c1207"
+      "archive_sha256": "a0bfb65f76cf744f64cda1f2efb19f2ff6e23c4d7cf7d66010c3ab41a82024a2"
     },
     "circom/m7_adoption_validation/common.cjs": {
       "original_sha256": "2eacacfafa4f06aeb990cf40dc9c11849d471b9dc38e2cd2a2d6535cbe5acaa7",
@@ -329,5 +329,16 @@
     "receipt": "circom/m11_overlap/PROVENANCE.json",
     "original_timings_retained": true,
     "signed_envelopes_regenerated": true
+  },
+  "paired_replay_release": {
+    "base_commit": "23141afb51d0f89d2cd9729b1ea919ab618f7629",
+    "registered_manifest": "circom/m7_adoption_validation/manifest.json",
+    "release_file_hashes": "ARTIFACT_MANIFEST.json",
+    "registered_to_release_map": "batch_v_sources",
+    "previous_release_differences": {
+      "BATCH5_PROTOCOL.md": "Host-specific paths in the registered protocol were replaced with portable placeholders.",
+      "trace_N256_high_deny_churn.json": "The registered and published files parse to identical JSON values. Only the serialized bytes differ.",
+      "circom/run_m7_paired_reversal.cjs": "The previous release bound the verifier to the expected policy and circuit whitelist and recorded bootstrap input construction separately. This release also uses a fresh output directory, published input digests and an explicit host profile."
+    }
   }
 }

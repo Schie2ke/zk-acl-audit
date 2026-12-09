@@ -7,11 +7,13 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { performance } = require('node:perf_hooks');
 const C = require('./m7_adoption_validation/common.cjs');
-const host = C.host();
+const replay = require('./paired_replay.cjs');
+const session = replay.openReplay('V');
+const { host, out: OUT } = session;
 const E = require('./fw_zk_engine.cjs');
 const F = require('./fw_freeze_engine.cjs');
 const M = require('./fw_m4_measure.cjs');
-const { OUT, LAYOUTS:layouts } = C;
+const { LAYOUTS:layouts } = C;
 const PROOF_DIR = path.join(OUT,'proofs');
 
 function checkEnvelope({ snapshot, publicKey, expectedScope, expectedPolicy, name, whitelist, mode, input, anchor }) {
@@ -44,7 +46,7 @@ function checkSignals(mode, signals, input) {
 
 const cache = new Map();
 function load(name) {
-  if (!cache.has(name)) cache.set(name, M.loadCircuit(name));
+  if (!cache.has(name)) cache.set(name, replay.loadCircuit(session.build, name));
   return cache.get(name);
 }
 
@@ -103,15 +105,6 @@ async function replaySuite({ suiteId, d, Q, b, K_cov, scopeId, policyBoxes10, in
   const outArchs = {};
   for (const arch of archs) {
     const id = suiteId + '_' + arch;
-    const runPath = path.join(OUT,'runs',id+'.json');
-    if (!dry && fs.existsSync(runPath)) {
-      const saved = C.read(runPath);
-      assert(saved.complete && saved.id === id);
-      assert.deepEqual(saved.cfg_root_chain,cfg_root_chain);
-      outArchs[arch]=saved;
-      console.log('  Resuming after saved run',id);
-      continue;
-    }
     const auxRng = E.makeRng(seedBase + 4000 + C.ARCHITECTURES.indexOf(arch)*100 + 17);
     const started_utc = new Date().toISOString();
     const isLock = arch === 'delta_lock';
@@ -288,45 +281,56 @@ async function replaySuite({ suiteId, d, Q, b, K_cov, scopeId, policyBoxes10, in
 
 async function manifest(host) {
   const m5 = await C.hashLock();
-  const inputs = ['BATCH5_PROTOCOL.md','circom/run_m7_paired_reversal.cjs','circom/m7_adoption_validation/common.cjs',
-    'circom/fw_zk_engine.cjs','circom/fw_freeze_engine.cjs','circom/fw_m4_measure.cjs',
-    'circom/run_m6_spectrum.cjs','circom/m6_spectrum/spectrum_replays.json',
-    ...C.WORKLOADS.map(w=>w.trace)];
-  const source_sha256 = {};
-  for (const rel of inputs) source_sha256[rel] = await C.sha(path.join(C.ROOT,rel));
-  const verification_keys = {};
-  for (const name of new Set(C.WORKLOADS.flatMap(w=>Object.values(C.circuits(w))))) {
-    const asset = M.artifacts(name);
-    for (const file of Object.values(asset)) assert(fs.statSync(file).isFile(),file);
-    verification_keys[name] = await C.sha(asset.vk);
+  const registered = C.read(path.join(session.archive, 'manifest.json'));
+  const published = C.read(path.join(C.ROOT, 'ARCHIVE_PROVENANCE.json')).batch_v_sources;
+  const source_sha256 = await replay.sourceDigests([...Object.keys(registered.source_sha256),
+    'circom/paired_replay.cjs', 'circom/project_dependencies.cjs', 'package-lock.json']);
+  for (const [rel, hash] of Object.entries(registered.source_sha256)) {
+    assert.equal(hash, published[rel].original_sha256, rel);
+    assert.equal(source_sha256[rel], published[rel].archive_sha256, rel);
   }
+  const names = session.smoke ? [C.circuits(C.WORKLOADS[0]).pure_full] : Object.keys(registered.verification_keys);
+  const circuits = session.dry ? {} : await replay.checkCircuits(names, session);
+  const verification_keys = Object.fromEntries(Object.entries(circuits).map(([n, c]) => [n, c.sha256.vk]));
   const schedule = C.WORKLOADS.flatMap((w,wi)=>[1,2,3].flatMap(round=>
     C.order(round).map((architecture,position)=>({
       workload:w.id,round,position:position+1,architecture,
       seed:710000+wi*300+round*10,id:w.id+'_r'+round+'_'+architecture,
     }))));
-  return {schema:1,batch:'V',host,source_sha256,verification_keys,m5,schedule,
+  assert.deepEqual(schedule, registered.schedule);
+  return {schema:2,batch:'V',host,source_sha256,verification_keys,circuits,m5,
+    schedule:session.smoke ? schedule.slice(0, 1) : schedule,
     protocol:'BATCH5_PROTOCOL.md',
     timing:'update total=sum of five parts; bootstrap excludes input construction; proof output and signature creation excluded',
-    expected_proofs:900};
+    expected_proofs:session.smoke ? 2 : session.dry ? 0 : 900};
 }
 
 async function main() {
-  assert(process.argv.length===3 && ['--dry','--replays'].includes(process.argv[2]),
-    'usage: node --max-old-space-size=8192 run_m7_paired_reversal.cjs --dry|--replays');
-  const dry=process.argv[2]==='--dry';
-  const current=await manifest(host);
-  const manifestPath=path.join(OUT,'manifest.json');
-  if (fs.existsSync(manifestPath)) {
-    assert.deepEqual(C.read(manifestPath),current,'Registered E2 inputs, code, verification keys, host or plan changed');
-  } else {
-    assert(dry,'Run the --dry preflight before proving');
-    C.write(manifestPath,current);
-  }
-  assert(C.read(path.join(OUT,'frozen_before.json')).complete);
-  if (!dry) assert(C.read(path.join(OUT,'dry_run.json')).complete);
+  const dry = session.dry;
+  const current = await manifest(host);
+  C.write(path.join(OUT, 'manifest.json'), current);
+  if (session.preflight) return;
   const iv=C.read(path.join(C.CIRCOM,'m6_spectrum','spectrum_replays.json'));
   await E.initPoseidon();
+  if (session.smoke) {
+    const w = C.WORKLOADS[0];
+    const tr = C.read(path.join(C.ROOT, w.trace));
+    const plan = current.schedule[0];
+    await replaySuite({
+      suiteId: w.id + '_r1', d: w.d, Q: 2, b: 2, K_cov: w.K_cov, scopeId: 100,
+      policyBoxes10: tr.forbidden_boxes.map(E.box9to10), initRaw: tr.init_rules, stepsRaw: tr.steps.slice(0, 1),
+      circuits: C.circuits(w), archs: [plan.architecture], dry: false, seedBase: plan.seed,
+      onRun(run) {
+        const reference = C.read(path.join(session.archive, 'runs', plan.id + '.json'));
+        assert.deepEqual(run.cfg_root_chain, reference.cfg_root_chain.slice(0, 2));
+        C.assertRoutes(run, { rows: reference.rows.slice(0, 1) });
+        for (const row of [run.bootstrap, ...run.rows]) assert.equal(row.actual_workers, host.worker_limit);
+        C.write(path.join(OUT, 'smoke.json'), { complete: true, proofs_verified: 2, run });
+      },
+    });
+    console.log('Smoke replay verified the initialization and first update.');
+    process.exit(0);
+  }
   const rounds=[];
   for (const w of C.WORKLOADS) {
     const tr=C.read(path.join(C.ROOT,w.trace));
@@ -342,11 +346,13 @@ async function main() {
         archs:entries.map(x=>x.architecture),dry,seedBase:entries[0].seed,
         onRun(run) {
           const spec=entries.find(x=>x.architecture===run.architecture);
-          Object.assign(run,spec,{complete:true,policy_hash,scope_id:'100',steps:w.steps, affinity_mask:21760});
+          Object.assign(run,spec,{complete:true,policy_hash,scope_id:'100',steps:w.steps, affinity_mask:host.affinity_mask});
+          const archived = C.read(path.join(session.archive, 'runs', run.id + '.json'));
+          assert.deepEqual(run.cfg_root_chain, archived.cfg_root_chain);
           C.assertRoutes(run,iv.suites[w.batchIV].archs[run.architecture]);
           if (!dry) {
             for (const row of [run.bootstrap,...run.rows]) {
-              assert.equal(row.actual_workers,4,'Groth16 worker count');
+              assert.equal(row.actual_workers,host.worker_limit,'Groth16 worker count');
               assert(Math.abs(C.sumParts(row)-row.total_ms)<1e-6,'phase timing accounting');
             }
             C.write(path.join(OUT,'runs',run.id+'.json'),run);

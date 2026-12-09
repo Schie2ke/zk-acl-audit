@@ -1,0 +1,2 @@
+# Optional figure generation (CPython 3.12). Archive verification uses the standard library.
+matplotlib==3.11.2

@@ -21,15 +21,15 @@ const { performance } = require('node:perf_hooks');
 const CIRCOM = __dirname;
 const ROOT = path.dirname(CIRCOM);
 const C = require('./m7_adoption_validation/common.cjs');
+const replay = require('./paired_replay.cjs');
+const session = replay.openReplay('VI');
+const { host, out: OUT } = session;
 const E = require('./fw_zk_engine.cjs');
 const F = require('./fw_freeze_engine.cjs');
 const M = require('./fw_m4_measure.cjs');
 
-const OUT = path.join(CIRCOM, 'm8_n128_sensitivity');
-const BUILD_N128 = path.join(CIRCOM, 'build_n128');
 const PROOF_DIR = path.join(OUT, 'proofs');
 const RUN_DIR = path.join(OUT, 'runs');
-const VK_DIR = path.join(OUT, 'vks');
 
 const CIRCUITS = {
   pure_full: 'fw_full_pure_lookup_N128_Q2_b2_K28',
@@ -40,33 +40,9 @@ const CIRCUITS = {
   cert_lock: 'fw_delta_cert_N128_Q2_k2_b2',
 };
 
-const host = C.host();
-
-function loadN128Circuit(name) {
-  const dir = path.join(BUILD_N128, name);
-  const files = {
-    r1cs: path.join(dir, name + '.r1cs'),
-    zkey: path.join(dir, name + '.zkey'),
-    wasm: path.join(dir, name + '_js', name + '.wasm'),
-    vk: path.join(dir, 'verification_key.json'),
-  };
-  const before = performance.now();
-  const binary = fs.readFileSync(files.zkey);
-  const wasm = fs.readFileSync(files.wasm);
-  const vkBytes = fs.readFileSync(files.vk);
-  const vk = JSON.parse(vkBytes);
-  const loadMs = performance.now() - before;
-  return {
-    name, files, wasm, vk, loadMs,
-    zkey: { type: 'mem', data: binary },
-    zkeyBytes: binary.length,
-    vkBytes: vkBytes.length,
-  };
-}
-
 const cache = new Map();
 function load(name) {
-  if (!cache.has(name)) cache.set(name, loadN128Circuit(name));
+  if (!cache.has(name)) cache.set(name, replay.loadCircuit(session.build, name));
   return cache.get(name);
 }
 
@@ -167,15 +143,6 @@ async function replayRound({ round, policyBoxes10, policy_hash, initRaw, stepsRa
     const arch = archs[posIdx];
     const id = `${suiteId}_${arch}`;
     const runPath = path.join(RUN_DIR, `${id}.json`);
-    if (fs.existsSync(runPath)) {
-      const saved = C.read(runPath);
-      assert(saved.complete && saved.id === id);
-      assert.deepEqual(saved.cfg_root_chain, cfg_root_chain);
-      outArchs[arch] = saved;
-      console.log(`  Resuming saved run ${id}`);
-      continue;
-    }
-
     const auxRng = E.makeRng(seedBase + 4000 + C.ARCHITECTURES.indexOf(arch) * 100 + 17);
     const started_utc = new Date().toISOString();
     const isLock = arch === 'delta_lock';
@@ -331,15 +298,18 @@ async function replayRound({ round, policyBoxes10, policy_hash, initRaw, stepsRa
     const run = {
       id, workload: 'synth_128_high_deny_churn', round, position: posIdx + 1,
       architecture: arch, seed: seedBase, complete: true,
-      policy_hash, scope_id: '100', steps: stepsRaw.length, affinity_mask: 21760,
+      policy_hash, scope_id: '100', steps: stepsRaw.length, affinity_mask: host.affinity_mask,
       counts, full_reasons: fullReasons, bootstrap, rows, cfg_root_chain,
       initial_cfg_root: cfg_root_chain[0], started_utc, finished_utc: new Date().toISOString(),
       probe_pid: process.pid, update_total_ms: updTotal, update_total_with_bootstrap_ms: totBoot,
     };
     for (const row of [run.bootstrap, ...run.rows]) {
-      assert.equal(row.actual_workers, 4, 'Groth16 worker count must be 4');
+      assert.equal(row.actual_workers, host.worker_limit, 'Groth16 worker count');
       assert(Math.abs(C.sumParts(row) - row.total_ms) < 1e-6, 'phase timing accounting');
     }
+    const archived = C.read(path.join(session.archive, 'runs', id + '.json'));
+    assert.deepEqual(run.cfg_root_chain, archived.cfg_root_chain);
+    C.assertRoutes(run, archived);
     C.write(runPath, run);
     outArchs[arch] = run;
     console.log(
@@ -395,46 +365,35 @@ async function replayRound({ round, policyBoxes10, policy_hash, initRaw, stepsRa
 }
 
 async function main() {
-  fs.mkdirSync(OUT, { recursive: true });
-  fs.mkdirSync(VK_DIR, { recursive: true });
-
-  // Copy 6 VKs cleanly into m8_n128_sensitivity/vks for portable archive verification
-  const buildManifest = C.read(path.join(BUILD_N128, 'build_manifest_n128.json'));
-  const verification_keys = {};
-  for (const name of Object.values(CIRCUITS)) {
-    const srcVk = path.join(BUILD_N128, name, 'verification_key.json');
-    const dstVk = path.join(VK_DIR, `${name}.verification_key.json`);
-    fs.copyFileSync(srcVk, dstVk);
-    verification_keys[name] = await C.sha(srcVk);
-  }
-
+  const source_sha256 = await replay.sourceDigests([
+    'circom/run_m8_n128_paired.cjs', 'circom/paired_replay.cjs', 'circom/project_dependencies.cjs', 'circom/m7_adoption_validation/common.cjs',
+    'circom/fw_zk_engine.cjs', 'circom/fw_freeze_engine.cjs', 'circom/fw_m4_measure.cjs',
+    'trace_N128_high_deny_churn.json', 'package-lock.json',
+  ]);
+  const assets = await replay.checkCircuits(Object.values(CIRCUITS), session);
+  const verification_keys = Object.fromEntries(Object.entries(assets).map(([n, c]) => [n, c.sha256.vk]));
   const tr = C.read(path.join(ROOT, 'trace_N128_high_deny_churn.json'));
   assert.equal(tr.N_tier, 128);
   assert.equal(tr.steps.length, 32);
 
-  await E.initPoseidon();
-  const policyBoxes10 = tr.forbidden_boxes.map(E.box9to10);
-  const policy_hash = E.policyHash(policyBoxes10).toString();
 
   C.write(path.join(OUT, 'manifest.json'), {
-    schema: 1,
+    schema: 2,
     batch: 'VI-N128',
     workload: 'synth_128_high_deny_churn',
     N_tier: 128, d: 7, Q: 2, b: 2, K_cov: 28, steps: 32,
     host,
     circuits: CIRCUITS,
-    circuit_sizes: Object.fromEntries(Object.values(CIRCUITS).map(n => [n, {
-      constraints: buildManifest.circuits[n].constraints,
-      domain: buildManifest.circuits[n].domain,
-      zkey_bytes: buildManifest.circuits[n].zkey_bytes,
-      r1cs_sha256: buildManifest.circuits[n].r1cs_sha256,
-      vk_sha256: buildManifest.circuits[n].vk_sha256,
-    }])),
+    source_sha256, assets,
     verification_keys,
     trace_sha256: await C.sha(path.join(ROOT, 'trace_N128_high_deny_churn.json')),
     expected_proofs: 297,
   });
 
+  if (session.preflight) return;
+  await E.initPoseidon();
+  const policyBoxes10 = tr.forbidden_boxes.map(E.box9to10);
+  const policy_hash = E.policyHash(policyBoxes10).toString();
   const rounds = [];
   for (const round of [1, 2, 3]) {
     console.log(`\n=== N=128 High-Churn Round ${round} (order=${C.order(round).join(' -> ')}) ===`);

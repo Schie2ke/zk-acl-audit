@@ -44,7 +44,7 @@ def check_manifest_and_anonymity():
     assert manifest["version"] == "v1.2.1"
     assert manifest["total_files"] == len(files)
     assert manifest["total_bytes"] == sum(meta["bytes"] for meta in files.values())
-    repo_ignored = {".gitignore", ".gitattributes", "README.md", "LICENSE", "package-lock.json"}
+    repo_ignored = {".gitignore", ".gitattributes", "README.md", "LICENSE"}
     actual = {
         file.relative_to(ROOT).as_posix()
         for file in ROOT.rglob("*")

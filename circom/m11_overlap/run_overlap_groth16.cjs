@@ -15,6 +15,7 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { performance } = require('node:perf_hooks');
 
+require('../project_dependencies.cjs');
 const REPO_CIRCOM = path.dirname(__dirname);
 const OUT_DIR = process.env.ZKFW_OVERLAP_OUT || __dirname;
 const PROOF_DIR = path.join(OUT_DIR, 'proofs');
