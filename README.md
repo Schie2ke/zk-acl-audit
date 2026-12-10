@@ -27,6 +27,7 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 | `circom/build/` & `circom/m8_n128_sensitivity/vks/` | All 33 Groth16 `verification_key.json` files (anchored in `PRODUCTION_R1CS_VK_DIGESTS.json`) |
 | `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze`, `Lock`, `Hybrid-FL`, `Adaptive-FL`), R1CS negative tests, and 9 batch cryptographic verifiers |
 | `circom/m4_results/` ... `circom/m11_overlap/` | Raw logs and all **3,392** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–IX |
+| [Single-leaf replacement](circom/m12_replacement/README.md) | REPLACE-1 circuit, correctness tests, and replay scripts for comparing Freeze, Freeze-Replace, and Lock. The paper supplement supplies the 594 proof artifacts and verification keys for this comparison. |
 | `moj_pilot/` | Scoped UK Ministry of Justice public AWS NACL offline replay scripts, filtering ledger (`76 -> 11`), and `b=0/1` proofs |
 | `real_trace_pilot_v2/` | Preregistered screening protocol, pinned commits, and exclusion ledger for 4 public infrastructure repositories (`0/4`) |
 | `models.py`, `exact_oracle.py`, `certificate.py`, `state_machine.py`, `trace_*.json` | Offline Python reference model, lock-management stress sweep, and synthetic traces (`N=64, 128, 256`) |

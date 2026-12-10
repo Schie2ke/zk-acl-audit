@@ -1,7 +1,7 @@
 {
   "version": "v1.2.1",
-  "total_files": 3808,
-  "total_bytes": 21902387,
+  "total_files": 3819,
+  "total_bytes": 21950904,
   "files": {
     "ARCHIVE_PROVENANCE.json": {
       "bytes": 21030,
@@ -15234,6 +15234,50 @@
     "requirements.txt": {
       "bytes": 112,
       "sha256": "533c2f7d7b6a47b4f488a52e11ecf39268822a013c43b1085bbb0f476d3ac6d4"
+    },
+    "circom/m12_replacement/build.cjs": {
+      "bytes": 1576,
+      "sha256": "ac4f14043655efeb93825b9550a65bac381abdb53ad119928a6969e29cb48415"
+    },
+    "circom/m12_replacement/checks.cjs": {
+      "bytes": 5445,
+      "sha256": "917cb707a7adff0ef9d5b8d1d9171c0c7c2b9251679317f66e5298fd1f23d426"
+    },
+    "circom/m12_replacement/experiment.cjs": {
+      "bytes": 7100,
+      "sha256": "fa69bf6ee4dbc7a0edb4e505b474ec4ceca8e6ada391049f631c71ce1ecc7218"
+    },
+    "circom/m12_replacement/fw_replace1_N128_Q2_k4.circom": {
+      "bytes": 8527,
+      "sha256": "4818348eca70301b645fc6410ea128923cdc40099e13fde741a35f41f6e8c669"
+    },
+    "circom/m12_replacement/geometry.py": {
+      "bytes": 3254,
+      "sha256": "98674bdeb4dd1e7c1b2fdf1c8e426cb809c59a4800a9338deeb02ee34ced21ef"
+    },
+    "circom/m12_replacement/README.md": {
+      "bytes": 3797,
+      "sha256": "da6fee3f53039590e31abb4708e86fab4129d3f346a4d5ab41d9e881cc18019d"
+    },
+    "circom/m12_replacement/replacement.cjs": {
+      "bytes": 3587,
+      "sha256": "41fe18ffd6882e7bacbe792fa6e944de067abe06ab2c46fb84e256051a803dd4"
+    },
+    "circom/m12_replacement/run.cjs": {
+      "bytes": 4882,
+      "sha256": "21a05d381700398642010fa9855ac91939aa68617520f7c59e72fd0889d9e72e"
+    },
+    "circom/m12_replacement/summarize.py": {
+      "bytes": 4318,
+      "sha256": "530e57f0b533f8af586d7055a3151e1916270e14db9844518df5d01aaee4df48"
+    },
+    "circom/m12_replacement/test_witnesses.cjs": {
+      "bytes": 3305,
+      "sha256": "4aa46c55f0ef506fed3d22a4d8dedf54ca05a382bc814f46c8bc70b83acb6a3f"
+    },
+    "circom/m12_replacement/verify.cjs": {
+      "bytes": 2726,
+      "sha256": "ba0221364110b674cbe727b5c650528fb64c450e8fa175ce7bd6250eaf415af7"
     }
   }
 }
