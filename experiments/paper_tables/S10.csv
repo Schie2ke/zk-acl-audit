@@ -1,0 +1,13 @@
+﻿Case,Template,"F − L, lift","F − L, total","F − H, total","L − H, first two","L − H, total"
+5,general-data,154.4,37.5,57.0,18.2,35.8
+6,general-data,156.1,−11.9,37.4,35.3,34.8
+7,general-public,157.6,−12.0,44.2,70.5,75.0
+9,general-private,125.9,1.2,20.1,36.2,62.5
+10,general-public,170.2,−4.2,8.7,28.3,12.9
+11,general-private,172.9,23.1,50.0,35.3,26.9
+12,general-data,170.0,11.7,44.0,26.3,30.6
+14,general-public,146.5,23.7,34.0,30.4,−2.6
+16,general-private,184.0,−95.8,66.4,81.7,163.0
+8,protected,164.1,74.1,35.8,−15.6,−65.5
+13,protected,161.7,−1.7,86.1,41.4,86.7
+15,protected,201.3,54.1,28.4,51.6,79.4

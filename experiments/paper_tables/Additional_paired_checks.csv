@@ -1,0 +1,8 @@
+﻿A,B,Steps,A minus B (positive cases),All three positive
+Freeze,Lock,['release'],157.6 (9/9),9
+Freeze,Hybrid-FL,['release'],159.6 (9/9),9
+Freeze,Lock,None,1.2 (5/9),1
+Freeze,Hybrid-FL,None,44.0 (9/9),6
+Lock,Hybrid-FL,"['block', 'routine']",35.3 (9/9),6
+Lock,Hybrid-FL,['release'],1.0 (5/9),0
+Lock,Hybrid-FL,None,34.8 (8/9),4

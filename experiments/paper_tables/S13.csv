@@ -1,0 +1,5 @@
+﻿Method,Initial p50,Update p50,Update p95,Rebuild p50,Resume p50,Update bytes
+Freeze,432.8,232.2,267.3,479.2,239.4,"1,335"
+Freeze-Replace,429.8,235.5,277.1,427.0,235.6,"1,335"
+Lock,543.5,257.3,304.9,573.3,284.5,"1,413"
+Hybrid-FL,549.7,235.1,274.2,568.2,253.5,"1,335"

@@ -1,0 +1,14 @@
+Pinned inbound snapshot (all-protocol ALLOW, risk instances, intersecting DENY): counts
+[((0, 0, 0), 38), ((5, 4, 1), 76), ((5, 8, 1), 38)]
+Four archived histories, including initialization (risk instances, intersecting DENY): counts
+[((4, 1), 15)]
+Threshold differences among 198 cells, by T
+[(10, 4), (30, 6), (100, 16)]
+T=100 c=0.3 f=0, required FL steps 10 11
+Target vs other edit pairs changing order relative to k=1
+[(2, 6), (4, 18), (6, 30)]
+Sum over four policy records (one retrospective), per version in ms
+0 {'env_ms': 2.8979, 'prove_ms': 6858.441, 'verify_ms': 57.8636, 'total_ms': 6919.2025}
+1 {'env_ms': 3.8542, 'prove_ms': 4364.4562, 'verify_ms': 73.7148, 'total_ms': 4442.0252}
+2 {'env_ms': 3.7531, 'prove_ms': 4239.409, 'verify_ms': 70.7382, 'total_ms': 4313.9003}
+Three snapshots, combined exporter field (ms) 8.9954

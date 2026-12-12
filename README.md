@@ -1,13 +1,22 @@
-# Incremental Zero-Knowledge Compliance Auditing for Ordered Stateless ACLs
+# Incremental Zero-Knowledge Compliance Auditing for Ordered Stateless Access Control Lists
 
-This repository contains the complete Circom/Groth16 circuits, Protocol v2 verifier (policy-agnostic snapshots, stateless PRF salts, fail-closed/authorized-projection domain guard, liveness-safe full re-anchoring, and `Hybrid-FL` / `Adaptive-FL` anchor retention), reference models, synthetic traces, public cloud configuration replay scripts, and **3,392** independently verified proof artifacts across Batches I–IX accompanying the paper:
+This repository provides the Circom/Groth16 implementation, the Protocol v2 verifier, reference models and experiment records for the paper. The nine baseline batches contain **3,392 proof records**. The [experiment archive](experiments/README.md) contains **7,102 more** from the replacement, capacity, 100-step and UK Ministry of Justice (MoJ) studies.
 
-> **Incremental Zero-Knowledge Compliance Auditing of Ordered Stateless Access Control Lists**  
-> *(有序无状态访问控制列表的增量零知识合规审计)*
+## Reproduce the paper results
+
+From the repository root, use Python 3.12 with its standard library. These commands run offline.
+
+```sh
+python -X utf8 verify_all.py --offline
+python -X utf8 experiments/verify_evidence.py
+python -X utf8 experiments/moj/paper_tables.py
+```
+
+The first command checks the repository manifest and baseline metrics. The second verifies the two archive parts, counts the four sets of proof records and checks the reported MoJ tables. The third prints Table 11 and Tables S10–S13 from the individual step logs. See the [experiment guide](experiments/README.md) to restore `ACL_Audit_Evidence.zip`, verify stored proofs or rerun the benchmarks. The manuscript's [reference commit](https://github.com/Schie2ke/zk-acl-audit/tree/59879b884039bdb88bdec31fa6e75817ca01e121) pins the original circuit and protocol code.
 
 ## Overview
 
-We formalize a **protection-set invariant** $J(C, S, P)$ that unifies two conservative incremental zero-knowledge auditing mechanisms for hidden, priority-ordered, first-match stateless ACLs:
+We formalize a **protected-set invariant** $J(C, S, P)$ that unifies two conservative incremental zero-knowledge auditing mechanisms for hidden, priority-ordered, first-match stateless ACLs:
 
 - **Freeze (stateless policy-scoped freezing)**: Protects all prior `DENY` rules intersecting the forbidden traffic region $F(P)$ with zero auxiliary Merkle state.
 - **Lock (authenticated selective per-slot locks)**: Maintains one authenticated protection bit per rule slot in a salted auxiliary Merkle tree ($R_{\mathrm{aux}}$), allowing unreferenced `DENY` rules intersecting $F(P)$ to be weakened or retired incrementally.
@@ -27,7 +36,8 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 | `circom/build/` & `circom/m8_n128_sensitivity/vks/` | All 33 Groth16 `verification_key.json` files (anchored in `PRODUCTION_R1CS_VK_DIGESTS.json`) |
 | `circom/*.cjs`, `circom/*.py` | Proving/routing engines (`Freeze`, `Lock`, `Hybrid-FL`, `Adaptive-FL`), R1CS negative tests, and 9 batch cryptographic verifiers |
 | `circom/m4_results/` ... `circom/m11_overlap/` | Raw logs and all **3,392** stored Groth16 proofs + Ed25519 snapshot signatures across Batches I–IX |
-| [Single-leaf replacement](circom/m12_replacement/README.md) | REPLACE-1 circuit, correctness tests, and replay scripts for comparing Freeze, Freeze-Replace, and Lock. The paper supplement supplies the 594 proof artifacts and verification keys for this comparison. |
+| [Single-leaf replacement](circom/m12_replacement/README.md) | REPLACE-1 circuit, correctness tests, and replay scripts for comparing Freeze, Freeze-Replace, and Lock. The [experiment archive](experiments/README.md) includes 594 proof records and the corresponding verification keys. |
+| [Experiment code and evidence](experiments/README.md) | Capacity sweep, 100-step histories, 32-slot MoJ replays, paired comparisons, archived proofs and verification keys |
 | `moj_pilot/` | Scoped UK Ministry of Justice public AWS NACL offline replay scripts, filtering ledger (`76 -> 11`), and `b=0/1` proofs |
 | `real_trace_pilot_v2/` | Preregistered screening protocol, pinned commits, and exclusion ledger for 4 public infrastructure repositories (`0/4`) |
 | `models.py`, `exact_oracle.py`, `certificate.py`, `state_machine.py`, `trace_*.json` | Offline Python reference model, lock-management stress sweep, and synthetic traces (`N=64, 128, 256`) |
@@ -45,7 +55,7 @@ Both mechanisms are paired with **monotone `ALLOW` inheritance**, **final-root b
 
 Run the commands below from the repository root. Fixed test keys and seeded inputs are benchmark fixtures.
 
-## Quick Verification (Recommended Order)
+## Baseline verification and replay
 
 Always run manifest and cryptographic checks **before** regenerating figures/tables (so newly generated files in `paper_scripts/generated/` do not trigger `verify_all.py`'s strict unlisted-file check):
 
@@ -113,7 +123,7 @@ python paper_scripts/generate_figures_tables.py --project .
 
 ## Benchmark keys and timing
 
-This revision verifies nine experiment batches. All 33 benchmark verification keys were exported from the initial Groth16 setup with zero circuit-specific phase-two contributions. They are for reproducing research measurements. The soundness claim for deployment assumes a completed and independently verified ceremony for each circuit.
+`verify_all.py` verifies the nine baseline batches. All 33 benchmark verification keys were exported from the initial Groth16 setup with zero circuit-specific phase-two contributions. They are for reproducing research measurements. The soundness claim for deployment assumes a completed and independently verified ceremony for each circuit.
 
 For Batches V and VI, the inclusive time counts updates and the initial proof, including witness calculation, proving and verification. Construction of the initial circuit input (including the Lock tree) precedes that timer. Fresh paired benchmark runs record this preparation separately as `bootstrap.input_construction_ms`. Historical logs contain no measurement for that field. Signing, disk writes and asset loading are outside the reported timing.
 
